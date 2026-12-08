@@ -30,6 +30,8 @@
 
   <link rel="stylesheet" href="assets/styles.css"/>
   <link rel="stylesheet" href="assets/styles_unify.css"/>
+  <link rel="stylesheet" href="assets/cdd-001.css"/>
+  <script defer src="assets/cdd-001.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/agent-status.js"></script>
 
@@ -325,6 +327,7 @@
           <a href="#orchestration">Orchestration Layer</a>
           <a href="#decision-products">Decision Products</a>
           <a href="#production-process">Production Process (Stages 1–6)</a>
+          <a href="#cdd-001">Explore the Decision (CDD)</a>
           <a href="#energy-optimization">Energy Optimization (advisory)</a>
           <a href="#cwd-orchestration">CWD Orchestration</a>
           <a href="#resource-orchestration">Resource Orchestrator</a>
@@ -1112,6 +1115,24 @@
 
     </div>
 
+  </section>
+
+  <section class="section" id="cdd-001" aria-labelledby="cdd-title">
+    <div class="container">
+      <h2 id="cdd-title">Explore the Decision — Causal Decision Diagram</h2>
+      <p>May the front-left door be released to the downstream production process?</p>
+      <p>Synthetic, explanatory only. No authorization or physical execution. The existing Decision Contract remains authoritative.</p>
+      <p id="cdd-status" role="status">CDD data not loaded.</p>
+      <noscript>JavaScript is required for the interactive view. The source data is linked below.</noscript>
+      <div id="cdd-controls" hidden>
+        <label for="cdd-scenario">Synthetic scenario</label>
+        <select id="cdd-scenario"></select>
+        <label for="cdd-filter">Relationship evidence status</label>
+        <select id="cdd-filter"></select>
+      </div>
+      <div id="cdd-content"></div>
+      <p>Sources: <a href="docs/cdd_001/model.json">Model JSON</a> · <a href="docs/cdd_001/scenarios.json">Scenario JSON</a> · <a href="docs/cdd_001/README.md">Model limitations</a></p>
+    </div>
   </section>
 
 </main>
