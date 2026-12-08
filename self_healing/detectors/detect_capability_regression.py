@@ -14,22 +14,18 @@ Checks (minimal, phase-9 compliant):
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
+import sys
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CAPABILITY_GRAPH_PATH = REPO_ROOT / "governance" / "resilience" / "capability_graph.json"
 
 
-@dataclass(frozen=True)
-class DetectorResult:
-    regression: bool
-    regression_id: Optional[str]
-    type: Optional[str]
-    severity: Optional[str]
-    details: Dict[str, Any]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from self_healing.detectors.result import DetectorResult
 
 
 def _read_json(path: Path) -> Any:
@@ -62,6 +58,12 @@ def detect_r1_capability_graph_invalid() -> DetectorResult:
                 "path": str(path.relative_to(REPO_ROOT)),
             },
         )
+
+    # The repository uses a different, per-capability schema. Do not repair it
+    # using the legacy single-primary template.
+    if isinstance(data, dict) and "capabilities" in data:
+        return DetectorResult(True, "RX", "DETECTOR_INVALID", "blocking",
+                              {"reason": "unsupported capability graph schema", "path": str(path.relative_to(REPO_ROOT))})
 
     # Determinism rule: exactly 1 primary
     primaries = 0

@@ -20,7 +20,6 @@ import json
 import os
 import sys
 import shutil
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -172,13 +171,10 @@ def cleanup_non_governed_noise() -> None:
 # -----------------------------
 # Detector outputs
 # -----------------------------
-@dataclass(frozen=True)
-class DetectorResult:
-    regression: bool
-    regression_id: Optional[str]
-    type: Optional[str]
-    severity: Optional[str]
-    details: Dict[str, Any]
+# Support both module invocation and the existing direct-script entry point.
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from self_healing.detectors.result import DetectorResult
 
 
 # -----------------------------
@@ -198,10 +194,21 @@ def _import_detector(module_name: str, fn_name: str):
 
     spec = importlib.util.spec_from_file_location(f"self_healing.detectors.{module_name}", mod_path)
     if spec is None or spec.loader is None:
-        return None
+        raise ImportError(f"Cannot load {module_name}")
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)  # type: ignore[attr-defined]
-    return getattr(mod, fn_name, None)
+    previous = sys.modules.get(spec.name)
+    sys.modules[spec.name] = mod
+    try:
+        spec.loader.exec_module(mod)
+        fn = getattr(mod, fn_name)
+        if not callable(fn):
+            raise TypeError(f"{fn_name} is not callable")
+        return fn
+    finally:
+        if previous is None:
+            sys.modules.pop(spec.name, None)
+        else:
+            sys.modules[spec.name] = previous
 
 
 # -----------------------------
@@ -209,10 +216,10 @@ def _import_detector(module_name: str, fn_name: str):
 # These are used ONLY if audit-visible detector modules do not exist in main.
 # -----------------------------
 def detect_r3_missing_artifacts_inline() -> DetectorResult:
-    required = [Path(p) for p in load_mandatory_artifacts()]
+    required = [REPO_ROOT / p for p in load_mandatory_artifacts()]
     missing: List[str] = []
     for p in required:
-        if not p.exists():
+        if not p.is_file():
             missing.append(safe_rel(p))
 
     if missing:
@@ -254,6 +261,8 @@ def detect_r2_status_invalid_inline() -> DetectorResult:
         )
 
     data = read_json(path)
+    if not isinstance(data, dict):
+        return DetectorResult(True, "R2", "STATUS_INVALID", "blocking", {"reason": "status must be an object", "path": safe_rel(path)})
     required_top = ["generated_at", "environment"]
     missing = [k for k in required_top if k not in data]
     if missing:
@@ -304,6 +313,8 @@ def detect_r1_capability_graph_invalid_inline() -> DetectorResult:
         )
 
     data = read_json(path)
+    if isinstance(data, dict) and "capabilities" in data:
+        return DetectorResult(True, "RX", "DETECTOR_INVALID", "blocking", {"reason": "unsupported capability graph schema", "path": safe_rel(path)})
     primaries = 0
     if isinstance(data, dict):
         nodes = data.get("nodes")
@@ -469,53 +480,27 @@ def write_self_healing_trace(det: DetectorResult, playbook: str, pr_branch: str,
 # Orchestration
 # -----------------------------
 def pick_regression() -> DetectorResult:
-    # Prefer audit-visible detectors if present
-    r3_fn = _import_detector("detect_artifact_regression", "detect_r3_missing_artifacts")
-    r2_fn = _import_detector("detect_status_regression", "detect_r2_status_invalid")
-    r1_fn = _import_detector("detect_capability_regression", "detect_r1_capability_graph_invalid")
-
-    # Deterministic order: R3 -> R2 -> R1
+    # Load and evaluate in priority order; a broken detector is not a repair trigger.
     detectors = [
-        (r3_fn, detect_r3_missing_artifacts_inline),
-        (r2_fn, detect_r2_status_invalid_inline),
-        (r1_fn, detect_r1_capability_graph_invalid_inline),
+        ("R3", "MISSING_ARTIFACT", "detect_artifact_regression", "detect_r3_missing_artifacts", detect_r3_missing_artifacts_inline),
+        ("R2", "STATUS_INVALID", "detect_status_regression", "detect_r2_status_invalid", detect_r2_status_invalid_inline),
+        ("R1", "CAPABILITY_GRAPH_INVALID", "detect_capability_regression", "detect_r1_capability_graph_invalid", detect_r1_capability_graph_invalid_inline),
     ]
-
-    for ext, fallback in detectors:
+    for rid, typ, module, name, fallback in detectors:
         try:
-            res = ext() if callable(ext) else fallback()
+            fn = _import_detector(module, name)
+            res = (fn or fallback)()
+            if not isinstance(res, DetectorResult) or type(res.regression) is not bool or not isinstance(res.details, dict):
+                raise TypeError("invalid DetectorResult")
+            if res.regression:
+                if (res.regression_id, res.type, res.severity) not in ((rid, typ, "blocking"), ("RX", "DETECTOR_INVALID", "blocking")):
+                    raise ValueError("unexpected regression metadata")
+                return res
+            if any(v is not None for v in (res.regression_id, res.type, res.severity)):
+                raise ValueError("unexpected no-regression metadata")
         except Exception as e:
-            # If an external detector crashes, treat as regression deterministically (blocking),
-            # because "silent pass" would be non-governed risk.
-            rid = None
-            typ = None
-            if fallback is detect_r3_missing_artifacts_inline:
-                rid, typ = "R3", "MISSING_ARTIFACT"
-            elif fallback is detect_r2_status_invalid_inline:
-                rid, typ = "R2", "STATUS_INVALID"
-            elif fallback is detect_r1_capability_graph_invalid_inline:
-                rid, typ = "R1", "CAPABILITY_GRAPH_INVALID"
-
-            return DetectorResult(
-                regression=True,
-                regression_id=rid,
-                type=typ,
-                severity="blocking",
-                details={"reason": "detector_exception", "error": str(e)},
-            )
-
-        if not isinstance(res, DetectorResult):
-            return DetectorResult(
-                regression=True,
-                regression_id="RX",
-                type="DETECTOR_INVALID",
-                severity="blocking",
-                details={"reason": "detector did not return DetectorResult"},
-            )
-
-        if res.regression:
-            return res
-
+            return DetectorResult(True, "RX", "DETECTOR_INVALID", "blocking",
+                                  {"reason": "detector_exception", "detector": rid, "error": str(e)})
     return DetectorResult(False, None, None, None, {"note": "no regression"})
 
 
@@ -576,9 +561,10 @@ def main() -> int:
         print(f"Unknown regression_id={det.regression_id}. Refusing to act.")
         gh_set_output("regression", "true")
         gh_set_output("regression_id", det.regression_id or "")
-        gh_set_output("pr_branch", pr_branch)
-        gh_set_output("pr_title", pr_title)
-        gh_set_output("pr_body", pr_body)
+        print(json.dumps(det.details, sort_keys=True))
+        gh_set_output("pr_branch", "")
+        gh_set_output("pr_title", "")
+        gh_set_output("pr_body", "")
         gh_set_output("changed_files", "")
         return 2
 
