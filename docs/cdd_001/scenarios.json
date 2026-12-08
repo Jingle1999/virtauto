@@ -1,0 +1,251 @@
+[
+  {
+    "id": "S01",
+    "synthetic": true,
+    "door_id": "SYN-TVL-S01",
+    "as_of": "2026-12-08T10:03:00Z",
+    "states": [
+      {
+        "version": 1,
+        "at": "2026-12-08T10:00:00Z",
+        "condition": "synthetic inspected condition"
+      }
+    ],
+    "current_state_version": 1,
+    "evidence": [
+      {
+        "id": "S01-geometry",
+        "scope": "geometry",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      },
+      {
+        "id": "S01-gap_flush",
+        "scope": "gap_flush",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      },
+      {
+        "id": "S01-surface",
+        "scope": "surface",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      }
+    ],
+    "events": [],
+    "lever_options": [
+      "hold",
+      "inspect",
+      "rework",
+      "request"
+    ],
+    "governance": {
+      "status": "NOT_EVALUATED",
+      "decision": null,
+      "decision_object_ref": null,
+      "trace_ref": null,
+      "illustrative_expectation": "ALLOW",
+      "expectation_source": "industrymodel.html#audit"
+    },
+    "handover": {
+      "status": "NOT_OBSERVED",
+      "at": null
+    },
+    "observed_outcomes": {
+      "quality": null,
+      "escape": null,
+      "flow": null,
+      "trace": null,
+      "rework_outcome": null
+    },
+    "redecision_triggers": [
+      "New inspection evidence",
+      "Changed physical state",
+      "Changed applicable specification"
+    ]
+  },
+  {
+    "id": "S02",
+    "synthetic": true,
+    "door_id": "SYN-TVL-S02",
+    "as_of": "2026-12-08T10:03:00Z",
+    "states": [
+      {
+        "version": 1,
+        "at": "2026-12-08T10:00:00Z",
+        "condition": "surface dent outside tolerance"
+      }
+    ],
+    "current_state_version": 1,
+    "evidence": [
+      {
+        "id": "S02-geometry",
+        "scope": "geometry",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      },
+      {
+        "id": "S02-gap_flush",
+        "scope": "gap_flush",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      },
+      {
+        "id": "S02-surface",
+        "scope": "surface",
+        "result": "FAIL",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable",
+        "observation": "Dent exceeds tolerance; numeric limit not supplied by repository"
+      }
+    ],
+    "events": [],
+    "lever_options": [
+      "hold",
+      "inspect",
+      "rework",
+      "request"
+    ],
+    "governance": {
+      "status": "NOT_EVALUATED",
+      "decision": null,
+      "decision_object_ref": null,
+      "trace_ref": null,
+      "illustrative_expectation": "BLOCK",
+      "expectation_source": "industrymodel.html#block"
+    },
+    "handover": {
+      "status": "NOT_OBSERVED",
+      "at": null
+    },
+    "observed_outcomes": {
+      "quality": null,
+      "escape": null,
+      "flow": null,
+      "trace": null,
+      "rework_outcome": null
+    },
+    "redecision_triggers": [
+      "New inspection evidence",
+      "Changed physical state",
+      "Changed applicable specification"
+    ]
+  },
+  {
+    "id": "S03",
+    "synthetic": true,
+    "door_id": "SYN-TVL-S03",
+    "as_of": "2026-12-08T10:03:00Z",
+    "states": [
+      {
+        "version": 1,
+        "at": "2026-12-08T10:00:00Z",
+        "condition": "synthetic inspected condition"
+      },
+      {
+        "version": 2,
+        "at": "2026-12-08T10:02:00Z",
+        "condition": "post-rework condition unverified"
+      }
+    ],
+    "current_state_version": 2,
+    "evidence": [
+      {
+        "id": "S03-geometry",
+        "scope": "geometry",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "UNKNOWN",
+        "reason": "Rework scope overlap requires approved carry-over assessment"
+      },
+      {
+        "id": "S03-gap_flush",
+        "scope": "gap_flush",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "UNKNOWN",
+        "reason": "Rework scope overlap requires approved carry-over assessment"
+      },
+      {
+        "id": "S03-surface",
+        "scope": "surface",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "UNKNOWN",
+        "reason": "Rework scope overlap requires approved carry-over assessment"
+      }
+    ],
+    "events": [
+      {
+        "type": "rework_completed",
+        "at": "2026-12-08T10:02:00Z",
+        "from_version": 1,
+        "to_version": 2,
+        "affected_scope": [
+          "surface"
+        ],
+        "other_scope_impact": "UNKNOWN"
+      }
+    ],
+    "lever_options": [
+      "hold",
+      "inspect",
+      "rework",
+      "request"
+    ],
+    "governance": {
+      "status": "NOT_EVALUATED",
+      "decision": null,
+      "decision_object_ref": null,
+      "trace_ref": null,
+      "illustrative_expectation": null,
+      "expectation_source": null
+    },
+    "handover": {
+      "status": "NOT_OBSERVED",
+      "at": null
+    },
+    "observed_outcomes": {
+      "quality": null,
+      "escape": null,
+      "flow": null,
+      "trace": null,
+      "rework_outcome": null
+    },
+    "redecision_triggers": [
+      "New inspection evidence",
+      "Changed physical state",
+      "Changed applicable specification",
+      "Approved scope/carry-over assessment or fresh inspection of affected scopes"
+    ]
+  }
+]
