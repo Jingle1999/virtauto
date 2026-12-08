@@ -1,0 +1,428 @@
+{
+  "id": "CDD-001",
+  "version": "0.1",
+  "decision_product": "pp_door_release",
+  "contract_ref": "governance/contracts/pp-door-release-v1.md",
+  "world_model_ref": "industrymodel.html",
+  "trace_schema_ref": "ops/contracts/decision_trace_record_v1.schema.json",
+  "mode": "explanatory_only",
+  "nodes": [
+    {
+      "id": "hold",
+      "kind": "lever",
+      "label": "Request physical retention"
+    },
+    {
+      "id": "inspect",
+      "kind": "lever",
+      "label": "Request inspection"
+    },
+    {
+      "id": "rework",
+      "kind": "lever",
+      "label": "Request rework"
+    },
+    {
+      "id": "request",
+      "kind": "lever",
+      "label": "Submit release request"
+    },
+    {
+      "id": "initial_condition",
+      "kind": "external",
+      "label": "Incoming physical condition"
+    },
+    {
+      "id": "specification",
+      "kind": "external",
+      "label": "Applicable tolerance and inspection scope"
+    },
+    {
+      "id": "capacity",
+      "kind": "external",
+      "label": "Inspection and rework capacity"
+    },
+    {
+      "id": "scope_rule",
+      "kind": "external",
+      "label": "Approved evidence carry-over rule"
+    },
+    {
+      "id": "retention",
+      "kind": "intermediate",
+      "label": "Actual retention"
+    },
+    {
+      "id": "inspection",
+      "kind": "intermediate",
+      "label": "Actual inspection"
+    },
+    {
+      "id": "repair",
+      "kind": "intermediate",
+      "label": "Actual rework"
+    },
+    {
+      "id": "state",
+      "kind": "intermediate",
+      "label": "Current physical state/version"
+    },
+    {
+      "id": "evidence",
+      "kind": "intermediate",
+      "label": "Versioned inspection evidence"
+    },
+    {
+      "id": "validity",
+      "kind": "intermediate",
+      "label": "Evidence applicability at decision time"
+    },
+    {
+      "id": "submission",
+      "kind": "intermediate",
+      "label": "Submitted decision context"
+    },
+    {
+      "id": "governance",
+      "kind": "intermediate",
+      "label": "Externally supplied governed decision"
+    },
+    {
+      "id": "handover",
+      "kind": "intermediate",
+      "label": "Actual downstream handover"
+    },
+    {
+      "id": "record",
+      "kind": "intermediate",
+      "label": "Actual trace record"
+    },
+    {
+      "id": "delay",
+      "kind": "intermediate",
+      "label": "Elapsed waiting time"
+    },
+    {
+      "id": "effort",
+      "kind": "intermediate",
+      "label": "Actual rework effort"
+    },
+    {
+      "id": "quality",
+      "kind": "outcome",
+      "label": "Conforming share of transferred doors",
+      "metric": {
+        "unit": "percent",
+        "definition": "conforming transferred / all transferred"
+      }
+    },
+    {
+      "id": "escape",
+      "kind": "outcome",
+      "label": "Nonconforming doors transferred",
+      "metric": {
+        "unit": "count",
+        "definition": "nonconforming transferred doors"
+      }
+    },
+    {
+      "id": "flow",
+      "kind": "outcome",
+      "label": "Time from gate to handover",
+      "metric": {
+        "unit": "minutes",
+        "definition": "gate entry to actual handover"
+      }
+    },
+    {
+      "id": "trace",
+      "kind": "outcome",
+      "label": "Share of decisions with complete trace",
+      "metric": {
+        "unit": "percent",
+        "definition": "complete traced decisions / all decisions"
+      }
+    },
+    {
+      "id": "rework_outcome",
+      "kind": "outcome",
+      "label": "Rework minutes per door",
+      "metric": {
+        "unit": "minutes",
+        "definition": "actual rework labour minutes per door"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E01",
+      "source": "hold",
+      "target": "retention",
+      "status": "assumed",
+      "rationale": "Request may result in retention if authorized and executed",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E02",
+      "source": "inspect",
+      "target": "inspection",
+      "status": "assumed",
+      "rationale": "Request may result in inspection if authorized and resourced",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E03",
+      "source": "rework",
+      "target": "repair",
+      "status": "assumed",
+      "rationale": "Request may result in rework if authorized and resourced",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E04",
+      "source": "request",
+      "target": "submission",
+      "status": "assumed",
+      "rationale": "Request may submit context",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E05",
+      "source": "initial_condition",
+      "target": "state",
+      "status": "assumed",
+      "rationale": "Incoming condition contributes to current state",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E06",
+      "source": "capacity",
+      "target": "inspection",
+      "status": "assumed",
+      "rationale": "Capacity affects inspection availability",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E07",
+      "source": "capacity",
+      "target": "repair",
+      "status": "assumed",
+      "rationale": "Capacity affects rework availability",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E08",
+      "source": "repair",
+      "target": "state",
+      "status": "assumed",
+      "rationale": "Executed rework may change physical state",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E09",
+      "source": "repair",
+      "target": "effort",
+      "status": "assumed",
+      "rationale": "Executed rework consumes labour",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E10",
+      "source": "inspection",
+      "target": "evidence",
+      "status": "assumed",
+      "rationale": "Inspection produces observations, subject to measurement quality",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E11",
+      "source": "state",
+      "target": "evidence",
+      "status": "assumed",
+      "rationale": "Inspection observes the state at inspection time",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E12",
+      "source": "state",
+      "target": "validity",
+      "status": "assumed",
+      "rationale": "Changed state may invalidate prior evidence",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E13",
+      "source": "specification",
+      "target": "validity",
+      "status": "assumed",
+      "rationale": "Applicable scope and tolerance affect applicability",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E14",
+      "source": "retention",
+      "target": "handover",
+      "status": "assumed",
+      "rationale": "Effective retention prevents handover while maintained",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E15",
+      "source": "retention",
+      "target": "delay",
+      "status": "assumed",
+      "rationale": "Retention may increase waiting",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E16",
+      "source": "inspection",
+      "target": "delay",
+      "status": "assumed",
+      "rationale": "Inspection may increase waiting",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E17",
+      "source": "repair",
+      "target": "delay",
+      "status": "assumed",
+      "rationale": "Rework may increase waiting",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E18",
+      "source": "governance",
+      "target": "handover",
+      "status": "assumed",
+      "rationale": "Authorization may enable separately executed handover; does not cause execution alone",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E19",
+      "source": "state",
+      "target": "quality",
+      "status": "assumed",
+      "rationale": "Actual condition contributes to conformity of transferred population",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E20",
+      "source": "state",
+      "target": "escape",
+      "status": "assumed",
+      "rationale": "Nonconformity contributes to escape only if transferred",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E21",
+      "source": "handover",
+      "target": "quality",
+      "status": "assumed",
+      "rationale": "Transfer defines measured population",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E22",
+      "source": "handover",
+      "target": "escape",
+      "status": "assumed",
+      "rationale": "Transfer is necessary for an escape",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E23",
+      "source": "handover",
+      "target": "flow",
+      "status": "assumed",
+      "rationale": "Actual handover defines end of measured interval",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E24",
+      "source": "delay",
+      "target": "flow",
+      "status": "assumed",
+      "rationale": "Waiting contributes to lead time",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E25",
+      "source": "effort",
+      "target": "rework_outcome",
+      "status": "assumed",
+      "rationale": "Recorded labour contributes to rework metric",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E26",
+      "source": "record",
+      "target": "trace",
+      "status": "assumed",
+      "rationale": "Recorded completeness contributes to trace metric",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E27",
+      "source": "scope_rule",
+      "target": "validity",
+      "status": "unresolved",
+      "rationale": "Carry-over depends on approved scope rule; no rule supplied",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E28",
+      "source": "validity",
+      "target": "governance",
+      "status": "unresolved",
+      "rationale": "Evidence applicability is relevant to admissibility; mapping not implemented",
+      "reference": null,
+      "missing_evidence": "Industrial observations or approved domain rule required"
+    },
+    {
+      "id": "E29",
+      "source": "submission",
+      "target": "governance",
+      "status": "documented",
+      "rationale": "Contract requires complete evidence; submission is not authorization",
+      "reference": "governance/contracts/pp-door-release-v1.md",
+      "missing_evidence": null
+    },
+    {
+      "id": "E30",
+      "source": "governance",
+      "target": "record",
+      "status": "documented",
+      "rationale": "Classification must leave verifiable trace; normative requirement, not proof of execution",
+      "reference": "industrymodel.html#audit",
+      "missing_evidence": null
+    }
+  ]
+}
