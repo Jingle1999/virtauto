@@ -1,0 +1,197 @@
+{
+  "decision_object": {
+    "decision_id": "cdd-6efe21290ee66092046984f07569be6fe780a36ef73d75af9d9ee7ba1ee14d9d",
+    "decision_type": "pp-door-release-v1",
+    "timestamp": "2026-12-08T10:03:00Z",
+    "context": {
+      "synthetic": true,
+      "snapshot": {
+        "id": "S01",
+        "synthetic": true,
+        "door_id": "SYN-TVL-S01",
+        "as_of": "2026-12-08T10:03:00Z",
+        "states": [
+          {
+            "version": 1,
+            "at": "2026-12-08T10:00:00Z",
+            "condition": "synthetic inspected condition"
+          }
+        ],
+        "current_state_version": 1,
+        "evidence": [
+          {
+            "id": "S01-geometry",
+            "scope": "geometry",
+            "result": "PASS",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "ASSUMED_VALID",
+            "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+          },
+          {
+            "id": "S01-gap_flush",
+            "scope": "gap_flush",
+            "result": "PASS",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "ASSUMED_VALID",
+            "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+          },
+          {
+            "id": "S01-surface",
+            "scope": "surface",
+            "result": "PASS",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "ASSUMED_VALID",
+            "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+          }
+        ],
+        "events": [],
+        "lever_options": [
+          "hold",
+          "inspect",
+          "rework",
+          "request"
+        ],
+        "governance": {
+          "status": "NOT_EVALUATED",
+          "decision": null,
+          "decision_object_ref": null,
+          "trace_ref": null,
+          "illustrative_expectation": "ALLOW",
+          "expectation_source": "industrymodel.html#audit"
+        },
+        "handover": {
+          "status": "NOT_OBSERVED",
+          "at": null
+        },
+        "observed_outcomes": {
+          "quality": null,
+          "escape": null,
+          "flow": null,
+          "trace": null,
+          "rework_outcome": null
+        },
+        "redecision_triggers": [
+          "New inspection evidence",
+          "Changed physical state",
+          "Changed applicable specification"
+        ]
+      },
+      "semantic_boundary": "Structured inspection evidence only; descriptive text is not evaluated."
+    },
+    "governance": {
+      "mode": "SYNTHETIC_EVALUATION",
+      "authorization": false,
+      "physical_execution": false,
+      "authority": "LOCAL",
+      "operational_status": "NOT_EVALUATED"
+    },
+    "evidence": [
+      {
+        "id": "S01-geometry",
+        "scope": "geometry",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      },
+      {
+        "id": "S01-gap_flush",
+        "scope": "gap_flush",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      },
+      {
+        "id": "S01-surface",
+        "scope": "surface",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      }
+    ],
+    "alternatives": [
+      "ALLOW",
+      "HOLD",
+      "BLOCK"
+    ],
+    "selected_action": "ALLOW",
+    "expected_outcome": {},
+    "actual_outcome": {
+      "status": "NOT_OBSERVED"
+    },
+    "relationships": [],
+    "trace_id": "trace-6efe21290ee66092046984f07569be6fe780a36ef73d75af9d9ee7ba1ee14d9d",
+    "snapshot_id": "fa7066c46bcbd19af3eaf5b30153cf36452e7e3beee3a8766d73f57de1f2203b",
+    "contract": {
+      "id": "pp-door-release-v1",
+      "evaluation_version": "0.2.1",
+      "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+      "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+      "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+    },
+    "schema_version": "decision_object_v0.1"
+  },
+  "evaluation_trace": {
+    "schema_version": "cdd_synthetic_evaluation_trace_v0.2.1",
+    "trace_id": "trace-6efe21290ee66092046984f07569be6fe780a36ef73d75af9d9ee7ba1ee14d9d",
+    "decision_id": "cdd-6efe21290ee66092046984f07569be6fe780a36ef73d75af9d9ee7ba1ee14d9d",
+    "snapshot_id": "fa7066c46bcbd19af3eaf5b30153cf36452e7e3beee3a8766d73f57de1f2203b",
+    "timestamp": "2026-12-08T10:03:00Z",
+    "contract": {
+      "id": "pp-door-release-v1",
+      "evaluation_version": "0.2.1",
+      "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+      "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+      "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+    },
+    "verdict": "ALLOW",
+    "checks": [
+      {
+        "scope": "geometry",
+        "verdict": "ALLOW",
+        "reason": "Single current-state assumed-valid pass",
+        "evidence_ids": [
+          "S01-geometry"
+        ]
+      },
+      {
+        "scope": "gap_flush",
+        "verdict": "ALLOW",
+        "reason": "Single current-state assumed-valid pass",
+        "evidence_ids": [
+          "S01-gap_flush"
+        ]
+      },
+      {
+        "scope": "surface",
+        "verdict": "ALLOW",
+        "reason": "Single current-state assumed-valid pass",
+        "evidence_ids": [
+          "S01-surface"
+        ]
+      }
+    ],
+    "governance": {
+      "mode": "SYNTHETIC_EVALUATION",
+      "authorization": false,
+      "physical_execution": false,
+      "authority": "LOCAL",
+      "operational_status": "NOT_EVALUATED"
+    },
+    "decision_object_sha256": "0961676f1d3c0881966a00310691ea24b3d80b2cd8b999994b5dc8b54c2d10f7"
+  }
+}
