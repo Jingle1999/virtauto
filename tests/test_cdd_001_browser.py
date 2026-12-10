@@ -40,8 +40,11 @@ def test_scenarios_and_filter(browser_page, width):
             assert f'Current physical state version: {version}' in text
             assert f'Illustrative expectation only (not evaluated or authorized): {expected}' in text
             assert 'Governance status: NOT_EVALUATED' in text
-            assert 'Evaluated decision: Not available' in text
-            assert 'Audit Trace: Not available' in text
+            assert 'Operational evaluated decision: Not available' in text
+            assert f'Synthetic verdict: {dict(S01="ALLOW",S02="BLOCK",S03="HOLD")[scenario]}' in text
+            assert 'No operational authorization or physical execution' in text
+            assert content.locator('details.cdd-artifact').count() == 2
+            assert 'Operational Audit Trace: Not available' in text
             assert 'Actual handover: NOT_OBSERVED' in text
             assert content.locator(f'[data-status="{applicability}"]').count() == 3
             assert content.locator('details.cdd-edge').count() == 30
@@ -65,5 +68,23 @@ def test_missing_source_fails_closed(browser_page):
         page.wait_for_function("document.querySelector('#cdd-status').textContent.includes('CDD unavailable')")
         assert page.locator('#cdd-controls').is_hidden()
         assert page.locator('#cdd-content').inner_text() == ''
+    finally:
+        page.close()
+
+@pytest.mark.parametrize('mutation', ['missing','mismatch','authorization'])
+def test_invalid_evaluation_fails_closed(browser_page, mutation):
+    import json
+    browser, url = browser_page
+    page = browser.new_page()
+    try:
+        serve_repository(page)
+        result=json.loads((ROOT/'docs/cdd_001/outputs/s01_evaluation.json').read_text())
+        if mutation=='mismatch': result['evaluation_trace']['verdict']='BLOCK'
+        if mutation=='authorization': result['decision_object']['governance']['authorization']=True
+        page.route('**/outputs/s01_evaluation.json',lambda route: route.fulfill(status=404 if mutation=='missing' else 200, json=result))
+        page.goto(url)
+        page.wait_for_function("document.querySelector('#cdd-status').textContent.includes('CDD unavailable')")
+        assert page.locator('#cdd-content').inner_text()==''
+        assert page.locator('#cdd-controls').is_hidden()
     finally:
         page.close()

@@ -1,4 +1,4 @@
-/* Read-only projection of CDD-001. No decision evaluation or execution. */
+/* Read-only projection of CDD-001. Precomputed synthetic evaluation only; no browser evaluation or execution. */
 (() => {
   'use strict';
   const root = document.getElementById('cdd-001');
@@ -31,7 +31,7 @@
   }
   function fail() {
     content.replaceChildren(); controls.hidden = true;
-    status.textContent = 'CDD unavailable: source data could not be loaded or displayed. No decision evaluated.';
+    status.textContent = 'CDD unavailable: source data could not be loaded or displayed. No operational decision evaluated.';
   }
   function graph(parent, model, edges) {
     const wrap = el(parent, 'div', undefined, 'cdd-scroll');
@@ -69,7 +69,27 @@
       svgEl(svg,'text',{x:x+115,y:y+27,fill:color,'text-anchor':'middle','font-size':13},n.id);
     });
   }
-  function render(model, scenario) {
+  function equal(a,b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a)!==Array.isArray(b)) return false;
+    return Object.keys(a).length===Object.keys(b).length && Object.keys(a).every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]));
+  }
+  function evaluation(parent, scenario, result) {
+    const p=panel(parent,'Governed Decision Evaluation — precomputed synthetic result');
+    const o=result.decision_object, t=result.evaluation_trace;
+    const safe=g=>g && g.mode==='SYNTHETIC_EVALUATION' && g.authorization===false && g.physical_execution===false && g.authority==='LOCAL' && g.operational_status==='NOT_EVALUATED';
+    if (!equal(o.context.snapshot,scenario) || o.context.synthetic!==true || !safe(o.governance) || !equal(o.governance,t.governance) || !['ALLOW','HOLD','BLOCK'].includes(t.verdict) || o.selected_action!==t.verdict || o.trace_id!==t.trace_id || o.decision_id!==t.decision_id || o.snapshot_id!==t.snapshot_id || !equal(o.contract,t.contract) || o.timestamp!==scenario.as_of || t.timestamp!==o.timestamp || o.contract.evaluation_version!=='0.2.1' || o.actual_outcome.status!=='NOT_OBSERVED' || !equal(o.evidence,scenario.evidence)) throw Error('Evaluation mismatch');
+    const verdict=el(p,'h4',`Synthetic verdict: ${t.verdict}`,'cdd-status'); verdict.dataset.status=t.verdict;
+    el(p,'p','Precomputed Python evaluation; not a live decision. No operational authorization or physical execution. Decision authority stays local.');
+    el(p,'p',o.context.semantic_boundary);
+    el(p,'h4','Decision rationale by inspection scope');
+    list(p,t.checks.map(c=>`${c.scope}: ${c.verdict} — ${c.reason} (Evidence: ${c.evidence_ids.join(', ')})`));
+    fields(p,{'Evaluation version':o.contract.evaluation_version,'Snapshot ID':o.snapshot_id,'Contract SHA-256':o.contract.sha256,'Evaluator SHA-256':o.contract.evaluator_sha256,'Actual outcome':o.actual_outcome.status});
+    for (const [label,value] of [['Decision Object',o],['Synthetic Evaluation Trace (not an operational audit trace)',t]]) {
+      const d=el(p,'details',undefined,'cdd-artifact'); el(d,'summary',label); el(d,'pre',JSON.stringify(value,null,2));
+    }
+  }
+  function render(model, scenario, result) {
     content.replaceChildren();
     el(content,'p',`${model.id} v${model.version} · ${model.decision_product} · ${model.mode}`);
     const context=panel(content,`${scenario.id} — ${scenario.door_id}`);
@@ -89,8 +109,9 @@
       const td=el(tr,'td'); const badge=el(td,'span',e.applicability,'cdd-status'); badge.dataset.status=e.applicability;
       el(td,'p',e.reason); if(e.observation) el(td,'p',e.observation);
     });
-    const gov=panel(content,'Governance and observed execution');
-    fields(gov,{'Governance status':scenario.governance.status,'Evaluated decision':scenario.governance.decision,'Decision Object':scenario.governance.decision_object_ref,'Audit Trace':scenario.governance.trace_ref,'Actual handover':scenario.handover.status,'Handover time':scenario.handover.at});
+    evaluation(content,scenario,result);
+    const gov=panel(content,'Original scenario governance and observed execution (operational layer)');
+    fields(gov,{'Governance status':scenario.governance.status,'Operational evaluated decision':scenario.governance.decision,'Decision Object':scenario.governance.decision_object_ref,'Operational Audit Trace':scenario.governance.trace_ref,'Actual handover':scenario.handover.status,'Handover time':scenario.handover.at});
     el(gov,'p',`Illustrative expectation only (not evaluated or authorized): ${show(scenario.governance.illustrative_expectation)} · source: ${show(scenario.governance.expectation_source)}`);
     el(gov,'p',`Authoritative contract: ${model.contract_ref}`);
     el(gov,'h4','Re-decision triggers (descriptive only)'); list(gov,scenario.redecision_triggers);
@@ -115,12 +136,12 @@
       fields(d,{Rationale:e.rationale,Reference:e.reference,'Missing evidence':e.missing_evidence});
     });
   }
-  Promise.all([load('docs/cdd_001/model.json'),load('docs/cdd_001/scenarios.json')]).then(([model,scenarios])=>{
+  Promise.all([load('docs/cdd_001/model.json'),load('docs/cdd_001/scenarios.json'), ...['s01','s02','s03'].map(id=>load(`docs/cdd_001/outputs/${id}_evaluation.json`))]).then(([model,scenarios,...results])=>{
     if(model.mode!=='explanatory_only'||!Array.isArray(scenarios)||!scenarios.length) throw Error('Unexpected CDD data');
     scenarios.forEach(s=>option(scenarioSelect,s.id,`${s.id} — ${s.states[s.states.length-1].condition}`));
     option(filter,'all','All relationships');
     [...new Set(model.edges.map(e=>e.status))].sort().forEach(s=>option(filter,s,s));
-    const update=()=>{try {render(model,scenarios.find(s=>s.id===scenarioSelect.value)); status.textContent='Synthetic CDD loaded. No decision evaluated.';} catch(error){fail();}};
+    const update=()=>{try {render(model,scenarios.find(s=>s.id===scenarioSelect.value),results.find(r=>r.decision_object.context.snapshot.id===scenarioSelect.value)); status.textContent='Synthetic CDD and precomputed evaluation loaded. No operational decision evaluated.';} catch(error){fail();}};
     scenarioSelect.addEventListener('change',update); filter.addEventListener('change',update);
     controls.hidden=false; update();
   }).catch(fail);
