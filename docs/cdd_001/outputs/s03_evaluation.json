@@ -1,0 +1,214 @@
+{
+  "decision_object": {
+    "decision_id": "cdd-8a89ebf43d0bdd6a9ceff729578fd1a5d2c9c4b160ceff48283f38985789b9d2",
+    "decision_type": "pp-door-release-v1",
+    "timestamp": "2026-12-08T10:03:00Z",
+    "context": {
+      "synthetic": true,
+      "snapshot": {
+        "id": "S03",
+        "synthetic": true,
+        "door_id": "SYN-TVL-S03",
+        "as_of": "2026-12-08T10:03:00Z",
+        "states": [
+          {
+            "version": 1,
+            "at": "2026-12-08T10:00:00Z",
+            "condition": "synthetic inspected condition"
+          },
+          {
+            "version": 2,
+            "at": "2026-12-08T10:02:00Z",
+            "condition": "post-rework condition unverified"
+          }
+        ],
+        "current_state_version": 2,
+        "evidence": [
+          {
+            "id": "S03-geometry",
+            "scope": "geometry",
+            "result": "PASS",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "UNKNOWN",
+            "reason": "Rework scope overlap requires approved carry-over assessment"
+          },
+          {
+            "id": "S03-gap_flush",
+            "scope": "gap_flush",
+            "result": "PASS",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "UNKNOWN",
+            "reason": "Rework scope overlap requires approved carry-over assessment"
+          },
+          {
+            "id": "S03-surface",
+            "scope": "surface",
+            "result": "PASS",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "UNKNOWN",
+            "reason": "Rework scope overlap requires approved carry-over assessment"
+          }
+        ],
+        "events": [
+          {
+            "type": "rework_completed",
+            "at": "2026-12-08T10:02:00Z",
+            "from_version": 1,
+            "to_version": 2,
+            "affected_scope": [
+              "surface"
+            ],
+            "other_scope_impact": "UNKNOWN"
+          }
+        ],
+        "lever_options": [
+          "hold",
+          "inspect",
+          "rework",
+          "request"
+        ],
+        "governance": {
+          "status": "NOT_EVALUATED",
+          "decision": null,
+          "decision_object_ref": null,
+          "trace_ref": null,
+          "illustrative_expectation": null,
+          "expectation_source": null
+        },
+        "handover": {
+          "status": "NOT_OBSERVED",
+          "at": null
+        },
+        "observed_outcomes": {
+          "quality": null,
+          "escape": null,
+          "flow": null,
+          "trace": null,
+          "rework_outcome": null
+        },
+        "redecision_triggers": [
+          "New inspection evidence",
+          "Changed physical state",
+          "Changed applicable specification",
+          "Approved scope/carry-over assessment or fresh inspection of affected scopes"
+        ]
+      },
+      "semantic_boundary": "Structured inspection evidence only; descriptive text is not evaluated."
+    },
+    "governance": {
+      "mode": "SYNTHETIC_EVALUATION",
+      "authorization": false,
+      "physical_execution": false,
+      "authority": "LOCAL",
+      "operational_status": "NOT_EVALUATED"
+    },
+    "evidence": [
+      {
+        "id": "S03-geometry",
+        "scope": "geometry",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "UNKNOWN",
+        "reason": "Rework scope overlap requires approved carry-over assessment"
+      },
+      {
+        "id": "S03-gap_flush",
+        "scope": "gap_flush",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "UNKNOWN",
+        "reason": "Rework scope overlap requires approved carry-over assessment"
+      },
+      {
+        "id": "S03-surface",
+        "scope": "surface",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "UNKNOWN",
+        "reason": "Rework scope overlap requires approved carry-over assessment"
+      }
+    ],
+    "alternatives": [
+      "ALLOW",
+      "HOLD",
+      "BLOCK"
+    ],
+    "selected_action": "HOLD",
+    "expected_outcome": {},
+    "actual_outcome": {
+      "status": "NOT_OBSERVED"
+    },
+    "relationships": [],
+    "trace_id": "trace-8a89ebf43d0bdd6a9ceff729578fd1a5d2c9c4b160ceff48283f38985789b9d2",
+    "snapshot_id": "cf725ead07465e40541cd31025a34ef65a95d210f5fe7d77642b41b25d622d06",
+    "contract": {
+      "id": "pp-door-release-v1",
+      "evaluation_version": "0.2.1",
+      "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+      "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+      "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+    },
+    "schema_version": "decision_object_v0.1"
+  },
+  "evaluation_trace": {
+    "schema_version": "cdd_synthetic_evaluation_trace_v0.2.1",
+    "trace_id": "trace-8a89ebf43d0bdd6a9ceff729578fd1a5d2c9c4b160ceff48283f38985789b9d2",
+    "decision_id": "cdd-8a89ebf43d0bdd6a9ceff729578fd1a5d2c9c4b160ceff48283f38985789b9d2",
+    "snapshot_id": "cf725ead07465e40541cd31025a34ef65a95d210f5fe7d77642b41b25d622d06",
+    "timestamp": "2026-12-08T10:03:00Z",
+    "contract": {
+      "id": "pp-door-release-v1",
+      "evaluation_version": "0.2.1",
+      "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+      "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+      "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+    },
+    "verdict": "HOLD",
+    "checks": [
+      {
+        "scope": "geometry",
+        "verdict": "HOLD",
+        "reason": "Missing, ambiguous or inapplicable current-state evidence",
+        "evidence_ids": [
+          "S03-geometry"
+        ]
+      },
+      {
+        "scope": "gap_flush",
+        "verdict": "HOLD",
+        "reason": "Missing, ambiguous or inapplicable current-state evidence",
+        "evidence_ids": [
+          "S03-gap_flush"
+        ]
+      },
+      {
+        "scope": "surface",
+        "verdict": "HOLD",
+        "reason": "Missing, ambiguous or inapplicable current-state evidence",
+        "evidence_ids": [
+          "S03-surface"
+        ]
+      }
+    ],
+    "governance": {
+      "mode": "SYNTHETIC_EVALUATION",
+      "authorization": false,
+      "physical_execution": false,
+      "authority": "LOCAL",
+      "operational_status": "NOT_EVALUATED"
+    },
+    "decision_object_sha256": "4af8f54f1ca234d39fd6e633d80ffe872d0c72f2d26d129f8ab1e5ae9b3bf597"
+  }
+}

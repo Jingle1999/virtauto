@@ -1,0 +1,199 @@
+{
+  "decision_object": {
+    "decision_id": "cdd-048957253f69d7ed60b9f76ba664e1ec0e25f919c12cbc28becd317534dab02b",
+    "decision_type": "pp-door-release-v1",
+    "timestamp": "2026-12-08T10:03:00Z",
+    "context": {
+      "synthetic": true,
+      "snapshot": {
+        "id": "S02",
+        "synthetic": true,
+        "door_id": "SYN-TVL-S02",
+        "as_of": "2026-12-08T10:03:00Z",
+        "states": [
+          {
+            "version": 1,
+            "at": "2026-12-08T10:00:00Z",
+            "condition": "surface dent outside tolerance"
+          }
+        ],
+        "current_state_version": 1,
+        "evidence": [
+          {
+            "id": "S02-geometry",
+            "scope": "geometry",
+            "result": "PASS",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "ASSUMED_VALID",
+            "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+          },
+          {
+            "id": "S02-gap_flush",
+            "scope": "gap_flush",
+            "result": "PASS",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "ASSUMED_VALID",
+            "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+          },
+          {
+            "id": "S02-surface",
+            "scope": "surface",
+            "result": "FAIL",
+            "state_version": 1,
+            "inspection_version": 1,
+            "inspected_at": "2026-12-08T10:01:00Z",
+            "applicability": "ASSUMED_VALID",
+            "reason": "Synthetic unchanged state; inspection scope assumed applicable",
+            "observation": "Dent exceeds tolerance; numeric limit not supplied by repository"
+          }
+        ],
+        "events": [],
+        "lever_options": [
+          "hold",
+          "inspect",
+          "rework",
+          "request"
+        ],
+        "governance": {
+          "status": "NOT_EVALUATED",
+          "decision": null,
+          "decision_object_ref": null,
+          "trace_ref": null,
+          "illustrative_expectation": "BLOCK",
+          "expectation_source": "industrymodel.html#block"
+        },
+        "handover": {
+          "status": "NOT_OBSERVED",
+          "at": null
+        },
+        "observed_outcomes": {
+          "quality": null,
+          "escape": null,
+          "flow": null,
+          "trace": null,
+          "rework_outcome": null
+        },
+        "redecision_triggers": [
+          "New inspection evidence",
+          "Changed physical state",
+          "Changed applicable specification"
+        ]
+      },
+      "semantic_boundary": "Structured inspection evidence only; descriptive text is not evaluated."
+    },
+    "governance": {
+      "mode": "SYNTHETIC_EVALUATION",
+      "authorization": false,
+      "physical_execution": false,
+      "authority": "LOCAL",
+      "operational_status": "NOT_EVALUATED"
+    },
+    "evidence": [
+      {
+        "id": "S02-geometry",
+        "scope": "geometry",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      },
+      {
+        "id": "S02-gap_flush",
+        "scope": "gap_flush",
+        "result": "PASS",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable"
+      },
+      {
+        "id": "S02-surface",
+        "scope": "surface",
+        "result": "FAIL",
+        "state_version": 1,
+        "inspection_version": 1,
+        "inspected_at": "2026-12-08T10:01:00Z",
+        "applicability": "ASSUMED_VALID",
+        "reason": "Synthetic unchanged state; inspection scope assumed applicable",
+        "observation": "Dent exceeds tolerance; numeric limit not supplied by repository"
+      }
+    ],
+    "alternatives": [
+      "ALLOW",
+      "HOLD",
+      "BLOCK"
+    ],
+    "selected_action": "BLOCK",
+    "expected_outcome": {},
+    "actual_outcome": {
+      "status": "NOT_OBSERVED"
+    },
+    "relationships": [],
+    "trace_id": "trace-048957253f69d7ed60b9f76ba664e1ec0e25f919c12cbc28becd317534dab02b",
+    "snapshot_id": "224b49dfba2efccf70a23eda6438b8df0cd82d2e357c37b4e05abb756a73d5bb",
+    "contract": {
+      "id": "pp-door-release-v1",
+      "evaluation_version": "0.2.1",
+      "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+      "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+      "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+    },
+    "schema_version": "decision_object_v0.1"
+  },
+  "evaluation_trace": {
+    "schema_version": "cdd_synthetic_evaluation_trace_v0.2.1",
+    "trace_id": "trace-048957253f69d7ed60b9f76ba664e1ec0e25f919c12cbc28becd317534dab02b",
+    "decision_id": "cdd-048957253f69d7ed60b9f76ba664e1ec0e25f919c12cbc28becd317534dab02b",
+    "snapshot_id": "224b49dfba2efccf70a23eda6438b8df0cd82d2e357c37b4e05abb756a73d5bb",
+    "timestamp": "2026-12-08T10:03:00Z",
+    "contract": {
+      "id": "pp-door-release-v1",
+      "evaluation_version": "0.2.1",
+      "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+      "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+      "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+    },
+    "verdict": "BLOCK",
+    "checks": [
+      {
+        "scope": "geometry",
+        "verdict": "ALLOW",
+        "reason": "Single current-state assumed-valid pass",
+        "evidence_ids": [
+          "S02-geometry"
+        ]
+      },
+      {
+        "scope": "gap_flush",
+        "verdict": "ALLOW",
+        "reason": "Single current-state assumed-valid pass",
+        "evidence_ids": [
+          "S02-gap_flush"
+        ]
+      },
+      {
+        "scope": "surface",
+        "verdict": "BLOCK",
+        "reason": "Applicable failure; no supersession rule",
+        "evidence_ids": [
+          "S02-surface"
+        ]
+      }
+    ],
+    "governance": {
+      "mode": "SYNTHETIC_EVALUATION",
+      "authorization": false,
+      "physical_execution": false,
+      "authority": "LOCAL",
+      "operational_status": "NOT_EVALUATED"
+    },
+    "decision_object_sha256": "b41b43ce55eca483894c95208d903fa76dba0588ec49afad57d1d75e8a62758e"
+  }
+}
