@@ -15,3 +15,8 @@
 #cdd-001 table { width: 100%; border-collapse: collapse; }
 #cdd-001 th, #cdd-001 td { text-align: left; vertical-align: top; padding: .5rem; border-bottom: 1px solid #475569; }
 #cdd-001 li { margin-bottom: .4rem; }
+
+#cdd-001 .cdd-status[data-status="ALLOW"] { color: #86efac; }
+#cdd-001 .cdd-status[data-status="HOLD"] { color: #fde68a; }
+#cdd-001 .cdd-status[data-status="BLOCK"] { color: #fca5a5; }
+#cdd-001 .cdd-artifact pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; }
