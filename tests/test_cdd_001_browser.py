@@ -43,7 +43,7 @@ def test_scenarios_and_filter(browser_page, width):
             assert 'Operational evaluated decision: Not available' in text
             assert f'Synthetic verdict: {dict(S01="ALLOW",S02="BLOCK",S03="HOLD")[scenario]}' in text
             assert 'No operational authorization or physical execution' in text
-            assert content.locator('details.cdd-artifact').count() == 2
+            assert content.locator('details.cdd-artifact').count() == (5 if scenario == 'S03' else 2)
             assert 'Operational Audit Trace: Not available' in text
             assert 'Actual handover: NOT_OBSERVED' in text
             assert content.locator(f'[data-status="{applicability}"]').count() == 3
@@ -86,5 +86,43 @@ def test_invalid_evaluation_fails_closed(browser_page, mutation):
         page.wait_for_function("document.querySelector('#cdd-status').textContent.includes('CDD unavailable')")
         assert page.locator('#cdd-content').inner_text()==''
         assert page.locator('#cdd-controls').is_hidden()
+    finally:
+        page.close()
+
+@pytest.mark.parametrize('width', [1280,390])
+def test_simulation_paths(browser_page,width):
+    browser,url=browser_page
+    page=browser.new_page(viewport={'width':width,'height':900})
+    try:
+        serve_repository(page)
+        page.goto(url)
+        page.locator('#cdd-controls').wait_for(state='visible')
+        assert page.locator('#cdd-simulation').count()==0
+        page.select_option('#cdd-scenario','S03')
+        panel=page.locator('#cdd-simulation')
+        for case,verdict in [('SIM-01','HOLD'),('SIM-02','HOLD'),('SIM-03','ALLOW'),('SIM-04','BLOCK')]:
+            page.select_option('#cdd-simulation-case',case)
+            assert panel.locator('.cdd-simulation-comparison h4').all_text_contents()==['HOLD',verdict]
+            assert panel.locator('details').count()==3
+        panel.locator('summary').last.click()
+        assert panel.locator('details[open]').count()==1
+        page.select_option('#cdd-scenario','S02')
+        assert page.locator('#cdd-simulation').count()==0
+    finally:
+        page.close()
+
+@pytest.mark.parametrize('mutation',['missing','tampered'])
+def test_invalid_simulation_isolated(browser_page,mutation):
+    browser,url=browser_page
+    page=browser.new_page()
+    try:
+        serve_repository(page)
+        page.route('**/sim-03_simulation.json',lambda route:route.fulfill(status=404 if mutation=='missing' else 200,body='{}'))
+        page.goto(url)
+        page.locator('#cdd-controls').wait_for(state='visible')
+        page.select_option('#cdd-scenario','S03')
+        assert 'Simulation unavailable' in page.locator('#cdd-simulation').inner_text()
+        assert page.locator('#cdd-simulation-case').count()==0
+        assert 'Synthetic verdict: HOLD' in page.locator('#cdd-content').inner_text()
     finally:
         page.close()
