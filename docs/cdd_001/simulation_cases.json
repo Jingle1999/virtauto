@@ -1,0 +1,6 @@
+[
+  {"id":"SIM-01","action":"WAIT","assumed_results":{}},
+  {"id":"SIM-02","action":"INSPECT_SURFACE","assumed_results":{"surface":"PASS"}},
+  {"id":"SIM-03","action":"INSPECT_ALL","assumed_results":{"geometry":"PASS","gap_flush":"PASS","surface":"PASS"}},
+  {"id":"SIM-04","action":"INSPECT_ALL","assumed_results":{"geometry":"PASS","gap_flush":"PASS","surface":"FAIL"}}
+]

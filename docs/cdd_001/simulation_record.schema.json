@@ -1,0 +1,648 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "cdd_simulation_record_v0.3.1"
+    },
+    "mode": {
+      "const": "CONDITIONAL_SYNTHETIC_SIMULATION"
+    },
+    "case": {
+      "enum": [
+        {
+          "id": "SIM-01",
+          "action": "WAIT",
+          "assumed_results": {}
+        },
+        {
+          "id": "SIM-02",
+          "action": "INSPECT_SURFACE",
+          "assumed_results": {
+            "surface": "PASS"
+          }
+        },
+        {
+          "id": "SIM-03",
+          "action": "INSPECT_ALL",
+          "assumed_results": {
+            "geometry": "PASS",
+            "gap_flush": "PASS",
+            "surface": "PASS"
+          }
+        },
+        {
+          "id": "SIM-04",
+          "action": "INSPECT_ALL",
+          "assumed_results": {
+            "geometry": "PASS",
+            "gap_flush": "PASS",
+            "surface": "FAIL"
+          }
+        }
+      ]
+    },
+    "baseline_snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "future_snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "baseline_evaluation": {
+      "type": "object",
+      "properties": {
+        "decision_object": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "title": "Decision Object",
+          "type": "object",
+          "required": [
+            "decision_id",
+            "decision_type",
+            "timestamp",
+            "selected_action"
+          ],
+          "properties": {
+            "decision_id": {
+              "type": "string"
+            },
+            "decision_type": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "string"
+            },
+            "context": {
+              "type": "object"
+            },
+            "governance": {
+              "type": "object"
+            },
+            "evidence": {
+              "type": "array"
+            },
+            "alternatives": {
+              "type": "array"
+            },
+            "selected_action": {
+              "type": "string"
+            },
+            "expected_outcome": {
+              "type": "object"
+            },
+            "actual_outcome": {
+              "type": "object"
+            },
+            "relationships": {
+              "type": "array"
+            }
+          }
+        },
+        "evaluation_trace": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": "cdd_synthetic_evaluation_trace_v0.2.1"
+            },
+            "trace_id": {
+              "type": "string",
+              "pattern": "^trace-[a-f0-9]{64}$"
+            },
+            "decision_id": {
+              "type": "string",
+              "pattern": "^cdd-[a-f0-9]{64}$"
+            },
+            "snapshot_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "timestamp": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "contract": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "pp-door-release-v1"
+                },
+                "evaluation_version": {
+                  "const": "0.2.1"
+                },
+                "reference": {
+                  "const": "docs/cdd_001/evaluation_contract_v0.2.md"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "evaluator_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "evaluation_version",
+                "reference",
+                "sha256",
+                "evaluator_sha256"
+              ],
+              "additionalProperties": false
+            },
+            "verdict": {
+              "enum": [
+                "ALLOW",
+                "HOLD",
+                "BLOCK"
+              ]
+            },
+            "checks": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "enum": [
+                      "geometry",
+                      "gap_flush",
+                      "surface"
+                    ]
+                  },
+                  "verdict": {
+                    "enum": [
+                      "ALLOW",
+                      "HOLD",
+                      "BLOCK"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "verdict",
+                  "reason",
+                  "evidence_ids"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "governance": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "SYNTHETIC_EVALUATION"
+                },
+                "authorization": {
+                  "const": false
+                },
+                "physical_execution": {
+                  "const": false
+                },
+                "authority": {
+                  "const": "LOCAL"
+                },
+                "operational_status": {
+                  "const": "NOT_EVALUATED"
+                }
+              },
+              "required": [
+                "mode",
+                "authorization",
+                "physical_execution",
+                "authority",
+                "operational_status"
+              ],
+              "additionalProperties": false
+            },
+            "decision_object_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "schema_version",
+            "trace_id",
+            "decision_id",
+            "snapshot_id",
+            "timestamp",
+            "contract",
+            "verdict",
+            "checks",
+            "governance",
+            "decision_object_sha256"
+          ],
+          "additionalProperties": false,
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        }
+      },
+      "required": [
+        "decision_object",
+        "evaluation_trace"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "decision_object": {
+              "required": [
+                "governance",
+                "actual_outcome"
+              ],
+              "properties": {
+                "governance": {
+                  "const": {
+                    "mode": "SYNTHETIC_EVALUATION",
+                    "authorization": false,
+                    "physical_execution": false,
+                    "authority": "LOCAL",
+                    "operational_status": "NOT_EVALUATED"
+                  }
+                },
+                "actual_outcome": {
+                  "const": {
+                    "status": "NOT_OBSERVED"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "conditional_evaluation": {
+      "type": "object",
+      "properties": {
+        "decision_object": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "title": "Decision Object",
+          "type": "object",
+          "required": [
+            "decision_id",
+            "decision_type",
+            "timestamp",
+            "selected_action"
+          ],
+          "properties": {
+            "decision_id": {
+              "type": "string"
+            },
+            "decision_type": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "string"
+            },
+            "context": {
+              "type": "object"
+            },
+            "governance": {
+              "type": "object"
+            },
+            "evidence": {
+              "type": "array"
+            },
+            "alternatives": {
+              "type": "array"
+            },
+            "selected_action": {
+              "type": "string"
+            },
+            "expected_outcome": {
+              "type": "object"
+            },
+            "actual_outcome": {
+              "type": "object"
+            },
+            "relationships": {
+              "type": "array"
+            }
+          }
+        },
+        "evaluation_trace": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": "cdd_synthetic_evaluation_trace_v0.2.1"
+            },
+            "trace_id": {
+              "type": "string",
+              "pattern": "^trace-[a-f0-9]{64}$"
+            },
+            "decision_id": {
+              "type": "string",
+              "pattern": "^cdd-[a-f0-9]{64}$"
+            },
+            "snapshot_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "timestamp": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "contract": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "pp-door-release-v1"
+                },
+                "evaluation_version": {
+                  "const": "0.2.1"
+                },
+                "reference": {
+                  "const": "docs/cdd_001/evaluation_contract_v0.2.md"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "evaluator_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "evaluation_version",
+                "reference",
+                "sha256",
+                "evaluator_sha256"
+              ],
+              "additionalProperties": false
+            },
+            "verdict": {
+              "enum": [
+                "ALLOW",
+                "HOLD",
+                "BLOCK"
+              ]
+            },
+            "checks": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "enum": [
+                      "geometry",
+                      "gap_flush",
+                      "surface"
+                    ]
+                  },
+                  "verdict": {
+                    "enum": [
+                      "ALLOW",
+                      "HOLD",
+                      "BLOCK"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "scope",
+                  "verdict",
+                  "reason",
+                  "evidence_ids"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "governance": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "SYNTHETIC_EVALUATION"
+                },
+                "authorization": {
+                  "const": false
+                },
+                "physical_execution": {
+                  "const": false
+                },
+                "authority": {
+                  "const": "LOCAL"
+                },
+                "operational_status": {
+                  "const": "NOT_EVALUATED"
+                }
+              },
+              "required": [
+                "mode",
+                "authorization",
+                "physical_execution",
+                "authority",
+                "operational_status"
+              ],
+              "additionalProperties": false
+            },
+            "decision_object_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "schema_version",
+            "trace_id",
+            "decision_id",
+            "snapshot_id",
+            "timestamp",
+            "contract",
+            "verdict",
+            "checks",
+            "governance",
+            "decision_object_sha256"
+          ],
+          "additionalProperties": false,
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        }
+      },
+      "required": [
+        "decision_object",
+        "evaluation_trace"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "decision_object": {
+              "required": [
+                "governance",
+                "actual_outcome",
+                "context"
+              ],
+              "properties": {
+                "governance": {
+                  "const": {
+                    "mode": "SYNTHETIC_EVALUATION",
+                    "authorization": false,
+                    "physical_execution": false,
+                    "authority": "LOCAL",
+                    "operational_status": "NOT_EVALUATED"
+                  }
+                },
+                "actual_outcome": {
+                  "const": {
+                    "status": "NOT_OBSERVED"
+                  }
+                },
+                "context": {
+                  "type": "object",
+                  "required": [
+                    "simulation_provenance"
+                  ],
+                  "properties": {
+                    "simulation_provenance": {
+                      "type": "object",
+                      "required": [
+                        "mode",
+                        "case_id",
+                        "baseline_snapshot_id",
+                        "hypothetical_evidence_ids",
+                        "corpus_ingestion",
+                        "requires_simulation_record"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "mode": {
+                          "const": "CONDITIONAL_SYNTHETIC_SIMULATION"
+                        },
+                        "case_id": {
+                          "enum": [
+                            "SIM-01",
+                            "SIM-02",
+                            "SIM-03",
+                            "SIM-04"
+                          ]
+                        },
+                        "baseline_snapshot_id": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "hypothetical_evidence_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "uniqueItems": true
+                        },
+                        "corpus_ingestion": {
+                          "const": false
+                        },
+                        "requires_simulation_record": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "hypothetical_evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^S03-SIM-0[1-4]-(geometry|gap_flush|surface)-hypothetical$"
+      }
+    },
+    "assumptions": {
+      "const": {
+        "physical_state_unchanged": true,
+        "synthetic_offset_seconds": 60,
+        "inspection_results_hypothetical": true,
+        "actual_outcome": "NOT_OBSERVED"
+      }
+    },
+    "governance": {
+      "const": {
+        "authorization": false,
+        "physical_execution": false,
+        "corpus_ingestion": false
+      }
+    },
+    "contract_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "simulator_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "simulation_id": {
+      "type": "string",
+      "pattern": "^sim-[a-f0-9]{64}$"
+    },
+    "reference_provenance": {
+      "type": "object",
+      "required": [
+        "baseline_sha256",
+        "cases_sha256",
+        "case_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "baseline_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cases_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "case_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "case",
+    "baseline_snapshot_id",
+    "future_snapshot_id",
+    "baseline_evaluation",
+    "conditional_evaluation",
+    "hypothetical_evidence_ids",
+    "assumptions",
+    "governance",
+    "contract_sha256",
+    "simulator_sha256",
+    "simulation_id",
+    "reference_provenance"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
