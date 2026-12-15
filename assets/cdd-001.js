@@ -89,7 +89,48 @@
       const d=el(p,'details',undefined,'cdd-artifact'); el(d,'summary',label); el(d,'pre',JSON.stringify(value,null,2));
     }
   }
-  function render(model, scenario, result) {
+  // Byte pins generated offline from records accepted by validate_simulation_record.
+  // Integrity against the reviewed release, not a signature or browser evaluation.
+  const simulationPins = {"SIM-01": "e4c4fb84d46ab832c4ace7f52ec237ebaace1e27a6884e72abb2c90ef6c62efb", "SIM-02": "88fe07f99fcc7b647452a002258af8b627e6340d5b37643b3c4f16525223e84a", "SIM-03": "23aa31ec31a4e043b35279141873f0d59068697325bc3c6a4d74e069c78eed76", "SIM-04": "80beb101d0f1c74779dd676700eedbf83a1feb73cacd16d717c1053cac1e11b6"};
+  async function loadSimulation(id) {
+    const response = await fetch(`docs/cdd_001/simulations/${id.toLowerCase()}_simulation.json`, {credentials:'same-origin'});
+    if (!response.ok) throw Error('Simulation unavailable');
+    const bytes = await response.arrayBuffer();
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), b=>b.toString(16).padStart(2,'0')).join('');
+    if (hash !== simulationPins[id]) throw Error('Simulation integrity mismatch');
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function simulation(parent, scenario, result, records) {
+    const p=panel(parent,'Conditional Decision Simulation'); p.id='cdd-simulation';
+    el(p,'p','Simulation is not Observation. Precomputed hypothetical states only; no operational authorization, physical execution, corpus ingestion or observed outcome.');
+    if (!records || !records.every(r=>equal(r.baseline_evaluation,result) && equal(r.baseline_evaluation.decision_object.context.snapshot,scenario))) {
+      el(p,'p','Simulation unavailable: missing or inconsistent release data.'); return;
+    }
+    el(p,'label','Select simulation path').htmlFor='cdd-simulation-case';
+    const select=el(p,'select'); select.id='cdd-simulation-case';
+    records.forEach(r=>option(select,r.case.id,`${r.case.id} — ${r.case.action} (${Object.entries(r.case.assumed_results).map(([k,v])=>`${k}: ${v}`).join(', ') || 'no new evidence'})`));
+    const detail=el(p,'div'); detail.setAttribute('aria-live','polite');
+    function update() {
+      detail.replaceChildren();
+      const r=records.find(r=>r.case.id===select.value);
+      if (!r) return;
+      const {decision_object:o,evaluation_trace:t}=r.conditional_evaluation;
+      const comparison=el(detail,'div',undefined,'cdd-simulation-comparison');
+      for(const [label,v,at] of [['Baseline',result.evaluation_trace.verdict,scenario.as_of],['Conditional future',t.verdict,o.timestamp]]) {
+        const box=el(comparison,'div'); el(box,'p',`${label} · ${at}`); const h=el(box,'h4',v,'cdd-status'); h.dataset.status=v;
+      }
+      el(detail,'h4','Hypothetical new evidence — State V2');
+      fields(detail,Object.fromEntries(['geometry','gap_flush','surface'].map(k=>[k,r.case.assumed_results[k] || 'Not inspected'])));
+      el(detail,'p','Physical state unchanged; synthetic offset 60 seconds, not a predicted inspection duration.');
+      el(detail,'h4','Conditional rationale'); list(detail,t.checks.map(c=>`${c.scope}: ${c.verdict} — ${c.reason}`));
+      fields(detail,{'Simulation ID':r.simulation_id,'Baseline snapshot':r.baseline_snapshot_id,'Future snapshot':r.future_snapshot_id,'Actual outcome':r.assumptions.actual_outcome});
+      for(const [label,value] of [['Conditional Decision Object',o],['Conditional Synthetic Evaluation Trace',t],['Simulation Record',r]]) {
+        const d=el(detail,'details',undefined,'cdd-artifact'); el(d,'summary',label); el(d,'pre',JSON.stringify(value,null,2));
+      }
+    }
+    select.addEventListener('change',update); update();
+  }
+  function render(model, scenario, result, records) {
     content.replaceChildren();
     el(content,'p',`${model.id} v${model.version} · ${model.decision_product} · ${model.mode}`);
     const context=panel(content,`${scenario.id} — ${scenario.door_id}`);
@@ -110,6 +151,7 @@
       el(td,'p',e.reason); if(e.observation) el(td,'p',e.observation);
     });
     evaluation(content,scenario,result);
+    if (scenario.id==='S03') simulation(content,scenario,result,records);
     const gov=panel(content,'Original scenario governance and observed execution (operational layer)');
     fields(gov,{'Governance status':scenario.governance.status,'Operational evaluated decision':scenario.governance.decision,'Decision Object':scenario.governance.decision_object_ref,'Operational Audit Trace':scenario.governance.trace_ref,'Actual handover':scenario.handover.status,'Handover time':scenario.handover.at});
     el(gov,'p',`Illustrative expectation only (not evaluated or authorized): ${show(scenario.governance.illustrative_expectation)} · source: ${show(scenario.governance.expectation_source)}`);
@@ -136,12 +178,13 @@
       fields(d,{Rationale:e.rationale,Reference:e.reference,'Missing evidence':e.missing_evidence});
     });
   }
-  Promise.all([load('docs/cdd_001/model.json'),load('docs/cdd_001/scenarios.json'), ...['s01','s02','s03'].map(id=>load(`docs/cdd_001/outputs/${id}_evaluation.json`))]).then(([model,scenarios,...results])=>{
+  Promise.all([load('docs/cdd_001/model.json'),load('docs/cdd_001/scenarios.json'), ...['s01','s02','s03'].map(id=>load(`docs/cdd_001/outputs/${id}_evaluation.json`)), Promise.all(Object.keys(simulationPins).map(loadSimulation)).catch(()=>null)]).then(([model,scenarios,r1,r2,r3,records])=>{
+    const results=[r1,r2,r3];
     if(model.mode!=='explanatory_only'||!Array.isArray(scenarios)||!scenarios.length) throw Error('Unexpected CDD data');
     scenarios.forEach(s=>option(scenarioSelect,s.id,`${s.id} — ${s.states[s.states.length-1].condition}`));
     option(filter,'all','All relationships');
     [...new Set(model.edges.map(e=>e.status))].sort().forEach(s=>option(filter,s,s));
-    const update=()=>{try {render(model,scenarios.find(s=>s.id===scenarioSelect.value),results.find(r=>r.decision_object.context.snapshot.id===scenarioSelect.value)); status.textContent='Synthetic CDD and precomputed evaluation loaded. No operational decision evaluated.';} catch(error){fail();}};
+    const update=()=>{try {render(model,scenarios.find(s=>s.id===scenarioSelect.value),results.find(r=>r.decision_object.context.snapshot.id===scenarioSelect.value),records); status.textContent='Synthetic CDD and precomputed evaluation loaded. No operational decision evaluated.';} catch(error){fail();}};
     scenarioSelect.addEventListener('change',update); filter.addEventListener('change',update);
     controls.hidden=false; update();
   }).catch(fail);

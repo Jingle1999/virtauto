@@ -20,3 +20,7 @@
 #cdd-001 .cdd-status[data-status="HOLD"] { color: #fde68a; }
 #cdd-001 .cdd-status[data-status="BLOCK"] { color: #fca5a5; }
 #cdd-001 .cdd-artifact pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; }
+
+#cdd-simulation select { width: 100%; padding: .5rem; color: #e2e8f0; background: #101b30; border: 1px solid #64748b; border-radius: .35rem; }
+#cdd-001 .cdd-simulation-comparison { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: .75rem; margin: 1rem 0; }
+#cdd-001 .cdd-simulation-comparison > div { border: 1px solid #475569; padding: .75rem; border-radius: .35rem; }
