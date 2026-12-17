@@ -1,5 +1,7 @@
 import { loadDecisionObject } from "./loader.js";    
 
+    const de = document.documentElement.lang === 'de';
+    const localized = value => value && typeof value === 'object' && !Array.isArray(value) && ('en' in value || 'de' in value) ? (value[de ? 'de' : 'en'] ?? value.en ?? value.de) : value;
     const DECISION_OBJECT_URL =
     "./data/decision-object-energy-001.json";
 
@@ -17,7 +19,7 @@ import { loadDecisionObject } from "./loader.js";
       }
 
       if (typeof value === "boolean") {
-        return value ? "Yes" : "No";
+        return value ? (de ? "Ja" : "Yes") : (de ? "Nein" : "No");
       }
 
       if (Array.isArray(value)) {
@@ -120,18 +122,19 @@ import { loadDecisionObject } from "./loader.js";
 
         const title = document.createElement("div");
         title.className = "option-title";
-        title.textContent = getFirst(
+        title.textContent = formatValue(localized(getFirst(
           option.title,
           option.name,
           option.explanation,
           optionId
-        );
+        )));
 
         const description = document.createElement("div");
         description.className = "recommendation-description";
         description.textContent = getFirst(
           option.explanation,
           option.description,
+          option.risks?.join(" · "),
           "No additional explanation available."
         );
 
@@ -165,7 +168,7 @@ import { loadDecisionObject } from "./loader.js";
 
     const renderDecisionObject = (data) => {
       const title = getFirst(
-        data.title?.en,
+        localized(data.title),
         data.title,
         data.recommendation?.title,
         data.decision?.headline,
@@ -179,9 +182,10 @@ import { loadDecisionObject } from "./loader.js";
       const scope = data.scope || {};
       const trigger = data.trigger || {};
       const situation = data.situation || {};
+      const selected = (data.options || []).find(o => o.option_id === recommendation.recommended_option_id);
       const impact =
         data.expected_impact ||
-        recommendation.expected_effects ||
+        recommendation.expected_effects || selected?.expected_effects ||
         {};
 
       setText("decisionTitle", title);
@@ -189,6 +193,7 @@ import { loadDecisionObject } from "./loader.js";
       setText(
         "decisionDescription",
         getFirst(
+          localized(recommendation.reason),
           recommendation.explanation,
           recommendation.description,
           situation.summary,
@@ -255,7 +260,8 @@ import { loadDecisionObject } from "./loader.js";
       setText(
         "recommendationTitle",
         getFirst(
-          recommendation.title,
+          localized(recommendation.title),
+          localized(selected?.title),
           recommendation.headline,
           title
         )
@@ -264,6 +270,7 @@ import { loadDecisionObject } from "./loader.js";
       setText(
         "recommendationDescription",
         getFirst(
+          localized(recommendation.reason),
           recommendation.explanation,
           recommendation.description,
           "No recommendation explanation available."
@@ -278,7 +285,7 @@ import { loadDecisionObject } from "./loader.js";
       setText(
         "scoreBadge",
         `Score: ${getFirst(
-          recommendation.score,
+          recommendation.score, selected?.score,
           data.score,
           "—"
         )}`
@@ -297,7 +304,7 @@ import { loadDecisionObject } from "./loader.js";
       setText(
         "executionModeBadge",
         `Mode: ${getFirst(
-          governance.execution_mode,
+          governance.decision_mode, governance.execution_mode,
           data.execution_mode,
           "—"
         )}`
@@ -313,13 +320,15 @@ import { loadDecisionObject } from "./loader.js";
         ["Line", scope.line_id],
         ["Stations", scope.station_ids],
         ["Maximum power", situation.maximum_power_kw],
-        ["Threshold", situation.threshold_kw],
-        ["Excess", situation.excess_kw]
+        ["Threshold", getFirst(situation.peak_threshold_kw, situation.threshold_kw)],
+        ["Excess", getFirst(situation.excess_power_kw, situation.excess_kw)]
       ]);
 
       renderList("governanceList", [
         ["Status", getFirst(governance.status, data.status)],
-        ["Execution mode", governance.execution_mode],
+        ["Execution mode", getFirst(governance.decision_mode, governance.execution_mode)],
+        ["Verdict", governance.verdict],
+        ["Autonomous execution allowed", governance.autonomous_execution_allowed],
         ["Decision owner", governance.decision_owner],
         ["Required approvals", governance.required_approvals],
         ["Required reviews", governance.required_reviews],
