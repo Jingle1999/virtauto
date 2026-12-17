@@ -93,19 +93,20 @@ body{
 
     <div class="hero-top">
       <div>
-        <h1>Governed industrial runtime.<br>Live operational decision layer.</h1>
+        <h1>Governed industrial runtime.<br>Operational decision layer demonstration.</h1>
         <p>
           virtauto.OS exposes industrial runtime states, governance logic,
           operational admissibility and multi-agent orchestration as a unified
           industrial execution surface.
         </p>
       </div>
-      <div class="runtime-badge" id="runtimeBadge">Runtime Active</div>
+      <div class="runtime-badge" id="runtimeBadge">Demonstration mode</div>
     </div>
 
+    <p>Static example states and recorded events. No live industrial connection or physical execution.</p>
     <div class="hero-grid">
       <div class="hero-stat">
-        <div class="label">Runtime Health</div>
+        <div class="label">Example: runtime health</div>
         <div class="value ok" id="runtimeHealth">STABLE</div>
       </div>
       <div class="hero-stat">
@@ -117,7 +118,7 @@ body{
         <div class="value warn">ADVISORY</div>
       </div>
       <div class="hero-stat">
-        <div class="label">Latest Decision</div>
+        <div class="label">Latest recorded decision</div>
         <div class="value warn" id="latestDecision">LOADING</div>
       </div>
     </div>
@@ -126,7 +127,7 @@ body{
   <div class="grid">
 
     <div class="card">
-      <h2>GEORGE Decision Layer</h2>
+      <h2>GEORGE – governance example</h2>
       <div class="table">
         <div class="row">
           <div class="label">Final Decision</div>
@@ -276,19 +277,15 @@ async function loadEvents(){
         );
     }
 
-    document.getElementById("runtimeEvents").innerHTML = latestEvents.map(e => `
-      <div class="trace-item">
-        <div class="event-time">${e.timestamp || "—"}</div>
-        <div class="trace-title">${e.event || "runtime_event"}</div>
-        <div class="trace-meta">
-          ${(e.source || e.agent || "virtauto.OS")}
-          ${e.line ? " · " + e.line : ""}
-          ${e.result ? " · " + e.result : ""}
-          ${e.decision ? " · Decision: " + e.decision : ""}
-          ${e.message ? "<br>" + e.message : ""}
-        </div>
-      </div>
-    `).join("");
+    const target = document.getElementById("runtimeEvents");
+    target.replaceChildren();
+    for (const e of latestEvents) {
+      const item = document.createElement('div'); item.className = 'trace-item';
+      for (const [cls, value] of [['event-time', e.timestamp || '—'], ['trace-title', e.event || 'runtime_event'], ['trace-meta', [e.source || e.agent || 'virtauto.OS', e.line, e.result, e.decision, e.message].filter(Boolean).join(' · ')]]) {
+        const part = document.createElement('div'); part.className = cls; part.textContent = value; item.append(part);
+      }
+      target.append(item);
+    }
 
   }catch(error){
     document.getElementById("runtimeHealth").textContent = "DEGRADED";

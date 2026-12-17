@@ -93,19 +93,20 @@ body{
 
     <div class="hero-top">
       <div>
-        <h1>Governed Industrial Runtime.<br>Live operative Entscheidungsebene.</h1>
+        <h1>Governed Industrial Runtime.<br>Demonstration der operativen Entscheidungsebene.</h1>
         <p>
           virtauto.OS visualisiert industrielle Runtime-Zustände, Governance-Logik,
           operative Zulässigkeit und Multi-Agenten-Orchestrierung als einheitliche
           industrielle Ausführungsebene.
         </p>
       </div>
-      <div class="runtime-badge" id="runtimeBadge">Runtime Aktiv</div>
+      <div class="runtime-badge" id="runtimeBadge">Demonstrationsmodus</div>
     </div>
 
+    <p>Statische Beispielzustände und aufgezeichnete Ereignisse. Keine industrielle Live-Anbindung oder physische Ausführung.</p>
     <div class="hero-grid">
       <div class="hero-stat">
-        <div class="label">Runtime-Zustand</div>
+        <div class="label">Beispiel: Runtime-Zustand</div>
         <div class="value ok" id="runtimeHealth">STABIL</div>
       </div>
       <div class="hero-stat">
@@ -117,7 +118,7 @@ body{
         <div class="value warn">ADVISORY</div>
       </div>
       <div class="hero-stat">
-        <div class="label">Letzte Entscheidung</div>
+        <div class="label">Letzte aufgezeichnete Entscheidung</div>
         <div class="value warn" id="latestDecision">LÄDT</div>
       </div>
     </div>
@@ -126,7 +127,7 @@ body{
   <div class="grid">
 
     <div class="card">
-      <h2>GEORGE Entscheidungsinstanz</h2>
+      <h2>GEORGE – Governance-Beispiel</h2>
       <div class="table">
 
         <div class="row">
@@ -280,19 +281,15 @@ async function loadEvents(){
         );
     }
 
-    document.getElementById("runtimeEvents").innerHTML = latestEvents.map(e => `
-      <div class="trace-item">
-        <div class="event-time">${e.timestamp || "—"}</div>
-        <div class="trace-title">${e.event || "runtime_event"}</div>
-        <div class="trace-meta">
-          ${(e.source || e.agent || "virtauto.OS")}
-          ${e.line ? " · " + e.line : ""}
-          ${e.result ? " · " + e.result : ""}
-          ${e.decision ? " · Entscheidung: " + e.decision : ""}
-          ${e.message ? "<br>" + e.message : ""}
-        </div>
-      </div>
-    `).join("");
+    const target = document.getElementById("runtimeEvents");
+    target.replaceChildren();
+    for (const e of latestEvents) {
+      const item = document.createElement('div'); item.className = 'trace-item';
+      for (const [cls, value] of [['event-time', e.timestamp || '—'], ['trace-title', e.event || 'runtime_event'], ['trace-meta', [e.source || e.agent || 'virtauto.OS', e.line, e.result, e.decision, e.message].filter(Boolean).join(' · ')]]) {
+        const part = document.createElement('div'); part.className = cls; part.textContent = value; item.append(part);
+      }
+      target.append(item);
+    }
 
   }catch(error){
     document.getElementById("runtimeHealth").textContent = "EINGESCHRÄNKT";
