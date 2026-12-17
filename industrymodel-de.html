@@ -177,35 +177,13 @@
 
 <link rel="alternate" hreflang="en" href="https://www.virtauto.de/industrymodel.html" />
 <link rel="alternate" hreflang="de" href="https://www.virtauto.de/industrymodel-de.html" />
+<link rel="stylesheet" href="assets/cdd-001.css"/>
+<script defer src="assets/cdd-001.js"></script>
+<link rel="stylesheet" href="assets/year-end-2026.css"/>
 </head>
 
 <body>
-<header class="header">
-  <div class="container nav">
-    <a class="brand" href="index.html">virtauto<span class="badge">OS</span></a>
-
-    <nav id="menu" class="menu">
-        <a href="index-de.html">Start</a>
-        <a href="industrymodel.html" class="lang-btn">EN</a>
-        <a href="industrymodel-de.html" class="lang-btn active">DE</a>
-        <a href="decision-model-de.html">Entscheidungsmodell</a>
-        <a href="decision-demo-de.html">Entscheidungsdemo</a>
-        <a href="energy-steel-de.html">Real-Data-PoC</a>
-        <a href="biw-energy-de.html">Energie-Scan</a>
-        <a href="pilot-de.html">Pilot</a>
-        <a href="/status/">Status</a>
-        <a href="contact-de.html">Kontakt</a>
-        <a href="industrymodel.html">EN</a>
-        <a href="industrymodel-de.html">DE</a>
-        </nav>
-
-    <div id="agent-chips" class="agent-chips" aria-label="Agent health"></div>
-
-    <button class="burger" aria-label="Menu" type="button">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+<header class="va-year-header"><div class="va-year-nav"><a href="index-de.html" class="va-year-logo"><img src="assets/virtauto-logo.svg" alt="virtauto"/></a><nav aria-label="Hauptnavigation"><a href="index-de.html">Startseite</a> <a href="virtauto-os-de.html">virtauto.OS</a> <a href="industrymodel-de.html#cdd-001" aria-current="page">Industry Model</a> <a href="demo/decision-center/index-de.html">Decision Center</a> <a href="biw-energy-de.html">Energy Scan</a> <a href="status/index-de.html">Runtime</a> <a href="pilot-de.html">Pilotprogramm</a> <a href="contact-de.html">Kontakt</a></nav><div class="va-year-lang"><a href="industrymodel.html" hreflang="en" lang="en">EN</a> <a href="industrymodel-de.html" hreflang="de" lang="de" aria-current="page">DE</a></div></div></header><div aria-label="Agent health" class="agent-chips" id="agent-chips"></div>
 
 <main>
   <!-- HERO -->
@@ -1101,6 +1079,23 @@
 
   </section>
 
+  <section class="section" id="cdd-001" aria-labelledby="cdd-title">
+    <div class="container">
+      <h2 id="cdd-title">Entscheidungen erkunden — Kausales Entscheidungsdiagramm</h2>
+      <p>Darf die linke Vordertür an den nachgelagerten Produktionsprozess übergeben werden?</p>
+      <p>Synthetisches Kausalmodell und vorberechnete Entscheidungsbewertung. Keine Live-Bewertung, Autorisierung oder physische Ausführung. Der bestehende Decision Contract bleibt maßgeblich. S03 enthält vier vorberechnete bedingte Simulationspfade; hypothetische Nachweise sind keine Beobachtungen.</p>
+      <p id="cdd-status" role="status">CDD-Daten noch nicht geladen.</p>
+      <noscript>Die interaktive Ansicht benötigt JavaScript. Quelldaten sind unten verlinkt.</noscript>
+      <div id="cdd-controls" hidden>
+        <label for="cdd-scenario">Synthetisches Szenario</label>
+        <select id="cdd-scenario"></select>
+        <label for="cdd-filter">Nachweisstatus der Beziehungen</label>
+        <select id="cdd-filter"></select>
+      </div>
+      <p>Technische Detailansicht und unveränderte Quelldaten derzeit auf Englisch.</p><div id="cdd-content" lang="en"></div>
+      <p>Quellen: <a href="docs/cdd_001/model.json">Model JSON</a> · <a href="docs/cdd_001/scenarios.json">Scenario JSON</a> · <a href="docs/cdd_001/README.md">Modellgrenzen</a> · <a href="docs/cdd_001/evaluation_contract_v0.2.md">Synthetischer Bewertungsvertrag</a> · <a href="docs/cdd_001/simulation_contract_v0.3.md">Simulationsvertrag</a></p>
+    </div>
+  </section>
 </main>
 
 

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>virtauto Decision Center</title>
+  <link rel="stylesheet" href="css/decision-center.css">
+
+
+<link rel="stylesheet" href="../../assets/year-end-2026.css"/>
+</head>
+
+<body>
+<header class="va-year-header"><div class="va-year-nav"><a href="../../index-de.html" class="va-year-logo"><img src="../../assets/virtauto-logo.svg" alt="virtauto"/></a><nav aria-label="Hauptnavigation"><a href="../../index-de.html">Startseite</a> <a href="../../virtauto-os-de.html">virtauto.OS</a> <a href="../../industrymodel-de.html#cdd-001">Industry Model</a> <a href="index-de.html" aria-current="page">Decision Center</a> <a href="../../biw-energy-de.html">Energy Scan</a> <a href="../../status/index-de.html">Runtime</a> <a href="../../pilot-de.html">Pilotprogramm</a> <a href="../../contact-de.html">Kontakt</a></nav><div class="va-year-lang"><a href="index.html" hreflang="en" lang="en">EN</a> <a href="index-de.html" hreflang="de" lang="de" aria-current="page">DE</a></div></div></header>
+<p class="va-year-note">Technische Detailansicht und unveränderte Entscheidungsdaten derzeit auf Englisch.</p>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">V°</div>
+
+        <div>
+          <div class="brand-name">virtauto Decision Center</div>
+          <div class="brand-subtitle">
+            Entscheidungsintelligenz für industrielle Prozesse
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="button" href="../../biw-energy.html">
+          Energy Scan
+        </a>
+
+        <button
+          class="button button-primary"
+          type="button"
+          id="reloadButton"
+        >
+          Entscheidung neu laden
+        </button>
+      </div>
+    </header>
+
+    <div class="error-box" id="errorBox"></div>
+
+    <nav class="panel" aria-label="Entscheidungsanwendungsfalls">
+      <label for="useCase">Entscheidungsanwendungsfall</label>
+      <select id="useCase" class="standby-select"><option value="peak">Lastspitzenbegrenzung (bestehende Demo)</option><option value="standby">ENERGY-001 — Energiebewusster Standby</option></select>
+    </nav>
+    <section id="standbyCenter" hidden aria-label="ENERGY-001 standby demonstrator">
+      <section class="hero"><div class="eyebrow">ENERGY-001 · AUX-01 · Body-in-white</div><h1>Energiebewusste Standby-Entscheidungen</h1><p>Lokale Schweißkühlwasserpumpe bei ungeplantem Produktionsstillstand.</p><p class="standby-warning">Synthetische Demonstration · Vorberechnete Python-Ergebnisse · Keine physische Ausführung autorisiert.</p>
+      <label for="standbyScenario">Scenario</label> <select id="standbyScenario" class="standby-select"><option value="s01">S01 — Längerer Stillstand</option><option value="s02">S02 — Früher Wiederanlauf</option><option value="s03">S03 — Unzureichende Nachweise</option></select></section>
+      <p id="standbyStatus" role="status" aria-live="polite"></p><div id="standbyResult"></div>
+    </section>
+    <main id="decisionCenter">
+      <section class="hero">
+        <div class="eyebrow">Decision Center</div>
+
+        <h1 id="decisionTitle">
+          Loading Decision Object …
+        </h1>
+
+        <p class="hero-description" id="decisionDescription">
+          The Decision Center is loading the industrial context,
+          recommendation and governance data.
+        </p>
+
+        <div class="status-row">
+          <span class="badge" id="statusBadge">Status: —</span>
+          <span class="badge" id="priorityBadge">Priority: —</span>
+          <span class="badge" id="domainBadge">Domain: —</span>
+          <span class="badge" id="decisionIdBadge">ID: —</span>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="metric-card">
+          <div class="metric-label">Site</div>
+          <div class="metric-value" id="siteValue">—</div>
+          <div class="metric-subtitle">Industrial location</div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">Area / Line</div>
+          <div class="metric-value" id="lineValue">—</div>
+          <div class="metric-subtitle">Affected production scope</div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">Trigger</div>
+          <div class="metric-value" id="triggerValue">—</div>
+          <div class="metric-subtitle" id="triggerSubtitle">
+            Operational signal
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">Recommended action</div>
+          <div class="metric-value" id="actionValue">—</div>
+          <div class="metric-subtitle">
+            Proposed operational response
+          </div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div>
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-label">Recommendation</div>
+                <h2>Executive decision</h2>
+              </div>
+
+              <span class="badge badge-green" id="governanceBadge">
+                Governance: —
+              </span>
+            </div>
+
+            <div class="recommendation">
+              <div
+                class="recommendation-title"
+                id="recommendationTitle"
+              >
+                —
+              </div>
+
+              <div
+                class="recommendation-description"
+                id="recommendationDescription"
+              >
+                —
+              </div>
+
+              <div class="option-meta">
+                <span class="badge" id="scoreBadge">Score: —</span>
+                <span class="badge" id="confidenceBadge">
+                  Confidence: —
+                </span>
+                <span class="badge" id="executionModeBadge">
+                  Mode: —
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-label">Decision space</div>
+                <h2>Evaluated options</h2>
+              </div>
+            </div>
+
+            <div id="optionsContainer">
+              <div class="empty-state">
+                No options loaded yet.
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-label">Transparency</div>
+                <h2>Complete Decision Object</h2>
+              </div>
+            </div>
+
+            <details>
+              <summary>Show raw JSON</summary>
+              <pre id="rawJson">Loading …</pre>
+            </details>
+          </article>
+        </div>
+
+        <aside>
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-label">Industrial context</div>
+                <h2>Situation</h2>
+              </div>
+            </div>
+
+            <div class="list" id="situationList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-label">Governance</div>
+                <h2>Decision approval</h2>
+              </div>
+            </div>
+
+            <div class="list" id="governanceList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-label">Impact</div>
+                <h2>Expected effects</h2>
+              </div>
+            </div>
+
+            <div class="list" id="impactList"></div>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 virtauto®</span>
+      <span>Decision Object Viewer 0.1.0</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/renderer.js"></script>
+  
+</body>
+</html>

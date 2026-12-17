@@ -1,0 +1,16 @@
+/* Scoped public presentation; no decision or runtime logic. */
+.va-year-header{background:#0d1422;color:#e5edf8;border-bottom:1px solid #29384b;position:relative;z-index:20;font: 15px/1.5 system-ui,sans-serif}
+.va-year-nav{max-width:1280px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.va-year-logo img{display:block;width:130px;height:auto;max-width:100%}
+.va-year-nav nav{display:flex;flex:1 1 650px;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.va-year-nav a{color:#dbe7f6;text-decoration:none;padding:6px 0;white-space:normal}
+.va-year-nav a:hover,.va-year-nav a[aria-current]{color:#38bdf8;text-decoration:underline;text-underline-offset:5px}
+.va-year-lang{display:flex;gap:12px}.va-year-nav a:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
+.va-year-home .hero>.container.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1200px;margin:auto;padding:32px 24px}
+.va-year-home .hero img{width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:16px}
+.va-year-home .section>.container{max-width:1200px;margin:auto;padding-inline:24px}
+.va-year-home .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.va-demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.va-demo-grid article{display:flex;flex-direction:column;align-items:flex-start;padding:24px}.va-demo-grid article a{margin-top:auto}
+.va-year-home .actions{display:flex;flex-wrap:wrap;gap:12px}.va-year-home .footer-inner{max-width:1200px;margin:auto;padding:24px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}.va-year-home .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.va-year-note{padding:12px 24px;color:#cbd5e1;background:#172337}
+@media(max-width:760px){.va-year-nav{padding:12px 16px;gap:8px 16px}.va-year-nav nav{order:3;flex-basis:100%;gap:4px 16px}.va-year-lang{margin-left:auto}.va-year-home .hero>.container.split,.va-year-home .card-grid,.va-demo-grid{grid-template-columns:minmax(0,1fr)}.va-year-home .hero img{max-height:320px}}
