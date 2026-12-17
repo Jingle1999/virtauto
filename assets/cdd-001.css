@@ -24,3 +24,8 @@
 #cdd-simulation select { width: 100%; padding: .5rem; color: #e2e8f0; background: #101b30; border: 1px solid #64748b; border-radius: .35rem; }
 #cdd-001 .cdd-simulation-comparison { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: .75rem; margin: 1rem 0; }
 #cdd-001 .cdd-simulation-comparison > div { border: 1px solid #475569; padding: .75rem; border-radius: .35rem; }
+/* Keep short result labels intact; long evidence identifiers remain wrappable. */
+#cdd-001 table { min-width: 640px; }
+#cdd-001 th:nth-child(2), #cdd-001 td:nth-child(2) { white-space: nowrap; }
+#cdd-001 .cdd-panel { min-width: 0; }
+#cdd-001 .cdd-scroll { max-width: 100%; }
