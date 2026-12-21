@@ -1,0 +1,6 @@
+#wm-001 .wm-flow{display:flex;flex-wrap:wrap;gap:.6rem;list-style-position:inside;padding:0}
+#wm-001 .wm-flow li{flex:1 1 125px;padding:.8rem;border:1px solid #64748b;border-radius:.5rem}
+#wm-001 .wm-state{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;margin:1rem 0}
+#wm-001 .wm-state dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#wm-001 select{font:inherit;padding:.4rem;color:inherit;background:#182438;border:1px solid #64748b;border-radius:.3rem}
+#wm-001 pre{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "WM-S01",
+    "model_version": "0.1.0",
+    "as_of": "2026-01-01T10:00:00Z",
+    "synthetic": true,
+    "line_state": {
+      "value": "STOPPED",
+      "evidence": "ASSUMED"
+    },
+    "buffer_complete_sets": {
+      "value": 12,
+      "evidence": "ASSUMED"
+    },
+    "buffer_capacity_sets": 20,
+    "door_id": "DOOR-S01",
+    "door_state_version": 1,
+    "inspection_summary": {
+      "value": "PASS",
+      "evidence": "ASSUMED"
+    },
+    "restart_notice_min": {
+      "value": 15,
+      "evidence": "ASSUMED"
+    },
+    "aux_state": {
+      "value": "READY",
+      "evidence": "ASSUMED"
+    },
+    "actual_outcome": "NOT_OBSERVED",
+    "authorization": false
+  },
+  {
+    "id": "WM-S02",
+    "model_version": "0.1.0",
+    "as_of": "2026-01-01T10:00:00Z",
+    "synthetic": true,
+    "line_state": {
+      "value": "STOPPED",
+      "evidence": "ASSUMED"
+    },
+    "buffer_complete_sets": {
+      "value": 0,
+      "evidence": "ASSUMED"
+    },
+    "buffer_capacity_sets": 20,
+    "door_id": "DOOR-S02",
+    "door_state_version": 1,
+    "inspection_summary": {
+      "value": "FAIL",
+      "evidence": "ASSUMED"
+    },
+    "restart_notice_min": {
+      "value": 1,
+      "evidence": "ASSUMED"
+    },
+    "aux_state": {
+      "value": "READY",
+      "evidence": "ASSUMED"
+    },
+    "actual_outcome": "NOT_OBSERVED",
+    "authorization": false
+  },
+  {
+    "id": "WM-S03",
+    "model_version": "0.1.0",
+    "as_of": "2026-01-01T10:00:00Z",
+    "synthetic": true,
+    "line_state": {
+      "value": null,
+      "evidence": "UNKNOWN"
+    },
+    "buffer_complete_sets": {
+      "value": null,
+      "evidence": "UNKNOWN"
+    },
+    "buffer_capacity_sets": 20,
+    "door_id": "DOOR-S03",
+    "door_state_version": 1,
+    "inspection_summary": {
+      "value": null,
+      "evidence": "UNKNOWN"
+    },
+    "restart_notice_min": {
+      "value": null,
+      "evidence": "UNKNOWN"
+    },
+    "aux_state": {
+      "value": "READY",
+      "evidence": "ASSUMED"
+    },
+    "actual_outcome": "NOT_OBSERVED",
+    "authorization": false
+  }
+]
