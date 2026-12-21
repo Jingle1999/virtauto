@@ -1,0 +1,130 @@
+{
+  "id": "WM-001",
+  "version": "0.1.0",
+  "synthetic": true,
+  "authorization": false,
+  "line_id": "LINE-001",
+  "stations": [
+    {
+      "id": "SUP",
+      "en": "Material supply",
+      "de": "Teileversorgung"
+    },
+    {
+      "id": "BUF",
+      "en": "Component buffer",
+      "de": "Bauteilpuffer"
+    },
+    {
+      "id": "JOIN",
+      "en": "Subassembly and joining",
+      "de": "Vorbau und F\u00fcgen"
+    },
+    {
+      "id": "ASM",
+      "en": "Assembly and hemming",
+      "de": "Zusammenbau und Falzen"
+    },
+    {
+      "id": "QC",
+      "en": "Quality gate",
+      "de": "Qualit\u00e4tspr\u00fcfung"
+    },
+    {
+      "id": "OUT",
+      "en": "Output buffer",
+      "de": "Ausgangspuffer"
+    }
+  ],
+  "flows": [
+    {
+      "from": "SUP",
+      "to": "BUF"
+    },
+    {
+      "from": "BUF",
+      "to": "JOIN"
+    },
+    {
+      "from": "JOIN",
+      "to": "ASM"
+    },
+    {
+      "from": "ASM",
+      "to": "QC"
+    },
+    {
+      "from": "QC",
+      "to": "OUT"
+    }
+  ],
+  "resources": [
+    {
+      "id": "AUX-01",
+      "type": "cooling_circulation",
+      "station": "JOIN"
+    },
+    {
+      "id": "JOIN-01",
+      "type": "joining_cell",
+      "station": "JOIN"
+    },
+    {
+      "id": "HEM-01",
+      "type": "hemming_cell",
+      "station": "ASM"
+    },
+    {
+      "id": "INS-01",
+      "type": "inspection_cell",
+      "station": "QC"
+    }
+  ],
+  "components": [
+    {
+      "id": "PART-IN",
+      "type": "inner_panel"
+    },
+    {
+      "id": "PART-OUT",
+      "type": "outer_panel"
+    },
+    {
+      "id": "PART-REINF",
+      "type": "reinforcement_set"
+    }
+  ],
+  "product": {
+    "id": "PRODUCT-001",
+    "type": "front_left_door_assembly"
+  },
+  "bindings": [
+    {
+      "id": "ENERGY-001",
+      "status": "PLANNED",
+      "entities": [
+        "AUX-01",
+        "JOIN"
+      ]
+    },
+    {
+      "id": "CDD-001",
+      "status": "PLANNED",
+      "entities": [
+        "QC",
+        "PRODUCT-001"
+      ]
+    },
+    {
+      "id": "SUPPLY-001",
+      "status": "PLANNED",
+      "entities": [
+        "SUP",
+        "BUF",
+        "PART-IN",
+        "PART-OUT",
+        "PART-REINF"
+      ]
+    }
+  ]
+}
