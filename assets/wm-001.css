@@ -4,3 +4,11 @@
 #wm-001 .wm-state dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 #wm-001 select{font:inherit;padding:.4rem;color:inherit;background:#182438;border:1px solid #64748b;border-radius:.3rem}
 #wm-001 pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#wm-001 .wm-flow li{position:relative;background:#101b30;min-width:0}
+#wm-001 .wm-state{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+#wm-001 .wm-state>div{border:1px solid #334155;border-radius:.5rem;padding:.75rem;background:#101b30}
+#wm-001 .wm-state dt{font-size:.85rem;color:#cbd5e1;margin-bottom:.4rem}
+#wm-001 .wm-buffer{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:.6rem 0;max-width:320px}
+#wm-001 .wm-buffer span{height:14px;border:1px solid #64748b;border-radius:2px;background:#182438}
+#wm-001 .wm-buffer .filled{background:#2dd4bf}
+#wm-001 .wm-buffer .unknown{background:repeating-linear-gradient(45deg,#334155,#334155 3px,#64748b 3px,#64748b 5px)}
