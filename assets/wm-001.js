@@ -25,8 +25,11 @@
       const dl=el('dl','',details);dl.className='wm-state';
       const rows=[['line_state',t('Line state','Linienzustand')],['buffer_complete_sets',t('Complete component sets','Vollständige Bauteilsätze')],['inspection_summary',t('Illustrative inspection summary','Illustrativer Prüfstatus')],['restart_notice_min',t('Assumed restart notice (min)','Angenommene Wiederanlaufvorwarnzeit (min)')],['aux_state',t('Auxiliary state','Hilfsanlagenzustand')]];
       const translations={STOPPED:'Stillstand',RUNNING:'Produktion',PASS:'Bestanden',FAIL:'Nicht bestanden',READY:'Bereit'};
-      rows.forEach(([key,name])=>{const e=s[key];el('dt',name,dl);el('dd',e.value===null?t('Unknown','Unbekannt'):String(de?(translations[e.value]??e.value):e.value)+' · '+t('Assumed','Angenommen'),dl);});
+      rows.forEach(([key,name])=>{const e=s[key];const card=el('div','',dl);el('dt',name,card);el('dd',e.value===null?t('Unknown','Unbekannt'):String(de?(translations[e.value]??e.value):e.value)+' · '+t('Assumed','Angenommen'),card);});
       el('p',t('Capacity: ','Kapazität: ')+s.buffer_capacity_sets+' '+t('sets (synthetic)','Sätze (synthetisch)'),details);
+      const count=s.buffer_complete_sets.value, capacity=s.buffer_capacity_sets;
+      const meter=el('div','',details);meter.className='wm-buffer';meter.setAttribute('role','img');meter.setAttribute('aria-label',t('Buffer: ','Puffer: ')+(count===null?t('Unknown','Unbekannt'):count+'/'+capacity));
+      for(let i=0;i<capacity;i++){const cell=el('span','',meter);cell.className=count===null?'unknown':i<count?'filled':'';}
       const raw=el('details','',details);el('summary',t('Show snapshot and content hash','Zustand und Inhaltshash anzeigen'),raw);el('pre',JSON.stringify(x,null,2),raw);
     }
     select.addEventListener('change',render);render();
