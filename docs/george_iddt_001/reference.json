@@ -1,0 +1,290 @@
+{
+  "id": "GEORGE-IDDT-001",
+  "version": "0.1",
+  "mode": "OFFLINE_HUMAN_GUARDED_REFERENCE",
+  "governance": {
+    "synthetic": true,
+    "operational_audit": false,
+    "authorization": false,
+    "execution_permitted": false,
+    "corpus_ingestion_permitted": false,
+    "actual_outcome": "NOT_OBSERVED",
+    "authority": "LOCAL_UNCHANGED"
+  },
+  "sources": [
+    {
+      "path": "docs/george_iddt_001/contract.md",
+      "sha256": "027e398478412f6f5c82875545818b041f25f9e161a6d5a303cef3defff403f3"
+    },
+    {
+      "path": "ops/contracts/george_contract_v1.json",
+      "sha256": "2f579388a06eaba87c0be996af61e1e96eebac7eedf125e0558c97da1b344da9"
+    },
+    {
+      "path": "ops/contracts/george_contract_v1.md",
+      "sha256": "54adec11ab56e5d1935f901391836aa77c7eba27191f82cb91af4b549d8ff4e5"
+    },
+    {
+      "path": "docs/iddt_001/reference.json",
+      "sha256": "f5a2d261fc3663430bd649513b04cc98b14ce96806ad95ed69b18b1b47318589"
+    },
+    {
+      "path": "virtauto_mvp/george_iddt_001.py",
+      "sha256": "691ed3e1433d8fb190a0e62261cbc48ff92a4323dc13377c7a86f6c6c3c445b3"
+    },
+    {
+      "path": "virtauto_mvp/industrial_reference.py",
+      "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+    }
+  ],
+  "records": [
+    {
+      "coordination_id": "george-iddt-721f237bebf012bab87ba302123a80f6ee72efd1f185bed030b1d60c965708b8",
+      "case_id": "IDDT-A",
+      "iddt_record_id": "iddt-34b4e7f6b1cf2eef02123314bf816d212e3b17d31945c49b9ae7e3ec45f88a5e",
+      "world_snapshot_sha256": "18e332e5374b8545979a27d05aa651fab426d9b6ce427c7fba9923b5bdd06c50",
+      "local_decisions": {
+        "QUALITY": "ALLOW",
+        "ENERGY": {
+          "conditional_preferred_state": "DEEP_ECO",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "SUPPLY": {
+          "conditional_preferred_option": "WAIT",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        }
+      },
+      "trace_refs": {
+        "ENERGY": "iddt-trace-8fff17aae860fea1fbbd4610785a8c0e6c5021251aabdee8e514786948a31315",
+        "SUPPLY": "iddt-trace-f4d3ca4e60b7cf794b14baad4ae103ed4a4df85907f75c8e0dbf48135e8c38be",
+        "QUALITY": "iddt-trace-9ec7adc97dafb8a1c199899bcf417ac21374013b2bb1abec17b62c7498b47ead"
+      },
+      "review_flags": [
+        "HUMAN_REVIEW_REQUIRED"
+      ],
+      "status": "HUMAN_REVIEW_ONLY",
+      "actions": [],
+      "global_release": false,
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    },
+    {
+      "coordination_id": "george-iddt-356b383b5a3bceeac03ad0b244c7c0f2404e29d4426aa7ca64e0f6149e2a0a0f",
+      "case_id": "IDDT-B",
+      "iddt_record_id": "iddt-6c510c1eed66cc718eb0a5ab0b40d5eba616507a98afc25a70d6155e5bff3c57",
+      "world_snapshot_sha256": "0433fdc343d1d810b756311c111a4df8479988d7e7ce4e6e806cb0e962dcdc49",
+      "local_decisions": {
+        "QUALITY": "BLOCK",
+        "ENERGY": {
+          "conditional_preferred_state": "READY",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "BLOCK",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "SUPPLY": {
+          "conditional_preferred_option": "EXPEDITE_REPLENISH",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        }
+      },
+      "trace_refs": {
+        "ENERGY": "iddt-trace-8ea1968fb62fee80fc0e3e814d0e8afd11e859cfe83693e7e57785ea19df67c5",
+        "SUPPLY": "iddt-trace-b902cbe3e4fe9c043fe5ffdc61520947c618a30157021bbf3096cc544c18c233",
+        "QUALITY": "iddt-trace-78a46dabbe159eeb821fd9dea2dc59f0029b38d045d1dc04ce91763ec88cd393"
+      },
+      "review_flags": [
+        "HUMAN_REVIEW_REQUIRED",
+        "QUALITY_LOCAL_GATE_BLOCK",
+        "PRIORITY_SUPPLY_REVIEW"
+      ],
+      "status": "HUMAN_REVIEW_ONLY",
+      "actions": [],
+      "global_release": false,
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    },
+    {
+      "coordination_id": "george-iddt-7c98d2e6651774e41716139b7c9581c6d4bb06b84a2fbe750f8ae4e46b73a5e8",
+      "case_id": "IDDT-C",
+      "iddt_record_id": "iddt-5dda494ef1f313f9ea1590cdb8890b8ae6078dc26960594888e8617b0bac65c3",
+      "world_snapshot_sha256": "9f4ac0e4ef3f8a2be6be74a6fa57c90fa4ae12d1d6c57518a56d475a775d4417",
+      "local_decisions": {
+        "QUALITY": "HOLD",
+        "ENERGY": {
+          "conditional_preferred_state": "READY",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "SUPPLY": {
+          "conditional_preferred_option": null,
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        }
+      },
+      "trace_refs": {
+        "ENERGY": "iddt-trace-bb9f5c16fef1bdc26c46e78655c4540c5f382a48e652631006a20c4b83575596",
+        "SUPPLY": "iddt-trace-c46f8839368763c816b81f513b2d22909a7295b2e4476e8b8bdbb3a36c19177d",
+        "QUALITY": "iddt-trace-f17ae5a9f30225e789e1c887b390b9182a252f72778bc9fcb8dee74c9c0558d4"
+      },
+      "review_flags": [
+        "HUMAN_REVIEW_REQUIRED",
+        "QUALITY_EVIDENCE_INCOMPLETE",
+        "MATERIAL_EVIDENCE_OR_FEASIBILITY_REVIEW"
+      ],
+      "status": "HUMAN_REVIEW_ONLY",
+      "actions": [],
+      "global_release": false,
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    },
+    {
+      "coordination_id": "george-iddt-5e1f969dc9e0ed782900ba865d4295bad02e9ca6554dc5ea7657e366aaf9c30c",
+      "case_id": "IDDT-B-FUTURE",
+      "iddt_record_id": "iddt-ca2e8677b0e49a1627f3eabca241ddf2a03068659885be001a1522000e84ddac",
+      "world_snapshot_sha256": "9f66ac71b695d6e24f6869c7a5d8fcbd422e80a04e29f1c3525202ddc61f1a97",
+      "local_decisions": {
+        "QUALITY": "BLOCK",
+        "ENERGY": {
+          "conditional_preferred_state": "READY",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "BLOCK",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "SUPPLY": {
+          "conditional_preferred_option": "WAIT",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        }
+      },
+      "trace_refs": {
+        "ENERGY": "iddt-trace-84877613389b493ccc3f90abf5b9d55b28d5190279d713f9e27e6732e3b86140",
+        "SUPPLY": "iddt-trace-08510f27240f4f5d84333f55123909a3b74d9b1676c539554dcd2032668245ca",
+        "QUALITY": "iddt-trace-a93b8815277bfe295d6994b500d059b86277d98c4297ff4a912dfced8822f4d8"
+      },
+      "review_flags": [
+        "HUMAN_REVIEW_REQUIRED",
+        "QUALITY_LOCAL_GATE_BLOCK"
+      ],
+      "status": "HUMAN_REVIEW_ONLY",
+      "actions": [],
+      "global_release": false,
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    },
+    {
+      "coordination_id": "george-iddt-78d6c51758d9e9ac2b31d04ef8652c949adc77f7aacac159548b315bd25290f3",
+      "case_id": "IDDT-B-CONFLICT",
+      "iddt_record_id": "iddt-7e4121c48be6dcb60811f296c752b0c80639aa907150594e9c7a092f92bfae62",
+      "world_snapshot_sha256": "2ca3bcdd1c13b6d6f1a349a34af1b02a8112f437d1ef55cbea18809454989048",
+      "local_decisions": {
+        "QUALITY": "BLOCK",
+        "ENERGY": {
+          "conditional_preferred_state": "ECO",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "SUPPLY": {
+          "conditional_preferred_option": "EXPEDITE_REPLENISH",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        }
+      },
+      "trace_refs": {
+        "ENERGY": "iddt-trace-743e07d7bf66065586aace2ddff257af1f454853d0c217654dd98d91a970289e",
+        "SUPPLY": "iddt-trace-b02cc3484de6cb7df3dd47e09d06a3d499773a31edb1302df50e54f9e72ad7d8",
+        "QUALITY": "iddt-trace-fa61c119cd0ad41858104a5a2418795170b7e23e123426abb17da42d0484bbe8"
+      },
+      "review_flags": [
+        "HUMAN_REVIEW_REQUIRED",
+        "QUALITY_LOCAL_GATE_BLOCK",
+        "PRIORITY_SUPPLY_REVIEW",
+        "RESTART_AND_SUPPLY_COORDINATION_REQUIRED"
+      ],
+      "status": "HUMAN_REVIEW_ONLY",
+      "actions": [],
+      "global_release": false,
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    }
+  ]
+}

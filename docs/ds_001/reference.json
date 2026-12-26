@@ -1,0 +1,2682 @@
+{
+  "id": "DS-001",
+  "version": "0.1",
+  "governance": {
+    "synthetic": true,
+    "operational_audit": false,
+    "authorization": false,
+    "execution_permitted": false,
+    "corpus_ingestion_permitted": false,
+    "actual_outcome": "NOT_OBSERVED",
+    "authority": "LOCAL_UNCHANGED"
+  },
+  "records": [
+    {
+      "simulation_id": "ds-9439c0b1a7fc2174a852bff83c703f4a12ce9482813ddc4c0f6be216df44fb86",
+      "schema_version": "ds_001_record_v0.1",
+      "kind": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "ENERGY",
+      "case": {
+        "id": "E-SIM-01",
+        "domain": "ENERGY",
+        "baseline": "S03",
+        "assumptions": {}
+      },
+      "baseline_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "baseline_input_sha256": "69484849f7c92c3e3ed290abd8e67a22cd787a605abb7293aedde5c7037c20bf",
+      "hypothetical_input": {
+        "model_version": "energy-001-v0.2",
+        "decision_timestamp": "2026-11-10T20:31:00+01:00",
+        "equipment_id": "AUX-01",
+        "synthetic": true,
+        "advisory_only": true,
+        "trigger": {
+          "stop_confirmed": {
+            "value": true,
+            "evidence": "ASSUMED"
+          },
+          "welding_active": {
+            "value": false,
+            "evidence": "ASSUMED"
+          },
+          "current_state": "READY"
+        },
+        "decision_context": {
+          "guaranteed_restart_notice_min": {
+            "value": null,
+            "evidence": "UNKNOWN"
+          },
+          "thermal_permission": {
+            "READY": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "ECO": {
+              "value": null,
+              "evidence": "UNKNOWN"
+            },
+            "DEEP_ECO": {
+              "value": null,
+              "evidence": "UNKNOWN"
+            }
+          },
+          "state_approval": {
+            "READY": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "DEEP_ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            }
+          },
+          "energy_price_eur_per_kwh": {
+            "value": 0.2,
+            "evidence": "ASSUMED"
+          }
+        },
+        "alternatives": [
+          {
+            "state": "READY",
+            "power_kw": 12,
+            "transition_energy_kwh": 0,
+            "restart_duration_min": 0
+          },
+          {
+            "state": "ECO",
+            "power_kw": 6,
+            "transition_energy_kwh": 0.15,
+            "restart_duration_min": 2
+          },
+          {
+            "state": "DEEP_ECO",
+            "power_kw": 2,
+            "transition_energy_kwh": 0.8,
+            "restart_duration_min": 8
+          }
+        ],
+        "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+        "scenario_id": "S03-E-SIM-01",
+        "analysis_horizon_min": 30
+      },
+      "hypothetical_input_sha256": "b5ca084a9fbcb6d4e3c5b934342cd3691f3b06a1506ce3d5e34b516268c6ba4a",
+      "hypothetical_evidence_pointers": [],
+      "time_offset_seconds": 60,
+      "decision_object": {
+        "decision_id": "ENERGY-001-S03-E-SIM-01",
+        "decision_type": "ENERGY_AWARE_STANDBY",
+        "timestamp": "2026-11-10T20:31:00+01:00",
+        "context": {
+          "scenario_id": "S03-E-SIM-01",
+          "equipment_id": "AUX-01",
+          "synthetic": true,
+          "advisory_only": true,
+          "analysis_horizon_min": 30.0,
+          "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+          "simulation_provenance": {
+            "mode": "CONDITIONAL_SYNTHETIC_SIMULATION",
+            "case_id": "E-SIM-01",
+            "baseline_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+            "hypothetical_evidence_pointers": [],
+            "corpus_ingestion": false,
+            "requires_simulation_record": true
+          }
+        },
+        "governance": {
+          "conditional_preferred_state": "READY",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "evidence": [
+          {
+            "field": "guaranteed_restart_notice_min",
+            "status": "UNKNOWN"
+          },
+          {
+            "field": "thermal_permission",
+            "status": {
+              "READY": "ASSUMED",
+              "ECO": "UNKNOWN",
+              "DEEP_ECO": "UNKNOWN"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "state": "READY",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "ALLOW",
+            "energy_kwh": 6.0,
+            "energy_cost_eur": 1.2,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 0.0,
+            "reasons": []
+          },
+          {
+            "state": "ECO",
+            "scenario_feasibility": "HOLD",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "HOLD",
+            "energy_kwh": 3.15,
+            "energy_cost_eur": 0.63,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 2.0,
+            "reasons": [
+              "ECO thermal permission is UNKNOWN",
+              "Guaranteed restart notice is UNKNOWN"
+            ]
+          },
+          {
+            "state": "DEEP_ECO",
+            "scenario_feasibility": "HOLD",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "HOLD",
+            "energy_kwh": 1.8,
+            "energy_cost_eur": 0.36,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 8.0,
+            "reasons": [
+              "DEEP_ECO thermal permission is UNKNOWN",
+              "Guaranteed restart notice is UNKNOWN"
+            ]
+          }
+        ],
+        "selected_action": "HOLD",
+        "expected_outcome": {
+          "conditional_energy_saving_kwh": 0.0,
+          "conditional_avoided_energy_cost_eur": 0.0,
+          "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+          "production_impact_cost_eur": null,
+          "net_benefit_eur": null,
+          "realised_savings_claim": false
+        },
+        "actual_outcome": {},
+        "relationships": [],
+        "trace_id": null,
+        "snapshot_id": null,
+        "contract": {
+          "id": "ENERGY-001",
+          "version": "v0.2-p0",
+          "execution_mode": "PROPOSE_ONLY"
+        },
+        "schema_version": "decision_object_v0.1"
+      },
+      "decision_object_sha256": "3bd4bc78789800361bdc3d57031bd484c562fd63b3fb103bc395cb5f1d579618",
+      "native_decision_object_sha256": "c0d89ff49625a3d4bca79ee60b1dd9bccc565f8d77cc082d670dca31a5eb2e00",
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      },
+      "sources": [
+        {
+          "path": "docs/ds_001/cases.json",
+          "sha256": "2460293da55fc50f70eebbdd71093cb52728b0a8987b9a967790e5eb107872af"
+        },
+        {
+          "path": "docs/ds_001/contract.md",
+          "sha256": "481931473b1413b68f063afb426039833e60749efbafafe0c2a8144a639a5e5d"
+        },
+        {
+          "path": "virtauto_mvp/ds_001.py",
+          "sha256": "fcdb05919839bff6460340a73a8200a76fd6701c9997a60e4b20743ec9886eb8"
+        },
+        {
+          "path": "virtauto_mvp/industrial_reference.py",
+          "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+        },
+        {
+          "path": "docs/dt_001/reference.json",
+          "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+        },
+        {
+          "path": "virtauto_mvp/energy_001.py",
+          "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+        }
+      ]
+    },
+    {
+      "simulation_id": "ds-9f87d00593dc97f27e3c5c4d122a869d73e2ec8a98a01e909b04d25f90fcfaf1",
+      "schema_version": "ds_001_record_v0.1",
+      "kind": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "ENERGY",
+      "case": {
+        "id": "E-SIM-02",
+        "domain": "ENERGY",
+        "baseline": "S03",
+        "assumptions": {
+          "notice": 15,
+          "eco_thermal": true,
+          "deep_thermal": true
+        }
+      },
+      "baseline_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "baseline_input_sha256": "69484849f7c92c3e3ed290abd8e67a22cd787a605abb7293aedde5c7037c20bf",
+      "hypothetical_input": {
+        "model_version": "energy-001-v0.2",
+        "decision_timestamp": "2026-11-10T20:31:00+01:00",
+        "equipment_id": "AUX-01",
+        "synthetic": true,
+        "advisory_only": true,
+        "trigger": {
+          "stop_confirmed": {
+            "value": true,
+            "evidence": "ASSUMED"
+          },
+          "welding_active": {
+            "value": false,
+            "evidence": "ASSUMED"
+          },
+          "current_state": "READY"
+        },
+        "decision_context": {
+          "guaranteed_restart_notice_min": {
+            "value": 15,
+            "evidence": "ASSUMED"
+          },
+          "thermal_permission": {
+            "READY": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "DEEP_ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            }
+          },
+          "state_approval": {
+            "READY": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "DEEP_ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            }
+          },
+          "energy_price_eur_per_kwh": {
+            "value": 0.2,
+            "evidence": "ASSUMED"
+          }
+        },
+        "alternatives": [
+          {
+            "state": "READY",
+            "power_kw": 12,
+            "transition_energy_kwh": 0,
+            "restart_duration_min": 0
+          },
+          {
+            "state": "ECO",
+            "power_kw": 6,
+            "transition_energy_kwh": 0.15,
+            "restart_duration_min": 2
+          },
+          {
+            "state": "DEEP_ECO",
+            "power_kw": 2,
+            "transition_energy_kwh": 0.8,
+            "restart_duration_min": 8
+          }
+        ],
+        "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+        "scenario_id": "S03-E-SIM-02",
+        "analysis_horizon_min": 30
+      },
+      "hypothetical_input_sha256": "6e894e552bf36ffbe997e5dd9a619ecc4c1a76147cb9c6c2bdbcbedf6450857a",
+      "hypothetical_evidence_pointers": [
+        "/decision_context/guaranteed_restart_notice_min",
+        "/decision_context/thermal_permission/ECO",
+        "/decision_context/thermal_permission/DEEP_ECO"
+      ],
+      "time_offset_seconds": 60,
+      "decision_object": {
+        "decision_id": "ENERGY-001-S03-E-SIM-02",
+        "decision_type": "ENERGY_AWARE_STANDBY",
+        "timestamp": "2026-11-10T20:31:00+01:00",
+        "context": {
+          "scenario_id": "S03-E-SIM-02",
+          "equipment_id": "AUX-01",
+          "synthetic": true,
+          "advisory_only": true,
+          "analysis_horizon_min": 30.0,
+          "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+          "simulation_provenance": {
+            "mode": "CONDITIONAL_SYNTHETIC_SIMULATION",
+            "case_id": "E-SIM-02",
+            "baseline_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+            "hypothetical_evidence_pointers": [
+              "/decision_context/guaranteed_restart_notice_min",
+              "/decision_context/thermal_permission/ECO",
+              "/decision_context/thermal_permission/DEEP_ECO"
+            ],
+            "corpus_ingestion": false,
+            "requires_simulation_record": true
+          }
+        },
+        "governance": {
+          "conditional_preferred_state": "DEEP_ECO",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "evidence": [
+          {
+            "field": "guaranteed_restart_notice_min",
+            "status": "ASSUMED"
+          },
+          {
+            "field": "thermal_permission",
+            "status": {
+              "READY": "ASSUMED",
+              "ECO": "ASSUMED",
+              "DEEP_ECO": "ASSUMED"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "state": "READY",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "ALLOW",
+            "energy_kwh": 6.0,
+            "energy_cost_eur": 1.2,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 0.0,
+            "reasons": []
+          },
+          {
+            "state": "ECO",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "HOLD",
+            "energy_kwh": 3.15,
+            "energy_cost_eur": 0.63,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 2.0,
+            "reasons": [
+              "Conditionally feasible under synthetic scenario assumptions only; no operational authorization",
+              "Realtime gate: assumed evidence cannot authorize a physical state change"
+            ]
+          },
+          {
+            "state": "DEEP_ECO",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "HOLD",
+            "energy_kwh": 1.8,
+            "energy_cost_eur": 0.36,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 8.0,
+            "reasons": [
+              "Conditionally feasible under synthetic scenario assumptions only; no operational authorization",
+              "Realtime gate: assumed evidence cannot authorize a physical state change"
+            ]
+          }
+        ],
+        "selected_action": "HOLD",
+        "expected_outcome": {
+          "conditional_energy_saving_kwh": 4.2,
+          "conditional_avoided_energy_cost_eur": 0.84,
+          "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+          "production_impact_cost_eur": null,
+          "net_benefit_eur": null,
+          "realised_savings_claim": false
+        },
+        "actual_outcome": {},
+        "relationships": [],
+        "trace_id": null,
+        "snapshot_id": null,
+        "contract": {
+          "id": "ENERGY-001",
+          "version": "v0.2-p0",
+          "execution_mode": "PROPOSE_ONLY"
+        },
+        "schema_version": "decision_object_v0.1"
+      },
+      "decision_object_sha256": "f5b20ebdce72375475868e8ee07d15e6f2d0362ffc7493e245faa7d174a45099",
+      "native_decision_object_sha256": "3a8bbba88ff4d8ac67a9166bc830434767a132047105d53231858237588a4d34",
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      },
+      "sources": [
+        {
+          "path": "docs/ds_001/cases.json",
+          "sha256": "2460293da55fc50f70eebbdd71093cb52728b0a8987b9a967790e5eb107872af"
+        },
+        {
+          "path": "docs/ds_001/contract.md",
+          "sha256": "481931473b1413b68f063afb426039833e60749efbafafe0c2a8144a639a5e5d"
+        },
+        {
+          "path": "virtauto_mvp/ds_001.py",
+          "sha256": "fcdb05919839bff6460340a73a8200a76fd6701c9997a60e4b20743ec9886eb8"
+        },
+        {
+          "path": "virtauto_mvp/industrial_reference.py",
+          "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+        },
+        {
+          "path": "docs/dt_001/reference.json",
+          "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+        },
+        {
+          "path": "virtauto_mvp/energy_001.py",
+          "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+        }
+      ]
+    },
+    {
+      "simulation_id": "ds-e0253637ba6d1ee21dce8baa928f1e316061b957a15bd6e21fc4ad37c470620c",
+      "schema_version": "ds_001_record_v0.1",
+      "kind": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "ENERGY",
+      "case": {
+        "id": "E-SIM-03",
+        "domain": "ENERGY",
+        "baseline": "S03",
+        "assumptions": {
+          "notice": 1,
+          "eco_thermal": true,
+          "deep_thermal": true
+        }
+      },
+      "baseline_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "baseline_input_sha256": "69484849f7c92c3e3ed290abd8e67a22cd787a605abb7293aedde5c7037c20bf",
+      "hypothetical_input": {
+        "model_version": "energy-001-v0.2",
+        "decision_timestamp": "2026-11-10T20:31:00+01:00",
+        "equipment_id": "AUX-01",
+        "synthetic": true,
+        "advisory_only": true,
+        "trigger": {
+          "stop_confirmed": {
+            "value": true,
+            "evidence": "ASSUMED"
+          },
+          "welding_active": {
+            "value": false,
+            "evidence": "ASSUMED"
+          },
+          "current_state": "READY"
+        },
+        "decision_context": {
+          "guaranteed_restart_notice_min": {
+            "value": 1,
+            "evidence": "ASSUMED"
+          },
+          "thermal_permission": {
+            "READY": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "DEEP_ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            }
+          },
+          "state_approval": {
+            "READY": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "DEEP_ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            }
+          },
+          "energy_price_eur_per_kwh": {
+            "value": 0.2,
+            "evidence": "ASSUMED"
+          }
+        },
+        "alternatives": [
+          {
+            "state": "READY",
+            "power_kw": 12,
+            "transition_energy_kwh": 0,
+            "restart_duration_min": 0
+          },
+          {
+            "state": "ECO",
+            "power_kw": 6,
+            "transition_energy_kwh": 0.15,
+            "restart_duration_min": 2
+          },
+          {
+            "state": "DEEP_ECO",
+            "power_kw": 2,
+            "transition_energy_kwh": 0.8,
+            "restart_duration_min": 8
+          }
+        ],
+        "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+        "scenario_id": "S03-E-SIM-03",
+        "analysis_horizon_min": 30
+      },
+      "hypothetical_input_sha256": "d3c24451c2061caf01b8e896f893e78afe9d2168bcde1bbc817e278a5fda8912",
+      "hypothetical_evidence_pointers": [
+        "/decision_context/guaranteed_restart_notice_min",
+        "/decision_context/thermal_permission/ECO",
+        "/decision_context/thermal_permission/DEEP_ECO"
+      ],
+      "time_offset_seconds": 60,
+      "decision_object": {
+        "decision_id": "ENERGY-001-S03-E-SIM-03",
+        "decision_type": "ENERGY_AWARE_STANDBY",
+        "timestamp": "2026-11-10T20:31:00+01:00",
+        "context": {
+          "scenario_id": "S03-E-SIM-03",
+          "equipment_id": "AUX-01",
+          "synthetic": true,
+          "advisory_only": true,
+          "analysis_horizon_min": 30.0,
+          "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+          "simulation_provenance": {
+            "mode": "CONDITIONAL_SYNTHETIC_SIMULATION",
+            "case_id": "E-SIM-03",
+            "baseline_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+            "hypothetical_evidence_pointers": [
+              "/decision_context/guaranteed_restart_notice_min",
+              "/decision_context/thermal_permission/ECO",
+              "/decision_context/thermal_permission/DEEP_ECO"
+            ],
+            "corpus_ingestion": false,
+            "requires_simulation_record": true
+          }
+        },
+        "governance": {
+          "conditional_preferred_state": "READY",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "BLOCK",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "evidence": [
+          {
+            "field": "guaranteed_restart_notice_min",
+            "status": "ASSUMED"
+          },
+          {
+            "field": "thermal_permission",
+            "status": {
+              "READY": "ASSUMED",
+              "ECO": "ASSUMED",
+              "DEEP_ECO": "ASSUMED"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "state": "READY",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "ALLOW",
+            "energy_kwh": 6.0,
+            "energy_cost_eur": 1.2,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 0.0,
+            "reasons": []
+          },
+          {
+            "state": "ECO",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "BLOCK",
+            "energy_kwh": 3.15,
+            "energy_cost_eur": 0.63,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 2.0,
+            "reasons": [
+              "ECO requires 2 min to restart, but only 1 min of restart notice is assumed"
+            ]
+          },
+          {
+            "state": "DEEP_ECO",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "BLOCK",
+            "energy_kwh": 1.8,
+            "energy_cost_eur": 0.36,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 8.0,
+            "reasons": [
+              "DEEP_ECO requires 8 min to restart, but only 1 min of restart notice is assumed"
+            ]
+          }
+        ],
+        "selected_action": "BLOCK",
+        "expected_outcome": {
+          "conditional_energy_saving_kwh": 0.0,
+          "conditional_avoided_energy_cost_eur": 0.0,
+          "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+          "production_impact_cost_eur": null,
+          "net_benefit_eur": null,
+          "realised_savings_claim": false
+        },
+        "actual_outcome": {},
+        "relationships": [],
+        "trace_id": null,
+        "snapshot_id": null,
+        "contract": {
+          "id": "ENERGY-001",
+          "version": "v0.2-p0",
+          "execution_mode": "PROPOSE_ONLY"
+        },
+        "schema_version": "decision_object_v0.1"
+      },
+      "decision_object_sha256": "1511ef7614df8f05aa30f35e262ddd2d145baaa98eda88dfb776199d0fbdacda",
+      "native_decision_object_sha256": "444a682f66238d6a4ba19a06eb188d87a43053df0a300c4bc609c1301b09dffa",
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      },
+      "sources": [
+        {
+          "path": "docs/ds_001/cases.json",
+          "sha256": "2460293da55fc50f70eebbdd71093cb52728b0a8987b9a967790e5eb107872af"
+        },
+        {
+          "path": "docs/ds_001/contract.md",
+          "sha256": "481931473b1413b68f063afb426039833e60749efbafafe0c2a8144a639a5e5d"
+        },
+        {
+          "path": "virtauto_mvp/ds_001.py",
+          "sha256": "fcdb05919839bff6460340a73a8200a76fd6701c9997a60e4b20743ec9886eb8"
+        },
+        {
+          "path": "virtauto_mvp/industrial_reference.py",
+          "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+        },
+        {
+          "path": "docs/dt_001/reference.json",
+          "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+        },
+        {
+          "path": "virtauto_mvp/energy_001.py",
+          "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+        }
+      ]
+    },
+    {
+      "simulation_id": "ds-f94eb2a78181a1bb592c6f8a61dc210f5e84211dd243782107d59c6355f34710",
+      "schema_version": "ds_001_record_v0.1",
+      "kind": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "ENERGY",
+      "case": {
+        "id": "E-SIM-04",
+        "domain": "ENERGY",
+        "baseline": "S03",
+        "assumptions": {
+          "notice": 15,
+          "eco_thermal": true,
+          "deep_thermal": false
+        }
+      },
+      "baseline_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "baseline_input_sha256": "69484849f7c92c3e3ed290abd8e67a22cd787a605abb7293aedde5c7037c20bf",
+      "hypothetical_input": {
+        "model_version": "energy-001-v0.2",
+        "decision_timestamp": "2026-11-10T20:31:00+01:00",
+        "equipment_id": "AUX-01",
+        "synthetic": true,
+        "advisory_only": true,
+        "trigger": {
+          "stop_confirmed": {
+            "value": true,
+            "evidence": "ASSUMED"
+          },
+          "welding_active": {
+            "value": false,
+            "evidence": "ASSUMED"
+          },
+          "current_state": "READY"
+        },
+        "decision_context": {
+          "guaranteed_restart_notice_min": {
+            "value": 15,
+            "evidence": "ASSUMED"
+          },
+          "thermal_permission": {
+            "READY": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "DEEP_ECO": {
+              "value": false,
+              "evidence": "ASSUMED"
+            }
+          },
+          "state_approval": {
+            "READY": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            },
+            "DEEP_ECO": {
+              "value": true,
+              "evidence": "ASSUMED"
+            }
+          },
+          "energy_price_eur_per_kwh": {
+            "value": 0.2,
+            "evidence": "ASSUMED"
+          }
+        },
+        "alternatives": [
+          {
+            "state": "READY",
+            "power_kw": 12,
+            "transition_energy_kwh": 0,
+            "restart_duration_min": 0
+          },
+          {
+            "state": "ECO",
+            "power_kw": 6,
+            "transition_energy_kwh": 0.15,
+            "restart_duration_min": 2
+          },
+          {
+            "state": "DEEP_ECO",
+            "power_kw": 2,
+            "transition_energy_kwh": 0.8,
+            "restart_duration_min": 8
+          }
+        ],
+        "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+        "scenario_id": "S03-E-SIM-04",
+        "analysis_horizon_min": 30
+      },
+      "hypothetical_input_sha256": "60972a854fe774ba5d273916f9afcc790f4d0b544f689a175ddd191a504add74",
+      "hypothetical_evidence_pointers": [
+        "/decision_context/guaranteed_restart_notice_min",
+        "/decision_context/thermal_permission/ECO",
+        "/decision_context/thermal_permission/DEEP_ECO"
+      ],
+      "time_offset_seconds": 60,
+      "decision_object": {
+        "decision_id": "ENERGY-001-S03-E-SIM-04",
+        "decision_type": "ENERGY_AWARE_STANDBY",
+        "timestamp": "2026-11-10T20:31:00+01:00",
+        "context": {
+          "scenario_id": "S03-E-SIM-04",
+          "equipment_id": "AUX-01",
+          "synthetic": true,
+          "advisory_only": true,
+          "analysis_horizon_min": 30.0,
+          "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+          "simulation_provenance": {
+            "mode": "CONDITIONAL_SYNTHETIC_SIMULATION",
+            "case_id": "E-SIM-04",
+            "baseline_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+            "hypothetical_evidence_pointers": [
+              "/decision_context/guaranteed_restart_notice_min",
+              "/decision_context/thermal_permission/ECO",
+              "/decision_context/thermal_permission/DEEP_ECO"
+            ],
+            "corpus_ingestion": false,
+            "requires_simulation_record": true
+          }
+        },
+        "governance": {
+          "conditional_preferred_state": "ECO",
+          "realtime_recommended_state": "READY",
+          "baseline_status": "ALLOW",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+        },
+        "evidence": [
+          {
+            "field": "guaranteed_restart_notice_min",
+            "status": "ASSUMED"
+          },
+          {
+            "field": "thermal_permission",
+            "status": {
+              "READY": "ASSUMED",
+              "ECO": "ASSUMED",
+              "DEEP_ECO": "ASSUMED"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "state": "READY",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "ALLOW",
+            "energy_kwh": 6.0,
+            "energy_cost_eur": 1.2,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 0.0,
+            "reasons": []
+          },
+          {
+            "state": "ECO",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "HOLD",
+            "energy_kwh": 3.15,
+            "energy_cost_eur": 0.63,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 2.0,
+            "reasons": [
+              "Conditionally feasible under synthetic scenario assumptions only; no operational authorization",
+              "Realtime gate: assumed evidence cannot authorize a physical state change"
+            ]
+          },
+          {
+            "state": "DEEP_ECO",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "realtime_status": "BLOCK",
+            "energy_kwh": 1.8,
+            "energy_cost_eur": 0.36,
+            "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+            "restart_duration_min": 8.0,
+            "reasons": [
+              "DEEP_ECO is prohibited by thermal constraint"
+            ]
+          }
+        ],
+        "selected_action": "HOLD",
+        "expected_outcome": {
+          "conditional_energy_saving_kwh": 2.85,
+          "conditional_avoided_energy_cost_eur": 0.57,
+          "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+          "production_impact_cost_eur": null,
+          "net_benefit_eur": null,
+          "realised_savings_claim": false
+        },
+        "actual_outcome": {},
+        "relationships": [],
+        "trace_id": null,
+        "snapshot_id": null,
+        "contract": {
+          "id": "ENERGY-001",
+          "version": "v0.2-p0",
+          "execution_mode": "PROPOSE_ONLY"
+        },
+        "schema_version": "decision_object_v0.1"
+      },
+      "decision_object_sha256": "4a239677de5733e230ef331fddc56663aa2017e733ec9d92e32a35989f595297",
+      "native_decision_object_sha256": "7a6c37efaeaf8761e168a73f2638c97ada20c40e28ef72cdd86b159aef55a742",
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      },
+      "sources": [
+        {
+          "path": "docs/ds_001/cases.json",
+          "sha256": "2460293da55fc50f70eebbdd71093cb52728b0a8987b9a967790e5eb107872af"
+        },
+        {
+          "path": "docs/ds_001/contract.md",
+          "sha256": "481931473b1413b68f063afb426039833e60749efbafafe0c2a8144a639a5e5d"
+        },
+        {
+          "path": "virtauto_mvp/ds_001.py",
+          "sha256": "fcdb05919839bff6460340a73a8200a76fd6701c9997a60e4b20743ec9886eb8"
+        },
+        {
+          "path": "virtauto_mvp/industrial_reference.py",
+          "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+        },
+        {
+          "path": "docs/dt_001/reference.json",
+          "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+        },
+        {
+          "path": "virtauto_mvp/energy_001.py",
+          "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+        }
+      ]
+    },
+    {
+      "simulation_id": "ds-954ca4a4861c4147007fc08badd4e0b0c013419ce227b81adfa8d93019a0f844",
+      "schema_version": "ds_001_record_v0.1",
+      "kind": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "SUPPLY",
+      "case": {
+        "id": "S-SIM-01",
+        "domain": "SUPPLY",
+        "baseline": "S03",
+        "assumptions": {}
+      },
+      "baseline_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "baseline_input_sha256": "f32196dfca2f81f6e8e98b2b93b646ce928a1c97f508e7307d459751eed490f7",
+      "hypothetical_input": {
+        "scenario_id": "S03-S-SIM-01",
+        "decision_type": "LINE_SIDE_REPLENISHMENT",
+        "model_version": "0.1",
+        "as_of": "2026-01-01T10:01:00+00:00",
+        "synthetic": true,
+        "advisory_only": true,
+        "line_id": "LINE-001",
+        "buffer_id": "BUF",
+        "horizon_min": 20,
+        "context": {
+          "buffer_complete_sets": {
+            "value": null,
+            "status": "UNKNOWN",
+            "observed_at": null,
+            "valid_until": null
+          },
+          "buffer_capacity_sets": {
+            "value": 20,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          "demand_events": {
+            "value": [
+              {
+                "minute": 5,
+                "sets": 4
+              },
+              {
+                "minute": 10,
+                "sets": 4
+              },
+              {
+                "minute": 15,
+                "sets": 4
+              }
+            ],
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          }
+        },
+        "replenishment": {
+          "STANDARD_REPLENISH": {
+            "delivery_min": {
+              "value": 10,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "delivery_sets": {
+              "value": 12,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "source_available": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "material_eligible": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "route_permitted": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            }
+          },
+          "EXPEDITE_REPLENISH": {
+            "delivery_min": {
+              "value": 3,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "delivery_sets": {
+              "value": 12,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "source_available": {
+              "value": null,
+              "status": "UNKNOWN",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "material_eligible": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "route_permitted": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            }
+          }
+        }
+      },
+      "hypothetical_input_sha256": "c15a6cbd138db07f09d4fcf640cac514e760f0984e19f5c707a5c9a598a5a17b",
+      "hypothetical_evidence_pointers": [],
+      "time_offset_seconds": 60,
+      "decision_object": {
+        "decision_id": "SUPPLY-001-S03-S-SIM-01",
+        "decision_type": "LINE_SIDE_REPLENISHMENT",
+        "timestamp": "2026-01-01T10:01:00+00:00",
+        "context": {
+          "scenario_id": "S03-S-SIM-01",
+          "line_id": "LINE-001",
+          "buffer_id": "BUF",
+          "synthetic": true,
+          "advisory_only": true,
+          "operational_validity": "UNKNOWN",
+          "horizon_min": 20,
+          "world_snapshot_id": null,
+          "provenance": {
+            "input_sha256": "c15a6cbd138db07f09d4fcf640cac514e760f0984e19f5c707a5c9a598a5a17b",
+            "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+            "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+            "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+            "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+          },
+          "corpus_ingestion_permitted": false,
+          "simulation_provenance": {
+            "mode": "CONDITIONAL_SYNTHETIC_SIMULATION",
+            "case_id": "S-SIM-01",
+            "baseline_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+            "hypothetical_evidence_pointers": [],
+            "corpus_ingestion": false,
+            "requires_simulation_record": true
+          }
+        },
+        "governance": {
+          "conditional_preferred_option": null,
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        },
+        "evidence": [
+          {
+            "field": "context.buffer_complete_sets",
+            "value": null,
+            "status": "UNKNOWN",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "context.buffer_capacity_sets",
+            "value": 20,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "context.demand_events",
+            "value": [
+              {
+                "minute": 5,
+                "sets": 4
+              },
+              {
+                "minute": 10,
+                "sets": 4
+              },
+              {
+                "minute": 15,
+                "sets": 4
+              }
+            ],
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+            "value": 10,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.source_available",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+            "value": 3,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+            "value": null,
+            "status": "UNKNOWN",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          }
+        ],
+        "alternatives": [
+          {
+            "option": "WAIT",
+            "scenario_feasibility": "HOLD",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "BUFFER_COMPLETE_SETS_UNKNOWN"
+            ],
+            "projection": null,
+            "execution_permitted": false
+          },
+          {
+            "option": "STANDARD_REPLENISH",
+            "scenario_feasibility": "HOLD",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "BUFFER_COMPLETE_SETS_UNKNOWN"
+            ],
+            "projection": null,
+            "execution_permitted": false
+          },
+          {
+            "option": "EXPEDITE_REPLENISH",
+            "scenario_feasibility": "HOLD",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "SOURCE_AVAILABLE_UNKNOWN",
+              "BUFFER_COMPLETE_SETS_UNKNOWN"
+            ],
+            "projection": null,
+            "execution_permitted": false
+          }
+        ],
+        "selected_action": "HOLD",
+        "expected_outcome": {
+          "conditional_unmet_demand_sets": null,
+          "conditional_end_buffer_sets": null,
+          "net_benefit_eur": null,
+          "realised_savings_claim": false
+        },
+        "actual_outcome": {
+          "status": "NOT_OBSERVED"
+        },
+        "relationships": [],
+        "trace_id": null,
+        "snapshot_id": null,
+        "contract": {
+          "id": "SUPPLY-001",
+          "version": "0.1",
+          "execution_mode": "PROPOSE_ONLY"
+        },
+        "schema_version": "decision_object_v0.1"
+      },
+      "decision_object_sha256": "4c2fffe0c1940eb4c5f73041bd807cd8b529c7a1b73f8f2a3cd2cd76632c8004",
+      "native_decision_object_sha256": "fdbec923af73b337be1d6353716bfb95bb01d2dd781e069d95e0429783d5e622",
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      },
+      "sources": [
+        {
+          "path": "docs/ds_001/cases.json",
+          "sha256": "2460293da55fc50f70eebbdd71093cb52728b0a8987b9a967790e5eb107872af"
+        },
+        {
+          "path": "docs/ds_001/contract.md",
+          "sha256": "481931473b1413b68f063afb426039833e60749efbafafe0c2a8144a639a5e5d"
+        },
+        {
+          "path": "virtauto_mvp/ds_001.py",
+          "sha256": "fcdb05919839bff6460340a73a8200a76fd6701c9997a60e4b20743ec9886eb8"
+        },
+        {
+          "path": "virtauto_mvp/industrial_reference.py",
+          "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+        },
+        {
+          "path": "docs/dt_001/reference.json",
+          "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+        },
+        {
+          "path": "virtauto_mvp/supply_001.py",
+          "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+        }
+      ]
+    },
+    {
+      "simulation_id": "ds-00ff2a333a1dbe140754bc1aa24d3fc7e53b33a127f541f9c9e8a2f43f16b003",
+      "schema_version": "ds_001_record_v0.1",
+      "kind": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "SUPPLY",
+      "case": {
+        "id": "S-SIM-02",
+        "domain": "SUPPLY",
+        "baseline": "S03",
+        "assumptions": {
+          "stock": 12,
+          "expedite_available": true
+        }
+      },
+      "baseline_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "baseline_input_sha256": "f32196dfca2f81f6e8e98b2b93b646ce928a1c97f508e7307d459751eed490f7",
+      "hypothetical_input": {
+        "scenario_id": "S03-S-SIM-02",
+        "decision_type": "LINE_SIDE_REPLENISHMENT",
+        "model_version": "0.1",
+        "as_of": "2026-01-01T10:01:00+00:00",
+        "synthetic": true,
+        "advisory_only": true,
+        "line_id": "LINE-001",
+        "buffer_id": "BUF",
+        "horizon_min": 20,
+        "context": {
+          "buffer_complete_sets": {
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          "buffer_capacity_sets": {
+            "value": 20,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          "demand_events": {
+            "value": [
+              {
+                "minute": 5,
+                "sets": 4
+              },
+              {
+                "minute": 10,
+                "sets": 4
+              },
+              {
+                "minute": 15,
+                "sets": 4
+              }
+            ],
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          }
+        },
+        "replenishment": {
+          "STANDARD_REPLENISH": {
+            "delivery_min": {
+              "value": 10,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "delivery_sets": {
+              "value": 12,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "source_available": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "material_eligible": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "route_permitted": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            }
+          },
+          "EXPEDITE_REPLENISH": {
+            "delivery_min": {
+              "value": 3,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "delivery_sets": {
+              "value": 12,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "source_available": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "material_eligible": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "route_permitted": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            }
+          }
+        }
+      },
+      "hypothetical_input_sha256": "7831c617caa9d7bafc5186b12ca71813118bdf79621d1fb790442e39f4e7f6fc",
+      "hypothetical_evidence_pointers": [
+        "/context/buffer_complete_sets",
+        "/replenishment/EXPEDITE_REPLENISH/source_available"
+      ],
+      "time_offset_seconds": 60,
+      "decision_object": {
+        "decision_id": "SUPPLY-001-S03-S-SIM-02",
+        "decision_type": "LINE_SIDE_REPLENISHMENT",
+        "timestamp": "2026-01-01T10:01:00+00:00",
+        "context": {
+          "scenario_id": "S03-S-SIM-02",
+          "line_id": "LINE-001",
+          "buffer_id": "BUF",
+          "synthetic": true,
+          "advisory_only": true,
+          "operational_validity": "UNKNOWN",
+          "horizon_min": 20,
+          "world_snapshot_id": null,
+          "provenance": {
+            "input_sha256": "7831c617caa9d7bafc5186b12ca71813118bdf79621d1fb790442e39f4e7f6fc",
+            "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+            "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+            "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+            "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+          },
+          "corpus_ingestion_permitted": false,
+          "simulation_provenance": {
+            "mode": "CONDITIONAL_SYNTHETIC_SIMULATION",
+            "case_id": "S-SIM-02",
+            "baseline_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+            "hypothetical_evidence_pointers": [
+              "/context/buffer_complete_sets",
+              "/replenishment/EXPEDITE_REPLENISH/source_available"
+            ],
+            "corpus_ingestion": false,
+            "requires_simulation_record": true
+          }
+        },
+        "governance": {
+          "conditional_preferred_option": "WAIT",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        },
+        "evidence": [
+          {
+            "field": "context.buffer_complete_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "context.buffer_capacity_sets",
+            "value": 20,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "context.demand_events",
+            "value": [
+              {
+                "minute": 5,
+                "sets": 4
+              },
+              {
+                "minute": 10,
+                "sets": 4
+              },
+              {
+                "minute": 15,
+                "sets": 4
+              }
+            ],
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+            "value": 10,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.source_available",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+            "value": 3,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          }
+        ],
+        "alternatives": [
+          {
+            "option": "WAIT",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "CONDITIONAL_ASSUMPTIONS_ONLY"
+            ],
+            "projection": {
+              "unmet_demand_sets": 0,
+              "end_buffer_sets": 0,
+              "events": [
+                {
+                  "minute": 5,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 8
+                },
+                {
+                  "minute": 10,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 4
+                },
+                {
+                  "minute": 15,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 0
+                }
+              ]
+            },
+            "execution_permitted": false
+          },
+          {
+            "option": "STANDARD_REPLENISH",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "CONDITIONAL_ASSUMPTIONS_ONLY"
+            ],
+            "projection": {
+              "unmet_demand_sets": 0,
+              "end_buffer_sets": 12,
+              "events": [
+                {
+                  "minute": 5,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 8
+                },
+                {
+                  "minute": 10,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 4
+                },
+                {
+                  "minute": 10,
+                  "event": "HYPOTHETICAL_RECEIPT",
+                  "sets": 12,
+                  "unmet_sets": 0,
+                  "buffer_sets": 16
+                },
+                {
+                  "minute": 15,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 12
+                }
+              ]
+            },
+            "execution_permitted": false
+          },
+          {
+            "option": "EXPEDITE_REPLENISH",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "CAPACITY_EXCEEDED"
+            ],
+            "projection": null,
+            "execution_permitted": false
+          }
+        ],
+        "selected_action": "HOLD",
+        "expected_outcome": {
+          "conditional_unmet_demand_sets": 0,
+          "conditional_end_buffer_sets": 0,
+          "net_benefit_eur": null,
+          "realised_savings_claim": false
+        },
+        "actual_outcome": {
+          "status": "NOT_OBSERVED"
+        },
+        "relationships": [],
+        "trace_id": null,
+        "snapshot_id": null,
+        "contract": {
+          "id": "SUPPLY-001",
+          "version": "0.1",
+          "execution_mode": "PROPOSE_ONLY"
+        },
+        "schema_version": "decision_object_v0.1"
+      },
+      "decision_object_sha256": "36619b4f3ad9b80506fbc002494bf0973299c552760672704e760691285d0cd3",
+      "native_decision_object_sha256": "cb46484f76179f5cd7793b769573bf6cac7fd25cacd26223e8c0de31d464e5b7",
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      },
+      "sources": [
+        {
+          "path": "docs/ds_001/cases.json",
+          "sha256": "2460293da55fc50f70eebbdd71093cb52728b0a8987b9a967790e5eb107872af"
+        },
+        {
+          "path": "docs/ds_001/contract.md",
+          "sha256": "481931473b1413b68f063afb426039833e60749efbafafe0c2a8144a639a5e5d"
+        },
+        {
+          "path": "virtauto_mvp/ds_001.py",
+          "sha256": "fcdb05919839bff6460340a73a8200a76fd6701c9997a60e4b20743ec9886eb8"
+        },
+        {
+          "path": "virtauto_mvp/industrial_reference.py",
+          "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+        },
+        {
+          "path": "docs/dt_001/reference.json",
+          "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+        },
+        {
+          "path": "virtauto_mvp/supply_001.py",
+          "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+        }
+      ]
+    },
+    {
+      "simulation_id": "ds-610f5d14626a181d13d4dce2368a4c943016587d84a69a76c18cc5b923ebcbb9",
+      "schema_version": "ds_001_record_v0.1",
+      "kind": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "SUPPLY",
+      "case": {
+        "id": "S-SIM-03",
+        "domain": "SUPPLY",
+        "baseline": "S03",
+        "assumptions": {
+          "stock": 0,
+          "expedite_available": true
+        }
+      },
+      "baseline_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "baseline_input_sha256": "f32196dfca2f81f6e8e98b2b93b646ce928a1c97f508e7307d459751eed490f7",
+      "hypothetical_input": {
+        "scenario_id": "S03-S-SIM-03",
+        "decision_type": "LINE_SIDE_REPLENISHMENT",
+        "model_version": "0.1",
+        "as_of": "2026-01-01T10:01:00+00:00",
+        "synthetic": true,
+        "advisory_only": true,
+        "line_id": "LINE-001",
+        "buffer_id": "BUF",
+        "horizon_min": 20,
+        "context": {
+          "buffer_complete_sets": {
+            "value": 0,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          "buffer_capacity_sets": {
+            "value": 20,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          "demand_events": {
+            "value": [
+              {
+                "minute": 5,
+                "sets": 4
+              },
+              {
+                "minute": 10,
+                "sets": 4
+              },
+              {
+                "minute": 15,
+                "sets": 4
+              }
+            ],
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          }
+        },
+        "replenishment": {
+          "STANDARD_REPLENISH": {
+            "delivery_min": {
+              "value": 10,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "delivery_sets": {
+              "value": 12,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "source_available": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "material_eligible": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "route_permitted": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            }
+          },
+          "EXPEDITE_REPLENISH": {
+            "delivery_min": {
+              "value": 3,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "delivery_sets": {
+              "value": 12,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "source_available": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "material_eligible": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "route_permitted": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            }
+          }
+        }
+      },
+      "hypothetical_input_sha256": "f1aac74cda7e02f50f26b004d1659508835bc211030b434dfd28f10f1d7ba5bf",
+      "hypothetical_evidence_pointers": [
+        "/context/buffer_complete_sets",
+        "/replenishment/EXPEDITE_REPLENISH/source_available"
+      ],
+      "time_offset_seconds": 60,
+      "decision_object": {
+        "decision_id": "SUPPLY-001-S03-S-SIM-03",
+        "decision_type": "LINE_SIDE_REPLENISHMENT",
+        "timestamp": "2026-01-01T10:01:00+00:00",
+        "context": {
+          "scenario_id": "S03-S-SIM-03",
+          "line_id": "LINE-001",
+          "buffer_id": "BUF",
+          "synthetic": true,
+          "advisory_only": true,
+          "operational_validity": "UNKNOWN",
+          "horizon_min": 20,
+          "world_snapshot_id": null,
+          "provenance": {
+            "input_sha256": "f1aac74cda7e02f50f26b004d1659508835bc211030b434dfd28f10f1d7ba5bf",
+            "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+            "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+            "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+            "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+          },
+          "corpus_ingestion_permitted": false,
+          "simulation_provenance": {
+            "mode": "CONDITIONAL_SYNTHETIC_SIMULATION",
+            "case_id": "S-SIM-03",
+            "baseline_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+            "hypothetical_evidence_pointers": [
+              "/context/buffer_complete_sets",
+              "/replenishment/EXPEDITE_REPLENISH/source_available"
+            ],
+            "corpus_ingestion": false,
+            "requires_simulation_record": true
+          }
+        },
+        "governance": {
+          "conditional_preferred_option": "EXPEDITE_REPLENISH",
+          "realtime_change_gate": "HOLD",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        },
+        "evidence": [
+          {
+            "field": "context.buffer_complete_sets",
+            "value": 0,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "context.buffer_capacity_sets",
+            "value": 20,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "context.demand_events",
+            "value": [
+              {
+                "minute": 5,
+                "sets": 4
+              },
+              {
+                "minute": 10,
+                "sets": 4
+              },
+              {
+                "minute": 15,
+                "sets": 4
+              }
+            ],
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+            "value": 10,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.source_available",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+            "value": 3,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          }
+        ],
+        "alternatives": [
+          {
+            "option": "WAIT",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "UNMET_SCHEDULED_DEMAND"
+            ],
+            "projection": {
+              "unmet_demand_sets": 12,
+              "end_buffer_sets": 0,
+              "events": [
+                {
+                  "minute": 5,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                },
+                {
+                  "minute": 10,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                },
+                {
+                  "minute": 15,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                }
+              ]
+            },
+            "execution_permitted": false
+          },
+          {
+            "option": "STANDARD_REPLENISH",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "UNMET_SCHEDULED_DEMAND"
+            ],
+            "projection": {
+              "unmet_demand_sets": 8,
+              "end_buffer_sets": 8,
+              "events": [
+                {
+                  "minute": 5,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                },
+                {
+                  "minute": 10,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                },
+                {
+                  "minute": 10,
+                  "event": "HYPOTHETICAL_RECEIPT",
+                  "sets": 12,
+                  "unmet_sets": 0,
+                  "buffer_sets": 12
+                },
+                {
+                  "minute": 15,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 8
+                }
+              ]
+            },
+            "execution_permitted": false
+          },
+          {
+            "option": "EXPEDITE_REPLENISH",
+            "scenario_feasibility": "ALLOW",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "CONDITIONAL_ASSUMPTIONS_ONLY"
+            ],
+            "projection": {
+              "unmet_demand_sets": 0,
+              "end_buffer_sets": 0,
+              "events": [
+                {
+                  "minute": 3,
+                  "event": "HYPOTHETICAL_RECEIPT",
+                  "sets": 12,
+                  "unmet_sets": 0,
+                  "buffer_sets": 12
+                },
+                {
+                  "minute": 5,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 8
+                },
+                {
+                  "minute": 10,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 4
+                },
+                {
+                  "minute": 15,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 0
+                }
+              ]
+            },
+            "execution_permitted": false
+          }
+        ],
+        "selected_action": "HOLD",
+        "expected_outcome": {
+          "conditional_unmet_demand_sets": 0,
+          "conditional_end_buffer_sets": 0,
+          "net_benefit_eur": null,
+          "realised_savings_claim": false
+        },
+        "actual_outcome": {
+          "status": "NOT_OBSERVED"
+        },
+        "relationships": [],
+        "trace_id": null,
+        "snapshot_id": null,
+        "contract": {
+          "id": "SUPPLY-001",
+          "version": "0.1",
+          "execution_mode": "PROPOSE_ONLY"
+        },
+        "schema_version": "decision_object_v0.1"
+      },
+      "decision_object_sha256": "7faabb00befa6ed94e512eafb03e8b290d164e21564d45227485368e4fd13f2d",
+      "native_decision_object_sha256": "2a72140f16bd12fa009bdaba3b563883a8f09d9a32820375de8f21582b5c57ad",
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      },
+      "sources": [
+        {
+          "path": "docs/ds_001/cases.json",
+          "sha256": "2460293da55fc50f70eebbdd71093cb52728b0a8987b9a967790e5eb107872af"
+        },
+        {
+          "path": "docs/ds_001/contract.md",
+          "sha256": "481931473b1413b68f063afb426039833e60749efbafafe0c2a8144a639a5e5d"
+        },
+        {
+          "path": "virtauto_mvp/ds_001.py",
+          "sha256": "fcdb05919839bff6460340a73a8200a76fd6701c9997a60e4b20743ec9886eb8"
+        },
+        {
+          "path": "virtauto_mvp/industrial_reference.py",
+          "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+        },
+        {
+          "path": "docs/dt_001/reference.json",
+          "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+        },
+        {
+          "path": "virtauto_mvp/supply_001.py",
+          "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+        }
+      ]
+    },
+    {
+      "simulation_id": "ds-6fd45d374235d787c0303a91ea3b14dc90cdec44a1531c4a81e49559cd853756",
+      "schema_version": "ds_001_record_v0.1",
+      "kind": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "SUPPLY",
+      "case": {
+        "id": "S-SIM-04",
+        "domain": "SUPPLY",
+        "baseline": "S03",
+        "assumptions": {
+          "stock": 0,
+          "expedite_available": false
+        }
+      },
+      "baseline_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "baseline_input_sha256": "f32196dfca2f81f6e8e98b2b93b646ce928a1c97f508e7307d459751eed490f7",
+      "hypothetical_input": {
+        "scenario_id": "S03-S-SIM-04",
+        "decision_type": "LINE_SIDE_REPLENISHMENT",
+        "model_version": "0.1",
+        "as_of": "2026-01-01T10:01:00+00:00",
+        "synthetic": true,
+        "advisory_only": true,
+        "line_id": "LINE-001",
+        "buffer_id": "BUF",
+        "horizon_min": 20,
+        "context": {
+          "buffer_complete_sets": {
+            "value": 0,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          "buffer_capacity_sets": {
+            "value": 20,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          "demand_events": {
+            "value": [
+              {
+                "minute": 5,
+                "sets": 4
+              },
+              {
+                "minute": 10,
+                "sets": 4
+              },
+              {
+                "minute": 15,
+                "sets": 4
+              }
+            ],
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          }
+        },
+        "replenishment": {
+          "STANDARD_REPLENISH": {
+            "delivery_min": {
+              "value": 10,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "delivery_sets": {
+              "value": 12,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "source_available": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "material_eligible": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "route_permitted": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            }
+          },
+          "EXPEDITE_REPLENISH": {
+            "delivery_min": {
+              "value": 3,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "delivery_sets": {
+              "value": 12,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "source_available": {
+              "value": false,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "material_eligible": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            },
+            "route_permitted": {
+              "value": true,
+              "status": "ASSUMED",
+              "observed_at": null,
+              "valid_until": null
+            }
+          }
+        }
+      },
+      "hypothetical_input_sha256": "702efbd6e5e497ead8823f920122689d490fb70f017be03f1d2a0dbc52d71faf",
+      "hypothetical_evidence_pointers": [
+        "/context/buffer_complete_sets",
+        "/replenishment/EXPEDITE_REPLENISH/source_available"
+      ],
+      "time_offset_seconds": 60,
+      "decision_object": {
+        "decision_id": "SUPPLY-001-S03-S-SIM-04",
+        "decision_type": "LINE_SIDE_REPLENISHMENT",
+        "timestamp": "2026-01-01T10:01:00+00:00",
+        "context": {
+          "scenario_id": "S03-S-SIM-04",
+          "line_id": "LINE-001",
+          "buffer_id": "BUF",
+          "synthetic": true,
+          "advisory_only": true,
+          "operational_validity": "UNKNOWN",
+          "horizon_min": 20,
+          "world_snapshot_id": null,
+          "provenance": {
+            "input_sha256": "702efbd6e5e497ead8823f920122689d490fb70f017be03f1d2a0dbc52d71faf",
+            "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+            "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+            "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+            "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+          },
+          "corpus_ingestion_permitted": false,
+          "simulation_provenance": {
+            "mode": "CONDITIONAL_SYNTHETIC_SIMULATION",
+            "case_id": "S-SIM-04",
+            "baseline_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+            "hypothetical_evidence_pointers": [
+              "/context/buffer_complete_sets",
+              "/replenishment/EXPEDITE_REPLENISH/source_available"
+            ],
+            "corpus_ingestion": false,
+            "requires_simulation_record": true
+          }
+        },
+        "governance": {
+          "conditional_preferred_option": null,
+          "realtime_change_gate": "BLOCK",
+          "human_authorization_required": true,
+          "execution_permitted": false,
+          "order_permitted": false,
+          "production_release_permitted": false,
+          "decision_rights": "LOCAL_UNCHANGED",
+          "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+        },
+        "evidence": [
+          {
+            "field": "context.buffer_complete_sets",
+            "value": 0,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "context.buffer_capacity_sets",
+            "value": 20,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "context.demand_events",
+            "value": [
+              {
+                "minute": 5,
+                "sets": 4
+              },
+              {
+                "minute": 10,
+                "sets": 4
+              },
+              {
+                "minute": 15,
+                "sets": 4
+              }
+            ],
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+            "value": 10,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.source_available",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+            "value": 3,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+            "value": 12,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+            "value": false,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          },
+          {
+            "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+            "value": true,
+            "status": "ASSUMED",
+            "observed_at": null,
+            "valid_until": null
+          }
+        ],
+        "alternatives": [
+          {
+            "option": "WAIT",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "UNMET_SCHEDULED_DEMAND"
+            ],
+            "projection": {
+              "unmet_demand_sets": 12,
+              "end_buffer_sets": 0,
+              "events": [
+                {
+                  "minute": 5,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                },
+                {
+                  "minute": 10,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                },
+                {
+                  "minute": 15,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                }
+              ]
+            },
+            "execution_permitted": false
+          },
+          {
+            "option": "STANDARD_REPLENISH",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "UNMET_SCHEDULED_DEMAND"
+            ],
+            "projection": {
+              "unmet_demand_sets": 8,
+              "end_buffer_sets": 8,
+              "events": [
+                {
+                  "minute": 5,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                },
+                {
+                  "minute": 10,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 4,
+                  "buffer_sets": 0
+                },
+                {
+                  "minute": 10,
+                  "event": "HYPOTHETICAL_RECEIPT",
+                  "sets": 12,
+                  "unmet_sets": 0,
+                  "buffer_sets": 12
+                },
+                {
+                  "minute": 15,
+                  "event": "DEMAND",
+                  "sets": 4,
+                  "unmet_sets": 0,
+                  "buffer_sets": 8
+                }
+              ]
+            },
+            "execution_permitted": false
+          },
+          {
+            "option": "EXPEDITE_REPLENISH",
+            "scenario_feasibility": "BLOCK",
+            "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+            "reasons": [
+              "SOURCE_AVAILABLE_FALSE"
+            ],
+            "projection": null,
+            "execution_permitted": false
+          }
+        ],
+        "selected_action": "BLOCK",
+        "expected_outcome": {
+          "conditional_unmet_demand_sets": null,
+          "conditional_end_buffer_sets": null,
+          "net_benefit_eur": null,
+          "realised_savings_claim": false
+        },
+        "actual_outcome": {
+          "status": "NOT_OBSERVED"
+        },
+        "relationships": [],
+        "trace_id": null,
+        "snapshot_id": null,
+        "contract": {
+          "id": "SUPPLY-001",
+          "version": "0.1",
+          "execution_mode": "PROPOSE_ONLY"
+        },
+        "schema_version": "decision_object_v0.1"
+      },
+      "decision_object_sha256": "67225d3c59b9851753e2217d29eb99f56d4d9a597c5e112b0a7fc961f0fd896c",
+      "native_decision_object_sha256": "0f1894b5b31ade83ac669bb8ec2bdfc72e94d5bd10de2698e65a4c6941e8b5cf",
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      },
+      "sources": [
+        {
+          "path": "docs/ds_001/cases.json",
+          "sha256": "2460293da55fc50f70eebbdd71093cb52728b0a8987b9a967790e5eb107872af"
+        },
+        {
+          "path": "docs/ds_001/contract.md",
+          "sha256": "481931473b1413b68f063afb426039833e60749efbafafe0c2a8144a639a5e5d"
+        },
+        {
+          "path": "virtauto_mvp/ds_001.py",
+          "sha256": "fcdb05919839bff6460340a73a8200a76fd6701c9997a60e4b20743ec9886eb8"
+        },
+        {
+          "path": "virtauto_mvp/industrial_reference.py",
+          "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+        },
+        {
+          "path": "docs/dt_001/reference.json",
+          "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+        },
+        {
+          "path": "virtauto_mvp/supply_001.py",
+          "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+        }
+      ]
+    }
+  ]
+}

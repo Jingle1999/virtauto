@@ -1,0 +1,7 @@
+[
+{"id":"IDDT-A","world":"WM-S01","parent":null,"changes":{},"energy_profile":"S01","supply_profile":"S01","inspection":["PASS","PASS","PASS"]},
+{"id":"IDDT-B","world":"WM-S02","parent":null,"changes":{},"energy_profile":"S02","supply_profile":"S02","inspection":["PASS","PASS","FAIL"]},
+{"id":"IDDT-C","world":"WM-S03","parent":null,"changes":{},"energy_profile":"S03","supply_profile":"S03","inspection":[]},
+{"id":"IDDT-B-FUTURE","world":"WM-S02","parent":"IDDT-B","changes":{"buffer_complete_sets":12},"energy_profile":"S02","supply_profile":"S02","inspection":["PASS","PASS","FAIL"]},
+{"id":"IDDT-B-CONFLICT","world":"WM-S02","parent":"IDDT-B","changes":{"restart_notice_min":15},"energy_profile":"S02","supply_profile":"S02","inspection":["PASS","PASS","FAIL"]}
+]

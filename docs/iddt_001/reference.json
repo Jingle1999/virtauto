@@ -1,0 +1,4681 @@
+{
+  "id": "IDDT-001",
+  "version": "0.1",
+  "governance": {
+    "synthetic": true,
+    "operational_audit": false,
+    "authorization": false,
+    "execution_permitted": false,
+    "corpus_ingestion_permitted": false,
+    "actual_outcome": "NOT_OBSERVED",
+    "authority": "LOCAL_UNCHANGED"
+  },
+  "sources": [
+    {
+      "path": "docs/iddt_001/cases.json",
+      "sha256": "ee6492c66e340e2336060852d161c5a349afa73e2c921fa10f077373cd88ac02"
+    },
+    {
+      "path": "docs/iddt_001/contract.md",
+      "sha256": "016f03f377eca70b78fc056900b2f4da2df7c9ccce0dbfcb61e7003cc7eab638"
+    },
+    {
+      "path": "docs/wm_001/model.json",
+      "sha256": "38bb3ad6c0a05cb9c8d822faa0d604a1d1e3f68e3ad5a2955dbf7c2a79fd5b3a"
+    },
+    {
+      "path": "docs/wm_001/snapshots.json",
+      "sha256": "27af1c08e6403476af5ade2f1e9b47721f8020062dbadc4f1386eb669f6c633b"
+    },
+    {
+      "path": "virtauto_mvp/wm_001.py",
+      "sha256": "7572e00bbb03ad3050d7860891cd4d3c0bc2cb8cfe6ff874290e61d9f2de8379"
+    },
+    {
+      "path": "docs/dc_001/reference.json",
+      "sha256": "9e0346afd828327284a6b37d0939f23b03ce38c65a6b678842313e741abfcfae"
+    },
+    {
+      "path": "virtauto_mvp/iddt_001.py",
+      "sha256": "44d28d7965ac6d94f6944a958fe7a66575a83725acd20162e93061811ed587e6"
+    },
+    {
+      "path": "virtauto_mvp/industrial_reference.py",
+      "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+    }
+  ],
+  "records": [
+    {
+      "record_id": "iddt-34b4e7f6b1cf2eef02123314bf816d212e3b17d31945c49b9ae7e3ec45f88a5e",
+      "case": {
+        "id": "IDDT-A",
+        "world": "WM-S01",
+        "parent": null,
+        "changes": {},
+        "energy_profile": "S01",
+        "supply_profile": "S01",
+        "inspection": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "kind": "SYNTHETIC_SHARED_WORLD",
+      "parent_record_id": null,
+      "world": {
+        "id": "WM-S01",
+        "model_version": "0.1.0",
+        "as_of": "2026-01-01T10:00:00Z",
+        "synthetic": true,
+        "line_state": {
+          "value": "STOPPED",
+          "evidence": "ASSUMED"
+        },
+        "buffer_complete_sets": {
+          "value": 12,
+          "evidence": "ASSUMED"
+        },
+        "buffer_capacity_sets": 20,
+        "door_id": "DOOR-S01",
+        "door_state_version": 1,
+        "inspection_summary": {
+          "value": "PASS",
+          "evidence": "ASSUMED"
+        },
+        "restart_notice_min": {
+          "value": 15,
+          "evidence": "ASSUMED"
+        },
+        "aux_state": {
+          "value": "READY",
+          "evidence": "ASSUMED"
+        },
+        "actual_outcome": "NOT_OBSERVED",
+        "authorization": false
+      },
+      "world_snapshot_sha256": "18e332e5374b8545979a27d05aa651fab426d9b6ce427c7fba9923b5bdd06c50",
+      "decisions": {
+        "ENERGY": {
+          "trace_id": "iddt-trace-8fff17aae860fea1fbbd4610785a8c0e6c5021251aabdee8e514786948a31315",
+          "domain": "ENERGY",
+          "world_snapshot_sha256": "18e332e5374b8545979a27d05aa651fab426d9b6ce427c7fba9923b5bdd06c50",
+          "input": {
+            "model_version": "energy-001-v0.2",
+            "decision_timestamp": "2026-01-01T10:00:00Z",
+            "equipment_id": "AUX-01",
+            "synthetic": true,
+            "advisory_only": true,
+            "trigger": {
+              "stop_confirmed": {
+                "value": true,
+                "evidence": "ASSUMED"
+              },
+              "welding_active": {
+                "value": false,
+                "evidence": "ASSUMED"
+              },
+              "current_state": "READY"
+            },
+            "decision_context": {
+              "guaranteed_restart_notice_min": {
+                "value": 15,
+                "evidence": "ASSUMED"
+              },
+              "thermal_permission": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "state_approval": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "energy_price_eur_per_kwh": {
+                "value": 0.2,
+                "evidence": "ASSUMED"
+              }
+            },
+            "alternatives": [
+              {
+                "state": "READY",
+                "power_kw": 12,
+                "transition_energy_kwh": 0,
+                "restart_duration_min": 0
+              },
+              {
+                "state": "ECO",
+                "power_kw": 6,
+                "transition_energy_kwh": 0.15,
+                "restart_duration_min": 2
+              },
+              {
+                "state": "DEEP_ECO",
+                "power_kw": 2,
+                "transition_energy_kwh": 0.8,
+                "restart_duration_min": 8
+              }
+            ],
+            "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+            "scenario_id": "IDDT-A",
+            "analysis_horizon_min": 90
+          },
+          "input_sha256": "36a8c24388ca3db6af2059180b8e64a1949accf2cb7633e9f08d28a1dc2ddcd5",
+          "decision_object": {
+            "decision_id": "ENERGY-001-IDDT-A",
+            "decision_type": "ENERGY_AWARE_STANDBY",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "scenario_id": "IDDT-A",
+              "equipment_id": "AUX-01",
+              "synthetic": true,
+              "advisory_only": true,
+              "analysis_horizon_min": 90.0,
+              "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY"
+            },
+            "governance": {
+              "conditional_preferred_state": "DEEP_ECO",
+              "realtime_recommended_state": "READY",
+              "baseline_status": "ALLOW",
+              "realtime_change_gate": "HOLD",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+            },
+            "evidence": [
+              {
+                "field": "guaranteed_restart_notice_min",
+                "status": "ASSUMED"
+              },
+              {
+                "field": "thermal_permission",
+                "status": {
+                  "READY": "ASSUMED",
+                  "ECO": "ASSUMED",
+                  "DEEP_ECO": "ASSUMED"
+                }
+              }
+            ],
+            "alternatives": [
+              {
+                "state": "READY",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "ALLOW",
+                "energy_kwh": 18.0,
+                "energy_cost_eur": 3.6,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 0.0,
+                "reasons": []
+              },
+              {
+                "state": "ECO",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "HOLD",
+                "energy_kwh": 9.15,
+                "energy_cost_eur": 1.83,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 2.0,
+                "reasons": [
+                  "Conditionally feasible under synthetic scenario assumptions only; no operational authorization",
+                  "Realtime gate: assumed evidence cannot authorize a physical state change"
+                ]
+              },
+              {
+                "state": "DEEP_ECO",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "HOLD",
+                "energy_kwh": 3.8,
+                "energy_cost_eur": 0.76,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 8.0,
+                "reasons": [
+                  "Conditionally feasible under synthetic scenario assumptions only; no operational authorization",
+                  "Realtime gate: assumed evidence cannot authorize a physical state change"
+                ]
+              }
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {
+              "conditional_energy_saving_kwh": 14.2,
+              "conditional_avoided_energy_cost_eur": 2.84,
+              "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+              "production_impact_cost_eur": null,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {},
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "ENERGY-001",
+              "version": "v0.2-p0",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "dc8d00a4115bccee93d7f88a2ba90e6afa6c2921ede636ae931e5a41c357f5ec",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "tests/fixtures/energy_001/s01.json",
+              "sha256": "a83e998ef248132c04c5484b762fc47d693227e06380b1b965900dc58354d0ee"
+            },
+            {
+              "path": "virtauto_mvp/energy_001.py",
+              "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+            }
+          ]
+        },
+        "SUPPLY": {
+          "trace_id": "iddt-trace-f4d3ca4e60b7cf794b14baad4ae103ed4a4df85907f75c8e0dbf48135e8c38be",
+          "domain": "SUPPLY",
+          "world_snapshot_sha256": "18e332e5374b8545979a27d05aa651fab426d9b6ce427c7fba9923b5bdd06c50",
+          "input": {
+            "scenario_id": "IDDT-A",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "model_version": "0.1",
+            "as_of": "2026-01-01T10:00:00Z",
+            "synthetic": true,
+            "advisory_only": true,
+            "line_id": "LINE-001",
+            "buffer_id": "BUF",
+            "horizon_min": 20,
+            "context": {
+              "buffer_complete_sets": {
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "buffer_capacity_sets": {
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "demand_events": {
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 3
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 3
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 3
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            },
+            "replenishment": {
+              "STANDARD_REPLENISH": {
+                "delivery_min": {
+                  "value": 10,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 9,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              },
+              "EXPEDITE_REPLENISH": {
+                "delivery_min": {
+                  "value": 3,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 9,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              }
+            }
+          },
+          "input_sha256": "de09bef16e6ed3e1498a30f6ae4cd6ba61e7bea48eb1e9b77f981fa24be8b6a3",
+          "decision_object": {
+            "decision_id": "SUPPLY-001-IDDT-A",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "scenario_id": "IDDT-A",
+              "line_id": "LINE-001",
+              "buffer_id": "BUF",
+              "synthetic": true,
+              "advisory_only": true,
+              "operational_validity": "UNKNOWN",
+              "horizon_min": 20,
+              "world_snapshot_id": null,
+              "provenance": {
+                "input_sha256": "de09bef16e6ed3e1498a30f6ae4cd6ba61e7bea48eb1e9b77f981fa24be8b6a3",
+                "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+                "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+                "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+                "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+              },
+              "corpus_ingestion_permitted": false
+            },
+            "governance": {
+              "conditional_preferred_option": "WAIT",
+              "realtime_change_gate": "HOLD",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "order_permitted": false,
+              "production_release_permitted": false,
+              "decision_rights": "LOCAL_UNCHANGED",
+              "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+            },
+            "evidence": [
+              {
+                "field": "context.buffer_complete_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.buffer_capacity_sets",
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.demand_events",
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 3
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 3
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 3
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+                "value": 10,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+                "value": 9,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+                "value": 3,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+                "value": 9,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            ],
+            "alternatives": [
+              {
+                "option": "WAIT",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "CONDITIONAL_ASSUMPTIONS_ONLY"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 0,
+                  "end_buffer_sets": 3,
+                  "events": [
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 3,
+                      "unmet_sets": 0,
+                      "buffer_sets": 9
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 3,
+                      "unmet_sets": 0,
+                      "buffer_sets": 6
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 3,
+                      "unmet_sets": 0,
+                      "buffer_sets": 3
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              },
+              {
+                "option": "STANDARD_REPLENISH",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "CONDITIONAL_ASSUMPTIONS_ONLY"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 0,
+                  "end_buffer_sets": 12,
+                  "events": [
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 3,
+                      "unmet_sets": 0,
+                      "buffer_sets": 9
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 3,
+                      "unmet_sets": 0,
+                      "buffer_sets": 6
+                    },
+                    {
+                      "minute": 10,
+                      "event": "HYPOTHETICAL_RECEIPT",
+                      "sets": 9,
+                      "unmet_sets": 0,
+                      "buffer_sets": 15
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 3,
+                      "unmet_sets": 0,
+                      "buffer_sets": 12
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              },
+              {
+                "option": "EXPEDITE_REPLENISH",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "CAPACITY_EXCEEDED"
+                ],
+                "projection": null,
+                "execution_permitted": false
+              }
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {
+              "conditional_unmet_demand_sets": 0,
+              "conditional_end_buffer_sets": 3,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "SUPPLY-001",
+              "version": "0.1",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "39d28b91b9f1238c3fd1a2f4191b96ee2b24f50bbaac4501452387eb5d2033f6",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "docs/cdd_003/scenarios.json",
+              "sha256": "37536e1aac1defdcbbb82e8c2062f1a37a5550acf698d60325ed19c2949506f7"
+            },
+            {
+              "path": "virtauto_mvp/supply_001.py",
+              "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+            }
+          ]
+        },
+        "QUALITY": {
+          "trace_id": "iddt-trace-9ec7adc97dafb8a1c199899bcf417ac21374013b2bb1abec17b62c7498b47ead",
+          "domain": "QUALITY",
+          "world_snapshot_sha256": "18e332e5374b8545979a27d05aa651fab426d9b6ce427c7fba9923b5bdd06c50",
+          "input": {
+            "id": "IDDT-A",
+            "synthetic": true,
+            "door_id": "SYN-TVL-DOOR-S01",
+            "as_of": "2026-01-01T10:00:00Z",
+            "states": [
+              {
+                "version": 1,
+                "at": "2026-01-01T09:58:00+00:00",
+                "condition": "Synthetic state"
+              }
+            ],
+            "current_state_version": 1,
+            "evidence": [
+              {
+                "id": "IDDT-A-geometry",
+                "scope": "geometry",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-A-gap_flush",
+                "scope": "gap_flush",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-A-surface",
+                "scope": "surface",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              }
+            ],
+            "events": [],
+            "lever_options": [
+              "hold",
+              "inspect",
+              "rework",
+              "request"
+            ],
+            "governance": {
+              "status": "NOT_EVALUATED",
+              "decision": null,
+              "decision_object_ref": null,
+              "trace_ref": null,
+              "illustrative_expectation": null,
+              "expectation_source": null
+            },
+            "handover": {
+              "status": "NOT_OBSERVED",
+              "at": null
+            },
+            "observed_outcomes": {
+              "quality": null,
+              "escape": null,
+              "flow": null,
+              "trace": null,
+              "rework_outcome": null
+            },
+            "redecision_triggers": [
+              "new applicable evidence",
+              "state change"
+            ]
+          },
+          "input_sha256": "fb718c66ef10032e6acd1b78be676f570d859cf9fe36f45110df7ea5d036639f",
+          "decision_object": {
+            "decision_id": "cdd-e6d886e1d99686baceeb2c6285e249b64ee52918072761c207f163e01a9ede2d",
+            "decision_type": "pp-door-release-v1",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "synthetic": true,
+              "snapshot": {
+                "id": "IDDT-A",
+                "synthetic": true,
+                "door_id": "SYN-TVL-DOOR-S01",
+                "as_of": "2026-01-01T10:00:00Z",
+                "states": [
+                  {
+                    "version": 1,
+                    "at": "2026-01-01T09:58:00+00:00",
+                    "condition": "Synthetic state"
+                  }
+                ],
+                "current_state_version": 1,
+                "evidence": [
+                  {
+                    "id": "IDDT-A-geometry",
+                    "scope": "geometry",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  },
+                  {
+                    "id": "IDDT-A-gap_flush",
+                    "scope": "gap_flush",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  },
+                  {
+                    "id": "IDDT-A-surface",
+                    "scope": "surface",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  }
+                ],
+                "events": [],
+                "lever_options": [
+                  "hold",
+                  "inspect",
+                  "rework",
+                  "request"
+                ],
+                "governance": {
+                  "status": "NOT_EVALUATED",
+                  "decision": null,
+                  "decision_object_ref": null,
+                  "trace_ref": null,
+                  "illustrative_expectation": null,
+                  "expectation_source": null
+                },
+                "handover": {
+                  "status": "NOT_OBSERVED",
+                  "at": null
+                },
+                "observed_outcomes": {
+                  "quality": null,
+                  "escape": null,
+                  "flow": null,
+                  "trace": null,
+                  "rework_outcome": null
+                },
+                "redecision_triggers": [
+                  "new applicable evidence",
+                  "state change"
+                ]
+              },
+              "semantic_boundary": "Structured inspection evidence only; descriptive text is not evaluated."
+            },
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "evidence": [
+              {
+                "id": "IDDT-A-geometry",
+                "scope": "geometry",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-A-gap_flush",
+                "scope": "gap_flush",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-A-surface",
+                "scope": "surface",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              }
+            ],
+            "alternatives": [
+              "ALLOW",
+              "HOLD",
+              "BLOCK"
+            ],
+            "selected_action": "ALLOW",
+            "expected_outcome": {},
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": "trace-e6d886e1d99686baceeb2c6285e249b64ee52918072761c207f163e01a9ede2d",
+            "snapshot_id": "fb718c66ef10032e6acd1b78be676f570d859cf9fe36f45110df7ea5d036639f",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "8872ed6e612d761b18ea89fd45e3dafc636ebe48848cd6d08423bb1fc1b6c363",
+          "native_trace": {
+            "schema_version": "cdd_synthetic_evaluation_trace_v0.2.1",
+            "trace_id": "trace-e6d886e1d99686baceeb2c6285e249b64ee52918072761c207f163e01a9ede2d",
+            "decision_id": "cdd-e6d886e1d99686baceeb2c6285e249b64ee52918072761c207f163e01a9ede2d",
+            "snapshot_id": "fb718c66ef10032e6acd1b78be676f570d859cf9fe36f45110df7ea5d036639f",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "verdict": "ALLOW",
+            "checks": [
+              {
+                "scope": "geometry",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-A-geometry"
+                ]
+              },
+              {
+                "scope": "gap_flush",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-A-gap_flush"
+                ]
+              },
+              {
+                "scope": "surface",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-A-surface"
+                ]
+              }
+            ],
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "decision_object_sha256": "8872ed6e612d761b18ea89fd45e3dafc636ebe48848cd6d08423bb1fc1b6c363"
+          },
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "virtauto_mvp/cdd_001.py",
+              "sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703"
+            },
+            {
+              "path": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            }
+          ]
+        }
+      },
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    },
+    {
+      "record_id": "iddt-6c510c1eed66cc718eb0a5ab0b40d5eba616507a98afc25a70d6155e5bff3c57",
+      "case": {
+        "id": "IDDT-B",
+        "world": "WM-S02",
+        "parent": null,
+        "changes": {},
+        "energy_profile": "S02",
+        "supply_profile": "S02",
+        "inspection": [
+          "PASS",
+          "PASS",
+          "FAIL"
+        ]
+      },
+      "kind": "SYNTHETIC_SHARED_WORLD",
+      "parent_record_id": null,
+      "world": {
+        "id": "WM-S02",
+        "model_version": "0.1.0",
+        "as_of": "2026-01-01T10:00:00Z",
+        "synthetic": true,
+        "line_state": {
+          "value": "STOPPED",
+          "evidence": "ASSUMED"
+        },
+        "buffer_complete_sets": {
+          "value": 0,
+          "evidence": "ASSUMED"
+        },
+        "buffer_capacity_sets": 20,
+        "door_id": "DOOR-S02",
+        "door_state_version": 1,
+        "inspection_summary": {
+          "value": "FAIL",
+          "evidence": "ASSUMED"
+        },
+        "restart_notice_min": {
+          "value": 1,
+          "evidence": "ASSUMED"
+        },
+        "aux_state": {
+          "value": "READY",
+          "evidence": "ASSUMED"
+        },
+        "actual_outcome": "NOT_OBSERVED",
+        "authorization": false
+      },
+      "world_snapshot_sha256": "0433fdc343d1d810b756311c111a4df8479988d7e7ce4e6e806cb0e962dcdc49",
+      "decisions": {
+        "ENERGY": {
+          "trace_id": "iddt-trace-8ea1968fb62fee80fc0e3e814d0e8afd11e859cfe83693e7e57785ea19df67c5",
+          "domain": "ENERGY",
+          "world_snapshot_sha256": "0433fdc343d1d810b756311c111a4df8479988d7e7ce4e6e806cb0e962dcdc49",
+          "input": {
+            "model_version": "energy-001-v0.2",
+            "decision_timestamp": "2026-01-01T10:00:00Z",
+            "equipment_id": "AUX-01",
+            "synthetic": true,
+            "advisory_only": true,
+            "trigger": {
+              "stop_confirmed": {
+                "value": true,
+                "evidence": "ASSUMED"
+              },
+              "welding_active": {
+                "value": false,
+                "evidence": "ASSUMED"
+              },
+              "current_state": "READY"
+            },
+            "decision_context": {
+              "guaranteed_restart_notice_min": {
+                "value": 1,
+                "evidence": "ASSUMED"
+              },
+              "thermal_permission": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "state_approval": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "energy_price_eur_per_kwh": {
+                "value": 0.2,
+                "evidence": "ASSUMED"
+              }
+            },
+            "alternatives": [
+              {
+                "state": "READY",
+                "power_kw": 12,
+                "transition_energy_kwh": 0,
+                "restart_duration_min": 0
+              },
+              {
+                "state": "ECO",
+                "power_kw": 6,
+                "transition_energy_kwh": 0.15,
+                "restart_duration_min": 2
+              },
+              {
+                "state": "DEEP_ECO",
+                "power_kw": 2,
+                "transition_energy_kwh": 0.8,
+                "restart_duration_min": 8
+              }
+            ],
+            "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+            "scenario_id": "IDDT-B",
+            "analysis_horizon_min": 5
+          },
+          "input_sha256": "a1159ff831bd617d1dd0e4890a51cdbda4567c0155ceb179d524dbcdb89a0aa9",
+          "decision_object": {
+            "decision_id": "ENERGY-001-IDDT-B",
+            "decision_type": "ENERGY_AWARE_STANDBY",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "scenario_id": "IDDT-B",
+              "equipment_id": "AUX-01",
+              "synthetic": true,
+              "advisory_only": true,
+              "analysis_horizon_min": 5.0,
+              "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY"
+            },
+            "governance": {
+              "conditional_preferred_state": "READY",
+              "realtime_recommended_state": "READY",
+              "baseline_status": "ALLOW",
+              "realtime_change_gate": "BLOCK",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+            },
+            "evidence": [
+              {
+                "field": "guaranteed_restart_notice_min",
+                "status": "ASSUMED"
+              },
+              {
+                "field": "thermal_permission",
+                "status": {
+                  "READY": "ASSUMED",
+                  "ECO": "ASSUMED",
+                  "DEEP_ECO": "ASSUMED"
+                }
+              }
+            ],
+            "alternatives": [
+              {
+                "state": "READY",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "ALLOW",
+                "energy_kwh": 1.0,
+                "energy_cost_eur": 0.2,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 0.0,
+                "reasons": []
+              },
+              {
+                "state": "ECO",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "BLOCK",
+                "energy_kwh": 0.65,
+                "energy_cost_eur": 0.13,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 2.0,
+                "reasons": [
+                  "ECO requires 2 min to restart, but only 1 min of restart notice is assumed"
+                ]
+              },
+              {
+                "state": "DEEP_ECO",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "BLOCK",
+                "energy_kwh": 0.9666666666666667,
+                "energy_cost_eur": 0.19333333333333333,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 8.0,
+                "reasons": [
+                  "DEEP_ECO requires 8 min to restart, but only 1 min of restart notice is assumed"
+                ]
+              }
+            ],
+            "selected_action": "BLOCK",
+            "expected_outcome": {
+              "conditional_energy_saving_kwh": 0.0,
+              "conditional_avoided_energy_cost_eur": 0.0,
+              "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+              "production_impact_cost_eur": null,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {},
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "ENERGY-001",
+              "version": "v0.2-p0",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "6c814d75d91c28239b8ae3a226d604d1f84f878b3e5c1848667cbb01b9f8d7e3",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "tests/fixtures/energy_001/s02.json",
+              "sha256": "1d04c66f74a047a7dcf2b714f79d054d0cb3ca350d338d15e514a98195c70dc1"
+            },
+            {
+              "path": "virtauto_mvp/energy_001.py",
+              "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+            }
+          ]
+        },
+        "SUPPLY": {
+          "trace_id": "iddt-trace-b902cbe3e4fe9c043fe5ffdc61520947c618a30157021bbf3096cc544c18c233",
+          "domain": "SUPPLY",
+          "world_snapshot_sha256": "0433fdc343d1d810b756311c111a4df8479988d7e7ce4e6e806cb0e962dcdc49",
+          "input": {
+            "scenario_id": "IDDT-B",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "model_version": "0.1",
+            "as_of": "2026-01-01T10:00:00Z",
+            "synthetic": true,
+            "advisory_only": true,
+            "line_id": "LINE-001",
+            "buffer_id": "BUF",
+            "horizon_min": 20,
+            "context": {
+              "buffer_complete_sets": {
+                "value": 0,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "buffer_capacity_sets": {
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "demand_events": {
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 4
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            },
+            "replenishment": {
+              "STANDARD_REPLENISH": {
+                "delivery_min": {
+                  "value": 10,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 12,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              },
+              "EXPEDITE_REPLENISH": {
+                "delivery_min": {
+                  "value": 3,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 12,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              }
+            }
+          },
+          "input_sha256": "1cc74224fe39c763f9abc8f6c3e0e789910a63633f2a89ca73649f0fe36a821e",
+          "decision_object": {
+            "decision_id": "SUPPLY-001-IDDT-B",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "scenario_id": "IDDT-B",
+              "line_id": "LINE-001",
+              "buffer_id": "BUF",
+              "synthetic": true,
+              "advisory_only": true,
+              "operational_validity": "UNKNOWN",
+              "horizon_min": 20,
+              "world_snapshot_id": null,
+              "provenance": {
+                "input_sha256": "1cc74224fe39c763f9abc8f6c3e0e789910a63633f2a89ca73649f0fe36a821e",
+                "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+                "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+                "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+                "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+              },
+              "corpus_ingestion_permitted": false
+            },
+            "governance": {
+              "conditional_preferred_option": "EXPEDITE_REPLENISH",
+              "realtime_change_gate": "HOLD",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "order_permitted": false,
+              "production_release_permitted": false,
+              "decision_rights": "LOCAL_UNCHANGED",
+              "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+            },
+            "evidence": [
+              {
+                "field": "context.buffer_complete_sets",
+                "value": 0,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.buffer_capacity_sets",
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.demand_events",
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 4
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+                "value": 10,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+                "value": 3,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            ],
+            "alternatives": [
+              {
+                "option": "WAIT",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "UNMET_SCHEDULED_DEMAND"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 12,
+                  "end_buffer_sets": 0,
+                  "events": [
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              },
+              {
+                "option": "STANDARD_REPLENISH",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "UNMET_SCHEDULED_DEMAND"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 8,
+                  "end_buffer_sets": 8,
+                  "events": [
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    },
+                    {
+                      "minute": 10,
+                      "event": "HYPOTHETICAL_RECEIPT",
+                      "sets": 12,
+                      "unmet_sets": 0,
+                      "buffer_sets": 12
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 8
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              },
+              {
+                "option": "EXPEDITE_REPLENISH",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "CONDITIONAL_ASSUMPTIONS_ONLY"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 0,
+                  "end_buffer_sets": 0,
+                  "events": [
+                    {
+                      "minute": 3,
+                      "event": "HYPOTHETICAL_RECEIPT",
+                      "sets": 12,
+                      "unmet_sets": 0,
+                      "buffer_sets": 12
+                    },
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 8
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 4
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 0
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              }
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {
+              "conditional_unmet_demand_sets": 0,
+              "conditional_end_buffer_sets": 0,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "SUPPLY-001",
+              "version": "0.1",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "b5341eda93a21bcb2a8454fa9d02a220407e35363607d65da069ba01a635ce6b",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "docs/cdd_003/scenarios.json",
+              "sha256": "37536e1aac1defdcbbb82e8c2062f1a37a5550acf698d60325ed19c2949506f7"
+            },
+            {
+              "path": "virtauto_mvp/supply_001.py",
+              "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+            }
+          ]
+        },
+        "QUALITY": {
+          "trace_id": "iddt-trace-78a46dabbe159eeb821fd9dea2dc59f0029b38d045d1dc04ce91763ec88cd393",
+          "domain": "QUALITY",
+          "world_snapshot_sha256": "0433fdc343d1d810b756311c111a4df8479988d7e7ce4e6e806cb0e962dcdc49",
+          "input": {
+            "id": "IDDT-B",
+            "synthetic": true,
+            "door_id": "SYN-TVL-DOOR-S02",
+            "as_of": "2026-01-01T10:00:00Z",
+            "states": [
+              {
+                "version": 1,
+                "at": "2026-01-01T09:58:00+00:00",
+                "condition": "Synthetic state"
+              }
+            ],
+            "current_state_version": 1,
+            "evidence": [
+              {
+                "id": "IDDT-B-geometry",
+                "scope": "geometry",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-gap_flush",
+                "scope": "gap_flush",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-surface",
+                "scope": "surface",
+                "result": "FAIL",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              }
+            ],
+            "events": [],
+            "lever_options": [
+              "hold",
+              "inspect",
+              "rework",
+              "request"
+            ],
+            "governance": {
+              "status": "NOT_EVALUATED",
+              "decision": null,
+              "decision_object_ref": null,
+              "trace_ref": null,
+              "illustrative_expectation": null,
+              "expectation_source": null
+            },
+            "handover": {
+              "status": "NOT_OBSERVED",
+              "at": null
+            },
+            "observed_outcomes": {
+              "quality": null,
+              "escape": null,
+              "flow": null,
+              "trace": null,
+              "rework_outcome": null
+            },
+            "redecision_triggers": [
+              "new applicable evidence",
+              "state change"
+            ]
+          },
+          "input_sha256": "da7859da71c5d21a6e86e1ac3174f48425d571c4bed1a4f33e9dbbbef567a8a4",
+          "decision_object": {
+            "decision_id": "cdd-979940baf746bb894dad020d53121f5623c86e907f059d1d0d3668f0b7930b81",
+            "decision_type": "pp-door-release-v1",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "synthetic": true,
+              "snapshot": {
+                "id": "IDDT-B",
+                "synthetic": true,
+                "door_id": "SYN-TVL-DOOR-S02",
+                "as_of": "2026-01-01T10:00:00Z",
+                "states": [
+                  {
+                    "version": 1,
+                    "at": "2026-01-01T09:58:00+00:00",
+                    "condition": "Synthetic state"
+                  }
+                ],
+                "current_state_version": 1,
+                "evidence": [
+                  {
+                    "id": "IDDT-B-geometry",
+                    "scope": "geometry",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  },
+                  {
+                    "id": "IDDT-B-gap_flush",
+                    "scope": "gap_flush",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  },
+                  {
+                    "id": "IDDT-B-surface",
+                    "scope": "surface",
+                    "result": "FAIL",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  }
+                ],
+                "events": [],
+                "lever_options": [
+                  "hold",
+                  "inspect",
+                  "rework",
+                  "request"
+                ],
+                "governance": {
+                  "status": "NOT_EVALUATED",
+                  "decision": null,
+                  "decision_object_ref": null,
+                  "trace_ref": null,
+                  "illustrative_expectation": null,
+                  "expectation_source": null
+                },
+                "handover": {
+                  "status": "NOT_OBSERVED",
+                  "at": null
+                },
+                "observed_outcomes": {
+                  "quality": null,
+                  "escape": null,
+                  "flow": null,
+                  "trace": null,
+                  "rework_outcome": null
+                },
+                "redecision_triggers": [
+                  "new applicable evidence",
+                  "state change"
+                ]
+              },
+              "semantic_boundary": "Structured inspection evidence only; descriptive text is not evaluated."
+            },
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "evidence": [
+              {
+                "id": "IDDT-B-geometry",
+                "scope": "geometry",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-gap_flush",
+                "scope": "gap_flush",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-surface",
+                "scope": "surface",
+                "result": "FAIL",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              }
+            ],
+            "alternatives": [
+              "ALLOW",
+              "HOLD",
+              "BLOCK"
+            ],
+            "selected_action": "BLOCK",
+            "expected_outcome": {},
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": "trace-979940baf746bb894dad020d53121f5623c86e907f059d1d0d3668f0b7930b81",
+            "snapshot_id": "da7859da71c5d21a6e86e1ac3174f48425d571c4bed1a4f33e9dbbbef567a8a4",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "aed3e944c729a85ac56d70533199e0ab36e2c3cbebbd596c96b6173401c9c1cc",
+          "native_trace": {
+            "schema_version": "cdd_synthetic_evaluation_trace_v0.2.1",
+            "trace_id": "trace-979940baf746bb894dad020d53121f5623c86e907f059d1d0d3668f0b7930b81",
+            "decision_id": "cdd-979940baf746bb894dad020d53121f5623c86e907f059d1d0d3668f0b7930b81",
+            "snapshot_id": "da7859da71c5d21a6e86e1ac3174f48425d571c4bed1a4f33e9dbbbef567a8a4",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "verdict": "BLOCK",
+            "checks": [
+              {
+                "scope": "geometry",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-B-geometry"
+                ]
+              },
+              {
+                "scope": "gap_flush",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-B-gap_flush"
+                ]
+              },
+              {
+                "scope": "surface",
+                "verdict": "BLOCK",
+                "reason": "Applicable failure; no supersession rule",
+                "evidence_ids": [
+                  "IDDT-B-surface"
+                ]
+              }
+            ],
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "decision_object_sha256": "aed3e944c729a85ac56d70533199e0ab36e2c3cbebbd596c96b6173401c9c1cc"
+          },
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "virtauto_mvp/cdd_001.py",
+              "sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703"
+            },
+            {
+              "path": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            }
+          ]
+        }
+      },
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    },
+    {
+      "record_id": "iddt-5dda494ef1f313f9ea1590cdb8890b8ae6078dc26960594888e8617b0bac65c3",
+      "case": {
+        "id": "IDDT-C",
+        "world": "WM-S03",
+        "parent": null,
+        "changes": {},
+        "energy_profile": "S03",
+        "supply_profile": "S03",
+        "inspection": []
+      },
+      "kind": "SYNTHETIC_SHARED_WORLD",
+      "parent_record_id": null,
+      "world": {
+        "id": "WM-S03",
+        "model_version": "0.1.0",
+        "as_of": "2026-01-01T10:00:00Z",
+        "synthetic": true,
+        "line_state": {
+          "value": null,
+          "evidence": "UNKNOWN"
+        },
+        "buffer_complete_sets": {
+          "value": null,
+          "evidence": "UNKNOWN"
+        },
+        "buffer_capacity_sets": 20,
+        "door_id": "DOOR-S03",
+        "door_state_version": 1,
+        "inspection_summary": {
+          "value": null,
+          "evidence": "UNKNOWN"
+        },
+        "restart_notice_min": {
+          "value": null,
+          "evidence": "UNKNOWN"
+        },
+        "aux_state": {
+          "value": "READY",
+          "evidence": "ASSUMED"
+        },
+        "actual_outcome": "NOT_OBSERVED",
+        "authorization": false
+      },
+      "world_snapshot_sha256": "9f4ac0e4ef3f8a2be6be74a6fa57c90fa4ae12d1d6c57518a56d475a775d4417",
+      "decisions": {
+        "ENERGY": {
+          "trace_id": "iddt-trace-bb9f5c16fef1bdc26c46e78655c4540c5f382a48e652631006a20c4b83575596",
+          "domain": "ENERGY",
+          "world_snapshot_sha256": "9f4ac0e4ef3f8a2be6be74a6fa57c90fa4ae12d1d6c57518a56d475a775d4417",
+          "input": {
+            "model_version": "energy-001-v0.2",
+            "decision_timestamp": "2026-01-01T10:00:00Z",
+            "equipment_id": "AUX-01",
+            "synthetic": true,
+            "advisory_only": true,
+            "trigger": {
+              "stop_confirmed": {
+                "value": null,
+                "evidence": "UNKNOWN"
+              },
+              "welding_active": {
+                "value": false,
+                "evidence": "ASSUMED"
+              },
+              "current_state": "READY"
+            },
+            "decision_context": {
+              "guaranteed_restart_notice_min": {
+                "value": null,
+                "evidence": "UNKNOWN"
+              },
+              "thermal_permission": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": null,
+                  "evidence": "UNKNOWN"
+                },
+                "DEEP_ECO": {
+                  "value": null,
+                  "evidence": "UNKNOWN"
+                }
+              },
+              "state_approval": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "energy_price_eur_per_kwh": {
+                "value": 0.2,
+                "evidence": "ASSUMED"
+              }
+            },
+            "alternatives": [
+              {
+                "state": "READY",
+                "power_kw": 12,
+                "transition_energy_kwh": 0,
+                "restart_duration_min": 0
+              },
+              {
+                "state": "ECO",
+                "power_kw": 6,
+                "transition_energy_kwh": 0.15,
+                "restart_duration_min": 2
+              },
+              {
+                "state": "DEEP_ECO",
+                "power_kw": 2,
+                "transition_energy_kwh": 0.8,
+                "restart_duration_min": 8
+              }
+            ],
+            "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+            "scenario_id": "IDDT-C",
+            "analysis_horizon_min": 30
+          },
+          "input_sha256": "b36f59bbb1bceb0570e1a3b0c3b379686e1a08bfe3f4ba21b0e2b9c45a7a5b17",
+          "decision_object": {
+            "decision_id": "ENERGY-001-IDDT-C",
+            "decision_type": "ENERGY_AWARE_STANDBY",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "scenario_id": "IDDT-C",
+              "equipment_id": "AUX-01",
+              "synthetic": true,
+              "advisory_only": true,
+              "analysis_horizon_min": 30.0,
+              "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY"
+            },
+            "governance": {
+              "conditional_preferred_state": "READY",
+              "realtime_recommended_state": "READY",
+              "baseline_status": "ALLOW",
+              "realtime_change_gate": "HOLD",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+            },
+            "evidence": [
+              {
+                "field": "guaranteed_restart_notice_min",
+                "status": "UNKNOWN"
+              },
+              {
+                "field": "thermal_permission",
+                "status": {
+                  "READY": "ASSUMED",
+                  "ECO": "UNKNOWN",
+                  "DEEP_ECO": "UNKNOWN"
+                }
+              }
+            ],
+            "alternatives": [
+              {
+                "state": "READY",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "ALLOW",
+                "energy_kwh": 6.0,
+                "energy_cost_eur": 1.2,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 0.0,
+                "reasons": []
+              },
+              {
+                "state": "ECO",
+                "scenario_feasibility": "HOLD",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "HOLD",
+                "energy_kwh": 3.15,
+                "energy_cost_eur": 0.63,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 2.0,
+                "reasons": [
+                  "Production stop confirmation is UNKNOWN",
+                  "ECO thermal permission is UNKNOWN",
+                  "Guaranteed restart notice is UNKNOWN"
+                ]
+              },
+              {
+                "state": "DEEP_ECO",
+                "scenario_feasibility": "HOLD",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "HOLD",
+                "energy_kwh": 1.8,
+                "energy_cost_eur": 0.36,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 8.0,
+                "reasons": [
+                  "Production stop confirmation is UNKNOWN",
+                  "DEEP_ECO thermal permission is UNKNOWN",
+                  "Guaranteed restart notice is UNKNOWN"
+                ]
+              }
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {
+              "conditional_energy_saving_kwh": 0.0,
+              "conditional_avoided_energy_cost_eur": 0.0,
+              "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+              "production_impact_cost_eur": null,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {},
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "ENERGY-001",
+              "version": "v0.2-p0",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "2445e3f525b2ac4dd5c7c1b745fb4f0e56e2281474545454bd4d59013cdb66fd",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "tests/fixtures/energy_001/s03.json",
+              "sha256": "6ceca723d0c7817572f9075e5f2972fd037cb431942fb2917566a1aba291a492"
+            },
+            {
+              "path": "virtauto_mvp/energy_001.py",
+              "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+            }
+          ]
+        },
+        "SUPPLY": {
+          "trace_id": "iddt-trace-c46f8839368763c816b81f513b2d22909a7295b2e4476e8b8bdbb3a36c19177d",
+          "domain": "SUPPLY",
+          "world_snapshot_sha256": "9f4ac0e4ef3f8a2be6be74a6fa57c90fa4ae12d1d6c57518a56d475a775d4417",
+          "input": {
+            "scenario_id": "IDDT-C",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "model_version": "0.1",
+            "as_of": "2026-01-01T10:00:00Z",
+            "synthetic": true,
+            "advisory_only": true,
+            "line_id": "LINE-001",
+            "buffer_id": "BUF",
+            "horizon_min": 20,
+            "context": {
+              "buffer_complete_sets": {
+                "value": null,
+                "status": "UNKNOWN",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "buffer_capacity_sets": {
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "demand_events": {
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 4
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            },
+            "replenishment": {
+              "STANDARD_REPLENISH": {
+                "delivery_min": {
+                  "value": 10,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 12,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              },
+              "EXPEDITE_REPLENISH": {
+                "delivery_min": {
+                  "value": 3,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 12,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": null,
+                  "status": "UNKNOWN",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              }
+            }
+          },
+          "input_sha256": "78a9eb9d0f44a4d60858b33ae6f4ee53c5173b8ce4e304c9a4aa180261d4280a",
+          "decision_object": {
+            "decision_id": "SUPPLY-001-IDDT-C",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "scenario_id": "IDDT-C",
+              "line_id": "LINE-001",
+              "buffer_id": "BUF",
+              "synthetic": true,
+              "advisory_only": true,
+              "operational_validity": "UNKNOWN",
+              "horizon_min": 20,
+              "world_snapshot_id": null,
+              "provenance": {
+                "input_sha256": "78a9eb9d0f44a4d60858b33ae6f4ee53c5173b8ce4e304c9a4aa180261d4280a",
+                "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+                "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+                "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+                "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+              },
+              "corpus_ingestion_permitted": false
+            },
+            "governance": {
+              "conditional_preferred_option": null,
+              "realtime_change_gate": "HOLD",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "order_permitted": false,
+              "production_release_permitted": false,
+              "decision_rights": "LOCAL_UNCHANGED",
+              "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+            },
+            "evidence": [
+              {
+                "field": "context.buffer_complete_sets",
+                "value": null,
+                "status": "UNKNOWN",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.buffer_capacity_sets",
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.demand_events",
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 4
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+                "value": 10,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+                "value": 3,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+                "value": null,
+                "status": "UNKNOWN",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            ],
+            "alternatives": [
+              {
+                "option": "WAIT",
+                "scenario_feasibility": "HOLD",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "BUFFER_COMPLETE_SETS_UNKNOWN"
+                ],
+                "projection": null,
+                "execution_permitted": false
+              },
+              {
+                "option": "STANDARD_REPLENISH",
+                "scenario_feasibility": "HOLD",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "BUFFER_COMPLETE_SETS_UNKNOWN"
+                ],
+                "projection": null,
+                "execution_permitted": false
+              },
+              {
+                "option": "EXPEDITE_REPLENISH",
+                "scenario_feasibility": "HOLD",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "SOURCE_AVAILABLE_UNKNOWN",
+                  "BUFFER_COMPLETE_SETS_UNKNOWN"
+                ],
+                "projection": null,
+                "execution_permitted": false
+              }
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {
+              "conditional_unmet_demand_sets": null,
+              "conditional_end_buffer_sets": null,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "SUPPLY-001",
+              "version": "0.1",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "27214ffc46f2ca3ec9393be26fec7e47c4b4824487855cc4cd9c99410dabbee9",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "docs/cdd_003/scenarios.json",
+              "sha256": "37536e1aac1defdcbbb82e8c2062f1a37a5550acf698d60325ed19c2949506f7"
+            },
+            {
+              "path": "virtauto_mvp/supply_001.py",
+              "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+            }
+          ]
+        },
+        "QUALITY": {
+          "trace_id": "iddt-trace-f17ae5a9f30225e789e1c887b390b9182a252f72778bc9fcb8dee74c9c0558d4",
+          "domain": "QUALITY",
+          "world_snapshot_sha256": "9f4ac0e4ef3f8a2be6be74a6fa57c90fa4ae12d1d6c57518a56d475a775d4417",
+          "input": {
+            "id": "IDDT-C",
+            "synthetic": true,
+            "door_id": "SYN-TVL-DOOR-S03",
+            "as_of": "2026-01-01T10:00:00Z",
+            "states": [
+              {
+                "version": 1,
+                "at": "2026-01-01T09:58:00+00:00",
+                "condition": "Synthetic state"
+              }
+            ],
+            "current_state_version": 1,
+            "evidence": [],
+            "events": [],
+            "lever_options": [
+              "hold",
+              "inspect",
+              "rework",
+              "request"
+            ],
+            "governance": {
+              "status": "NOT_EVALUATED",
+              "decision": null,
+              "decision_object_ref": null,
+              "trace_ref": null,
+              "illustrative_expectation": null,
+              "expectation_source": null
+            },
+            "handover": {
+              "status": "NOT_OBSERVED",
+              "at": null
+            },
+            "observed_outcomes": {
+              "quality": null,
+              "escape": null,
+              "flow": null,
+              "trace": null,
+              "rework_outcome": null
+            },
+            "redecision_triggers": [
+              "new applicable evidence",
+              "state change"
+            ]
+          },
+          "input_sha256": "18c05af655483680f0f7c82d876a0055aa62a4b690682a5e875069beccda5802",
+          "decision_object": {
+            "decision_id": "cdd-5ba06115157fce6ab2d565b926a5f1b0f623b61c7036be820a4e7398aaa39d98",
+            "decision_type": "pp-door-release-v1",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "context": {
+              "synthetic": true,
+              "snapshot": {
+                "id": "IDDT-C",
+                "synthetic": true,
+                "door_id": "SYN-TVL-DOOR-S03",
+                "as_of": "2026-01-01T10:00:00Z",
+                "states": [
+                  {
+                    "version": 1,
+                    "at": "2026-01-01T09:58:00+00:00",
+                    "condition": "Synthetic state"
+                  }
+                ],
+                "current_state_version": 1,
+                "evidence": [],
+                "events": [],
+                "lever_options": [
+                  "hold",
+                  "inspect",
+                  "rework",
+                  "request"
+                ],
+                "governance": {
+                  "status": "NOT_EVALUATED",
+                  "decision": null,
+                  "decision_object_ref": null,
+                  "trace_ref": null,
+                  "illustrative_expectation": null,
+                  "expectation_source": null
+                },
+                "handover": {
+                  "status": "NOT_OBSERVED",
+                  "at": null
+                },
+                "observed_outcomes": {
+                  "quality": null,
+                  "escape": null,
+                  "flow": null,
+                  "trace": null,
+                  "rework_outcome": null
+                },
+                "redecision_triggers": [
+                  "new applicable evidence",
+                  "state change"
+                ]
+              },
+              "semantic_boundary": "Structured inspection evidence only; descriptive text is not evaluated."
+            },
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "evidence": [],
+            "alternatives": [
+              "ALLOW",
+              "HOLD",
+              "BLOCK"
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {},
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": "trace-5ba06115157fce6ab2d565b926a5f1b0f623b61c7036be820a4e7398aaa39d98",
+            "snapshot_id": "18c05af655483680f0f7c82d876a0055aa62a4b690682a5e875069beccda5802",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "491258976502622634d33212c28772d17d31ce43776b1c03ff8b091acf0beb1f",
+          "native_trace": {
+            "schema_version": "cdd_synthetic_evaluation_trace_v0.2.1",
+            "trace_id": "trace-5ba06115157fce6ab2d565b926a5f1b0f623b61c7036be820a4e7398aaa39d98",
+            "decision_id": "cdd-5ba06115157fce6ab2d565b926a5f1b0f623b61c7036be820a4e7398aaa39d98",
+            "snapshot_id": "18c05af655483680f0f7c82d876a0055aa62a4b690682a5e875069beccda5802",
+            "timestamp": "2026-01-01T10:00:00Z",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "verdict": "HOLD",
+            "checks": [
+              {
+                "scope": "geometry",
+                "verdict": "HOLD",
+                "reason": "Missing, ambiguous or inapplicable current-state evidence",
+                "evidence_ids": []
+              },
+              {
+                "scope": "gap_flush",
+                "verdict": "HOLD",
+                "reason": "Missing, ambiguous or inapplicable current-state evidence",
+                "evidence_ids": []
+              },
+              {
+                "scope": "surface",
+                "verdict": "HOLD",
+                "reason": "Missing, ambiguous or inapplicable current-state evidence",
+                "evidence_ids": []
+              }
+            ],
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "decision_object_sha256": "491258976502622634d33212c28772d17d31ce43776b1c03ff8b091acf0beb1f"
+          },
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "virtauto_mvp/cdd_001.py",
+              "sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703"
+            },
+            {
+              "path": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            }
+          ]
+        }
+      },
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    },
+    {
+      "record_id": "iddt-ca2e8677b0e49a1627f3eabca241ddf2a03068659885be001a1522000e84ddac",
+      "case": {
+        "id": "IDDT-B-FUTURE",
+        "world": "WM-S02",
+        "parent": "IDDT-B",
+        "changes": {
+          "buffer_complete_sets": 12
+        },
+        "energy_profile": "S02",
+        "supply_profile": "S02",
+        "inspection": [
+          "PASS",
+          "PASS",
+          "FAIL"
+        ]
+      },
+      "kind": "CONDITIONAL_SYNTHETIC_SHARED_WORLD",
+      "parent_record_id": "iddt-6c510c1eed66cc718eb0a5ab0b40d5eba616507a98afc25a70d6155e5bff3c57",
+      "world": {
+        "id": "IDDT-B-FUTURE-WORLD",
+        "model_version": "0.1.0",
+        "as_of": "2026-01-01T10:01:00+00:00",
+        "synthetic": true,
+        "line_state": {
+          "value": "STOPPED",
+          "evidence": "ASSUMED"
+        },
+        "buffer_complete_sets": {
+          "value": 12,
+          "evidence": "ASSUMED"
+        },
+        "buffer_capacity_sets": 20,
+        "door_id": "DOOR-S02",
+        "door_state_version": 1,
+        "inspection_summary": {
+          "value": "FAIL",
+          "evidence": "ASSUMED"
+        },
+        "restart_notice_min": {
+          "value": 1,
+          "evidence": "ASSUMED"
+        },
+        "aux_state": {
+          "value": "READY",
+          "evidence": "ASSUMED"
+        },
+        "actual_outcome": "NOT_OBSERVED",
+        "authorization": false
+      },
+      "world_snapshot_sha256": "9f66ac71b695d6e24f6869c7a5d8fcbd422e80a04e29f1c3525202ddc61f1a97",
+      "decisions": {
+        "ENERGY": {
+          "trace_id": "iddt-trace-84877613389b493ccc3f90abf5b9d55b28d5190279d713f9e27e6732e3b86140",
+          "domain": "ENERGY",
+          "world_snapshot_sha256": "9f66ac71b695d6e24f6869c7a5d8fcbd422e80a04e29f1c3525202ddc61f1a97",
+          "input": {
+            "model_version": "energy-001-v0.2",
+            "decision_timestamp": "2026-01-01T10:01:00+00:00",
+            "equipment_id": "AUX-01",
+            "synthetic": true,
+            "advisory_only": true,
+            "trigger": {
+              "stop_confirmed": {
+                "value": true,
+                "evidence": "ASSUMED"
+              },
+              "welding_active": {
+                "value": false,
+                "evidence": "ASSUMED"
+              },
+              "current_state": "READY"
+            },
+            "decision_context": {
+              "guaranteed_restart_notice_min": {
+                "value": 1,
+                "evidence": "ASSUMED"
+              },
+              "thermal_permission": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "state_approval": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "energy_price_eur_per_kwh": {
+                "value": 0.2,
+                "evidence": "ASSUMED"
+              }
+            },
+            "alternatives": [
+              {
+                "state": "READY",
+                "power_kw": 12,
+                "transition_energy_kwh": 0,
+                "restart_duration_min": 0
+              },
+              {
+                "state": "ECO",
+                "power_kw": 6,
+                "transition_energy_kwh": 0.15,
+                "restart_duration_min": 2
+              },
+              {
+                "state": "DEEP_ECO",
+                "power_kw": 2,
+                "transition_energy_kwh": 0.8,
+                "restart_duration_min": 8
+              }
+            ],
+            "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+            "scenario_id": "IDDT-B-FUTURE",
+            "analysis_horizon_min": 5
+          },
+          "input_sha256": "4e2859b98cec687c91821a757202381890fc3fd212ed6e30771d445266dd9dcf",
+          "decision_object": {
+            "decision_id": "ENERGY-001-IDDT-B-FUTURE",
+            "decision_type": "ENERGY_AWARE_STANDBY",
+            "timestamp": "2026-01-01T10:01:00+00:00",
+            "context": {
+              "scenario_id": "IDDT-B-FUTURE",
+              "equipment_id": "AUX-01",
+              "synthetic": true,
+              "advisory_only": true,
+              "analysis_horizon_min": 5.0,
+              "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY"
+            },
+            "governance": {
+              "conditional_preferred_state": "READY",
+              "realtime_recommended_state": "READY",
+              "baseline_status": "ALLOW",
+              "realtime_change_gate": "BLOCK",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+            },
+            "evidence": [
+              {
+                "field": "guaranteed_restart_notice_min",
+                "status": "ASSUMED"
+              },
+              {
+                "field": "thermal_permission",
+                "status": {
+                  "READY": "ASSUMED",
+                  "ECO": "ASSUMED",
+                  "DEEP_ECO": "ASSUMED"
+                }
+              }
+            ],
+            "alternatives": [
+              {
+                "state": "READY",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "ALLOW",
+                "energy_kwh": 1.0,
+                "energy_cost_eur": 0.2,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 0.0,
+                "reasons": []
+              },
+              {
+                "state": "ECO",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "BLOCK",
+                "energy_kwh": 0.65,
+                "energy_cost_eur": 0.13,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 2.0,
+                "reasons": [
+                  "ECO requires 2 min to restart, but only 1 min of restart notice is assumed"
+                ]
+              },
+              {
+                "state": "DEEP_ECO",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "BLOCK",
+                "energy_kwh": 0.9666666666666667,
+                "energy_cost_eur": 0.19333333333333333,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 8.0,
+                "reasons": [
+                  "DEEP_ECO requires 8 min to restart, but only 1 min of restart notice is assumed"
+                ]
+              }
+            ],
+            "selected_action": "BLOCK",
+            "expected_outcome": {
+              "conditional_energy_saving_kwh": 0.0,
+              "conditional_avoided_energy_cost_eur": 0.0,
+              "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+              "production_impact_cost_eur": null,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {},
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "ENERGY-001",
+              "version": "v0.2-p0",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "826534cee84658c6a7054f44fe37fbd562b8a8e37a36c31f2924bbf4dc7a1e6a",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "tests/fixtures/energy_001/s02.json",
+              "sha256": "1d04c66f74a047a7dcf2b714f79d054d0cb3ca350d338d15e514a98195c70dc1"
+            },
+            {
+              "path": "virtauto_mvp/energy_001.py",
+              "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+            }
+          ]
+        },
+        "SUPPLY": {
+          "trace_id": "iddt-trace-08510f27240f4f5d84333f55123909a3b74d9b1676c539554dcd2032668245ca",
+          "domain": "SUPPLY",
+          "world_snapshot_sha256": "9f66ac71b695d6e24f6869c7a5d8fcbd422e80a04e29f1c3525202ddc61f1a97",
+          "input": {
+            "scenario_id": "IDDT-B-FUTURE",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "model_version": "0.1",
+            "as_of": "2026-01-01T10:01:00+00:00",
+            "synthetic": true,
+            "advisory_only": true,
+            "line_id": "LINE-001",
+            "buffer_id": "BUF",
+            "horizon_min": 20,
+            "context": {
+              "buffer_complete_sets": {
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "buffer_capacity_sets": {
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "demand_events": {
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 4
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            },
+            "replenishment": {
+              "STANDARD_REPLENISH": {
+                "delivery_min": {
+                  "value": 10,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 12,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              },
+              "EXPEDITE_REPLENISH": {
+                "delivery_min": {
+                  "value": 3,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 12,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              }
+            }
+          },
+          "input_sha256": "6fb615bbf5b9891c3a274b9b501b5d0a88d0a266013dc0f4bab37706ec0007db",
+          "decision_object": {
+            "decision_id": "SUPPLY-001-IDDT-B-FUTURE",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "timestamp": "2026-01-01T10:01:00+00:00",
+            "context": {
+              "scenario_id": "IDDT-B-FUTURE",
+              "line_id": "LINE-001",
+              "buffer_id": "BUF",
+              "synthetic": true,
+              "advisory_only": true,
+              "operational_validity": "UNKNOWN",
+              "horizon_min": 20,
+              "world_snapshot_id": null,
+              "provenance": {
+                "input_sha256": "6fb615bbf5b9891c3a274b9b501b5d0a88d0a266013dc0f4bab37706ec0007db",
+                "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+                "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+                "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+                "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+              },
+              "corpus_ingestion_permitted": false
+            },
+            "governance": {
+              "conditional_preferred_option": "WAIT",
+              "realtime_change_gate": "HOLD",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "order_permitted": false,
+              "production_release_permitted": false,
+              "decision_rights": "LOCAL_UNCHANGED",
+              "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+            },
+            "evidence": [
+              {
+                "field": "context.buffer_complete_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.buffer_capacity_sets",
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.demand_events",
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 4
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+                "value": 10,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+                "value": 3,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            ],
+            "alternatives": [
+              {
+                "option": "WAIT",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "CONDITIONAL_ASSUMPTIONS_ONLY"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 0,
+                  "end_buffer_sets": 0,
+                  "events": [
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 8
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 4
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 0
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              },
+              {
+                "option": "STANDARD_REPLENISH",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "CONDITIONAL_ASSUMPTIONS_ONLY"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 0,
+                  "end_buffer_sets": 12,
+                  "events": [
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 8
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 4
+                    },
+                    {
+                      "minute": 10,
+                      "event": "HYPOTHETICAL_RECEIPT",
+                      "sets": 12,
+                      "unmet_sets": 0,
+                      "buffer_sets": 16
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 12
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              },
+              {
+                "option": "EXPEDITE_REPLENISH",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "CAPACITY_EXCEEDED"
+                ],
+                "projection": null,
+                "execution_permitted": false
+              }
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {
+              "conditional_unmet_demand_sets": 0,
+              "conditional_end_buffer_sets": 0,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "SUPPLY-001",
+              "version": "0.1",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "a2ee381fd49e9dfb73ad694f738dd0fd7ed1d07f748a5fba069a1b62effdf7d6",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "docs/cdd_003/scenarios.json",
+              "sha256": "37536e1aac1defdcbbb82e8c2062f1a37a5550acf698d60325ed19c2949506f7"
+            },
+            {
+              "path": "virtauto_mvp/supply_001.py",
+              "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+            }
+          ]
+        },
+        "QUALITY": {
+          "trace_id": "iddt-trace-a93b8815277bfe295d6994b500d059b86277d98c4297ff4a912dfced8822f4d8",
+          "domain": "QUALITY",
+          "world_snapshot_sha256": "9f66ac71b695d6e24f6869c7a5d8fcbd422e80a04e29f1c3525202ddc61f1a97",
+          "input": {
+            "id": "IDDT-B-FUTURE",
+            "synthetic": true,
+            "door_id": "SYN-TVL-DOOR-S02",
+            "as_of": "2026-01-01T10:01:00+00:00",
+            "states": [
+              {
+                "version": 1,
+                "at": "2026-01-01T09:58:00+00:00",
+                "condition": "Synthetic state"
+              }
+            ],
+            "current_state_version": 1,
+            "evidence": [
+              {
+                "id": "IDDT-B-geometry",
+                "scope": "geometry",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-gap_flush",
+                "scope": "gap_flush",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-surface",
+                "scope": "surface",
+                "result": "FAIL",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              }
+            ],
+            "events": [],
+            "lever_options": [
+              "hold",
+              "inspect",
+              "rework",
+              "request"
+            ],
+            "governance": {
+              "status": "NOT_EVALUATED",
+              "decision": null,
+              "decision_object_ref": null,
+              "trace_ref": null,
+              "illustrative_expectation": null,
+              "expectation_source": null
+            },
+            "handover": {
+              "status": "NOT_OBSERVED",
+              "at": null
+            },
+            "observed_outcomes": {
+              "quality": null,
+              "escape": null,
+              "flow": null,
+              "trace": null,
+              "rework_outcome": null
+            },
+            "redecision_triggers": [
+              "new applicable evidence",
+              "state change"
+            ]
+          },
+          "input_sha256": "75ce68da8a5c96a4bfb96b62f847c55b18516e359a0a74233772a6b1255d3bdd",
+          "decision_object": {
+            "decision_id": "cdd-b932486ef3002f039d880f039238d93c6d2ecef1f6c595eae8a435679c646aea",
+            "decision_type": "pp-door-release-v1",
+            "timestamp": "2026-01-01T10:01:00+00:00",
+            "context": {
+              "synthetic": true,
+              "snapshot": {
+                "id": "IDDT-B-FUTURE",
+                "synthetic": true,
+                "door_id": "SYN-TVL-DOOR-S02",
+                "as_of": "2026-01-01T10:01:00+00:00",
+                "states": [
+                  {
+                    "version": 1,
+                    "at": "2026-01-01T09:58:00+00:00",
+                    "condition": "Synthetic state"
+                  }
+                ],
+                "current_state_version": 1,
+                "evidence": [
+                  {
+                    "id": "IDDT-B-geometry",
+                    "scope": "geometry",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  },
+                  {
+                    "id": "IDDT-B-gap_flush",
+                    "scope": "gap_flush",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  },
+                  {
+                    "id": "IDDT-B-surface",
+                    "scope": "surface",
+                    "result": "FAIL",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  }
+                ],
+                "events": [],
+                "lever_options": [
+                  "hold",
+                  "inspect",
+                  "rework",
+                  "request"
+                ],
+                "governance": {
+                  "status": "NOT_EVALUATED",
+                  "decision": null,
+                  "decision_object_ref": null,
+                  "trace_ref": null,
+                  "illustrative_expectation": null,
+                  "expectation_source": null
+                },
+                "handover": {
+                  "status": "NOT_OBSERVED",
+                  "at": null
+                },
+                "observed_outcomes": {
+                  "quality": null,
+                  "escape": null,
+                  "flow": null,
+                  "trace": null,
+                  "rework_outcome": null
+                },
+                "redecision_triggers": [
+                  "new applicable evidence",
+                  "state change"
+                ]
+              },
+              "semantic_boundary": "Structured inspection evidence only; descriptive text is not evaluated."
+            },
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "evidence": [
+              {
+                "id": "IDDT-B-geometry",
+                "scope": "geometry",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-gap_flush",
+                "scope": "gap_flush",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-surface",
+                "scope": "surface",
+                "result": "FAIL",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              }
+            ],
+            "alternatives": [
+              "ALLOW",
+              "HOLD",
+              "BLOCK"
+            ],
+            "selected_action": "BLOCK",
+            "expected_outcome": {},
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": "trace-b932486ef3002f039d880f039238d93c6d2ecef1f6c595eae8a435679c646aea",
+            "snapshot_id": "75ce68da8a5c96a4bfb96b62f847c55b18516e359a0a74233772a6b1255d3bdd",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "5ba5098a241192401b880ca249cf211e401dc366ce794d43d396a381491cd99f",
+          "native_trace": {
+            "schema_version": "cdd_synthetic_evaluation_trace_v0.2.1",
+            "trace_id": "trace-b932486ef3002f039d880f039238d93c6d2ecef1f6c595eae8a435679c646aea",
+            "decision_id": "cdd-b932486ef3002f039d880f039238d93c6d2ecef1f6c595eae8a435679c646aea",
+            "snapshot_id": "75ce68da8a5c96a4bfb96b62f847c55b18516e359a0a74233772a6b1255d3bdd",
+            "timestamp": "2026-01-01T10:01:00+00:00",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "verdict": "BLOCK",
+            "checks": [
+              {
+                "scope": "geometry",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-B-geometry"
+                ]
+              },
+              {
+                "scope": "gap_flush",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-B-gap_flush"
+                ]
+              },
+              {
+                "scope": "surface",
+                "verdict": "BLOCK",
+                "reason": "Applicable failure; no supersession rule",
+                "evidence_ids": [
+                  "IDDT-B-surface"
+                ]
+              }
+            ],
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "decision_object_sha256": "5ba5098a241192401b880ca249cf211e401dc366ce794d43d396a381491cd99f"
+          },
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "virtauto_mvp/cdd_001.py",
+              "sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703"
+            },
+            {
+              "path": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            }
+          ]
+        }
+      },
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    },
+    {
+      "record_id": "iddt-7e4121c48be6dcb60811f296c752b0c80639aa907150594e9c7a092f92bfae62",
+      "case": {
+        "id": "IDDT-B-CONFLICT",
+        "world": "WM-S02",
+        "parent": "IDDT-B",
+        "changes": {
+          "restart_notice_min": 15
+        },
+        "energy_profile": "S02",
+        "supply_profile": "S02",
+        "inspection": [
+          "PASS",
+          "PASS",
+          "FAIL"
+        ]
+      },
+      "kind": "CONDITIONAL_SYNTHETIC_SHARED_WORLD",
+      "parent_record_id": "iddt-6c510c1eed66cc718eb0a5ab0b40d5eba616507a98afc25a70d6155e5bff3c57",
+      "world": {
+        "id": "IDDT-B-CONFLICT-WORLD",
+        "model_version": "0.1.0",
+        "as_of": "2026-01-01T10:01:00+00:00",
+        "synthetic": true,
+        "line_state": {
+          "value": "STOPPED",
+          "evidence": "ASSUMED"
+        },
+        "buffer_complete_sets": {
+          "value": 0,
+          "evidence": "ASSUMED"
+        },
+        "buffer_capacity_sets": 20,
+        "door_id": "DOOR-S02",
+        "door_state_version": 1,
+        "inspection_summary": {
+          "value": "FAIL",
+          "evidence": "ASSUMED"
+        },
+        "restart_notice_min": {
+          "value": 15,
+          "evidence": "ASSUMED"
+        },
+        "aux_state": {
+          "value": "READY",
+          "evidence": "ASSUMED"
+        },
+        "actual_outcome": "NOT_OBSERVED",
+        "authorization": false
+      },
+      "world_snapshot_sha256": "2ca3bcdd1c13b6d6f1a349a34af1b02a8112f437d1ef55cbea18809454989048",
+      "decisions": {
+        "ENERGY": {
+          "trace_id": "iddt-trace-743e07d7bf66065586aace2ddff257af1f454853d0c217654dd98d91a970289e",
+          "domain": "ENERGY",
+          "world_snapshot_sha256": "2ca3bcdd1c13b6d6f1a349a34af1b02a8112f437d1ef55cbea18809454989048",
+          "input": {
+            "model_version": "energy-001-v0.2",
+            "decision_timestamp": "2026-01-01T10:01:00+00:00",
+            "equipment_id": "AUX-01",
+            "synthetic": true,
+            "advisory_only": true,
+            "trigger": {
+              "stop_confirmed": {
+                "value": true,
+                "evidence": "ASSUMED"
+              },
+              "welding_active": {
+                "value": false,
+                "evidence": "ASSUMED"
+              },
+              "current_state": "READY"
+            },
+            "decision_context": {
+              "guaranteed_restart_notice_min": {
+                "value": 15,
+                "evidence": "ASSUMED"
+              },
+              "thermal_permission": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "state_approval": {
+                "READY": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                },
+                "DEEP_ECO": {
+                  "value": true,
+                  "evidence": "ASSUMED"
+                }
+              },
+              "energy_price_eur_per_kwh": {
+                "value": 0.2,
+                "evidence": "ASSUMED"
+              }
+            },
+            "alternatives": [
+              {
+                "state": "READY",
+                "power_kw": 12,
+                "transition_energy_kwh": 0,
+                "restart_duration_min": 0
+              },
+              {
+                "state": "ECO",
+                "power_kw": 6,
+                "transition_energy_kwh": 0.15,
+                "restart_duration_min": 2
+              },
+              {
+                "state": "DEEP_ECO",
+                "power_kw": 2,
+                "transition_energy_kwh": 0.8,
+                "restart_duration_min": 8
+              }
+            ],
+            "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+            "scenario_id": "IDDT-B-CONFLICT",
+            "analysis_horizon_min": 5
+          },
+          "input_sha256": "4b3cf1d7aaa1cde6d479d6bdf6449736044ec0313082a23021734c18ec428dd9",
+          "decision_object": {
+            "decision_id": "ENERGY-001-IDDT-B-CONFLICT",
+            "decision_type": "ENERGY_AWARE_STANDBY",
+            "timestamp": "2026-01-01T10:01:00+00:00",
+            "context": {
+              "scenario_id": "IDDT-B-CONFLICT",
+              "equipment_id": "AUX-01",
+              "synthetic": true,
+              "advisory_only": true,
+              "analysis_horizon_min": 5.0,
+              "analysis_horizon_semantics": "CONDITIONAL_EX_POST_ONLY"
+            },
+            "governance": {
+              "conditional_preferred_state": "ECO",
+              "realtime_recommended_state": "READY",
+              "baseline_status": "ALLOW",
+              "realtime_change_gate": "HOLD",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "reason": "Synthetic assumptions and hindsight horizon cannot authorize an operational switch"
+            },
+            "evidence": [
+              {
+                "field": "guaranteed_restart_notice_min",
+                "status": "ASSUMED"
+              },
+              {
+                "field": "thermal_permission",
+                "status": {
+                  "READY": "ASSUMED",
+                  "ECO": "ASSUMED",
+                  "DEEP_ECO": "ASSUMED"
+                }
+              }
+            ],
+            "alternatives": [
+              {
+                "state": "READY",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "ALLOW",
+                "energy_kwh": 1.0,
+                "energy_cost_eur": 0.2,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 0.0,
+                "reasons": []
+              },
+              {
+                "state": "ECO",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "HOLD",
+                "energy_kwh": 0.65,
+                "energy_cost_eur": 0.13,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 2.0,
+                "reasons": [
+                  "Conditionally feasible under synthetic scenario assumptions only; no operational authorization",
+                  "Realtime gate: assumed evidence cannot authorize a physical state change"
+                ]
+              },
+              {
+                "state": "DEEP_ECO",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "realtime_status": "HOLD",
+                "energy_kwh": 0.9666666666666667,
+                "energy_cost_eur": 0.19333333333333333,
+                "energy_cost_semantics": "CONDITIONAL_ENERGY_ONLY_NOT_NET_BENEFIT",
+                "restart_duration_min": 8.0,
+                "reasons": [
+                  "Conditionally feasible under synthetic scenario assumptions only; no operational authorization",
+                  "Realtime gate: assumed evidence cannot authorize a physical state change"
+                ]
+              }
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {
+              "conditional_energy_saving_kwh": 0.35,
+              "conditional_avoided_energy_cost_eur": 0.07,
+              "cost_semantics": "CONDITIONAL_AVOIDED_ENERGY_COST_ONLY",
+              "production_impact_cost_eur": null,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {},
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "ENERGY-001",
+              "version": "v0.2-p0",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "6b37bdc5998362d57e2e4a40b32fb24c1c90d36784aeee35e2a6b2da054adeb7",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "tests/fixtures/energy_001/s02.json",
+              "sha256": "1d04c66f74a047a7dcf2b714f79d054d0cb3ca350d338d15e514a98195c70dc1"
+            },
+            {
+              "path": "virtauto_mvp/energy_001.py",
+              "sha256": "dbdc2c0b86b700905c4021484d21d3f4942c5373d3df88857dd8a4790cb4a779"
+            }
+          ]
+        },
+        "SUPPLY": {
+          "trace_id": "iddt-trace-b02cc3484de6cb7df3dd47e09d06a3d499773a31edb1302df50e54f9e72ad7d8",
+          "domain": "SUPPLY",
+          "world_snapshot_sha256": "2ca3bcdd1c13b6d6f1a349a34af1b02a8112f437d1ef55cbea18809454989048",
+          "input": {
+            "scenario_id": "IDDT-B-CONFLICT",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "model_version": "0.1",
+            "as_of": "2026-01-01T10:01:00+00:00",
+            "synthetic": true,
+            "advisory_only": true,
+            "line_id": "LINE-001",
+            "buffer_id": "BUF",
+            "horizon_min": 20,
+            "context": {
+              "buffer_complete_sets": {
+                "value": 0,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "buffer_capacity_sets": {
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              "demand_events": {
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 4
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            },
+            "replenishment": {
+              "STANDARD_REPLENISH": {
+                "delivery_min": {
+                  "value": 10,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 12,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              },
+              "EXPEDITE_REPLENISH": {
+                "delivery_min": {
+                  "value": 3,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "delivery_sets": {
+                  "value": 12,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "source_available": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "material_eligible": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                },
+                "route_permitted": {
+                  "value": true,
+                  "status": "ASSUMED",
+                  "observed_at": null,
+                  "valid_until": null
+                }
+              }
+            }
+          },
+          "input_sha256": "9d96419a0730308ba437d8d4c955bd6a05754ecbe500dcaaa4c627b96a078fff",
+          "decision_object": {
+            "decision_id": "SUPPLY-001-IDDT-B-CONFLICT",
+            "decision_type": "LINE_SIDE_REPLENISHMENT",
+            "timestamp": "2026-01-01T10:01:00+00:00",
+            "context": {
+              "scenario_id": "IDDT-B-CONFLICT",
+              "line_id": "LINE-001",
+              "buffer_id": "BUF",
+              "synthetic": true,
+              "advisory_only": true,
+              "operational_validity": "UNKNOWN",
+              "horizon_min": 20,
+              "world_snapshot_id": null,
+              "provenance": {
+                "input_sha256": "9d96419a0730308ba437d8d4c955bd6a05754ecbe500dcaaa4c627b96a078fff",
+                "model_sha256": "5ceca540562bd487a926920393124b75f4c8e53c2e3932eed4961d5ff827a386",
+                "contract_sha256": "30c7f4a858094f1e3136ffaec204b816bea1d502565bd1a9712930b247eaba1e",
+                "evaluator_sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda",
+                "semantics": "CONTENT_INTEGRITY_NOT_AUTHENTICATION"
+              },
+              "corpus_ingestion_permitted": false
+            },
+            "governance": {
+              "conditional_preferred_option": "EXPEDITE_REPLENISH",
+              "realtime_change_gate": "HOLD",
+              "human_authorization_required": true,
+              "execution_permitted": false,
+              "order_permitted": false,
+              "production_release_permitted": false,
+              "decision_rights": "LOCAL_UNCHANGED",
+              "reason": "Synthetic assumptions cannot authorize a delivery or production release."
+            },
+            "evidence": [
+              {
+                "field": "context.buffer_complete_sets",
+                "value": 0,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.buffer_capacity_sets",
+                "value": 20,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "context.demand_events",
+                "value": [
+                  {
+                    "minute": 5,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 10,
+                    "sets": 4
+                  },
+                  {
+                    "minute": 15,
+                    "sets": 4
+                  }
+                ],
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_min",
+                "value": 10,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.delivery_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.STANDARD_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_min",
+                "value": 3,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.delivery_sets",
+                "value": 12,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.source_available",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.material_eligible",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              },
+              {
+                "field": "replenishment.EXPEDITE_REPLENISH.route_permitted",
+                "value": true,
+                "status": "ASSUMED",
+                "observed_at": null,
+                "valid_until": null
+              }
+            ],
+            "alternatives": [
+              {
+                "option": "WAIT",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "UNMET_SCHEDULED_DEMAND"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 12,
+                  "end_buffer_sets": 0,
+                  "events": [
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              },
+              {
+                "option": "STANDARD_REPLENISH",
+                "scenario_feasibility": "BLOCK",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "UNMET_SCHEDULED_DEMAND"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 8,
+                  "end_buffer_sets": 8,
+                  "events": [
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 4,
+                      "buffer_sets": 0
+                    },
+                    {
+                      "minute": 10,
+                      "event": "HYPOTHETICAL_RECEIPT",
+                      "sets": 12,
+                      "unmet_sets": 0,
+                      "buffer_sets": 12
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 8
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              },
+              {
+                "option": "EXPEDITE_REPLENISH",
+                "scenario_feasibility": "ALLOW",
+                "scenario_feasibility_scope": "CONDITIONAL_SYNTHETIC_ONLY",
+                "reasons": [
+                  "CONDITIONAL_ASSUMPTIONS_ONLY"
+                ],
+                "projection": {
+                  "unmet_demand_sets": 0,
+                  "end_buffer_sets": 0,
+                  "events": [
+                    {
+                      "minute": 3,
+                      "event": "HYPOTHETICAL_RECEIPT",
+                      "sets": 12,
+                      "unmet_sets": 0,
+                      "buffer_sets": 12
+                    },
+                    {
+                      "minute": 5,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 8
+                    },
+                    {
+                      "minute": 10,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 4
+                    },
+                    {
+                      "minute": 15,
+                      "event": "DEMAND",
+                      "sets": 4,
+                      "unmet_sets": 0,
+                      "buffer_sets": 0
+                    }
+                  ]
+                },
+                "execution_permitted": false
+              }
+            ],
+            "selected_action": "HOLD",
+            "expected_outcome": {
+              "conditional_unmet_demand_sets": 0,
+              "conditional_end_buffer_sets": 0,
+              "net_benefit_eur": null,
+              "realised_savings_claim": false
+            },
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": null,
+            "snapshot_id": null,
+            "contract": {
+              "id": "SUPPLY-001",
+              "version": "0.1",
+              "execution_mode": "PROPOSE_ONLY"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "4030a55b19e155b448a36132fbad679959967584bb341da399cc91d0fbcf7401",
+          "native_trace": null,
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "docs/cdd_003/scenarios.json",
+              "sha256": "37536e1aac1defdcbbb82e8c2062f1a37a5550acf698d60325ed19c2949506f7"
+            },
+            {
+              "path": "virtauto_mvp/supply_001.py",
+              "sha256": "7c6ad817e10817e62e75fc8e3faedce5ec5c0938675e237b29325161c550bdda"
+            }
+          ]
+        },
+        "QUALITY": {
+          "trace_id": "iddt-trace-fa61c119cd0ad41858104a5a2418795170b7e23e123426abb17da42d0484bbe8",
+          "domain": "QUALITY",
+          "world_snapshot_sha256": "2ca3bcdd1c13b6d6f1a349a34af1b02a8112f437d1ef55cbea18809454989048",
+          "input": {
+            "id": "IDDT-B-CONFLICT",
+            "synthetic": true,
+            "door_id": "SYN-TVL-DOOR-S02",
+            "as_of": "2026-01-01T10:01:00+00:00",
+            "states": [
+              {
+                "version": 1,
+                "at": "2026-01-01T09:58:00+00:00",
+                "condition": "Synthetic state"
+              }
+            ],
+            "current_state_version": 1,
+            "evidence": [
+              {
+                "id": "IDDT-B-geometry",
+                "scope": "geometry",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-gap_flush",
+                "scope": "gap_flush",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-surface",
+                "scope": "surface",
+                "result": "FAIL",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              }
+            ],
+            "events": [],
+            "lever_options": [
+              "hold",
+              "inspect",
+              "rework",
+              "request"
+            ],
+            "governance": {
+              "status": "NOT_EVALUATED",
+              "decision": null,
+              "decision_object_ref": null,
+              "trace_ref": null,
+              "illustrative_expectation": null,
+              "expectation_source": null
+            },
+            "handover": {
+              "status": "NOT_OBSERVED",
+              "at": null
+            },
+            "observed_outcomes": {
+              "quality": null,
+              "escape": null,
+              "flow": null,
+              "trace": null,
+              "rework_outcome": null
+            },
+            "redecision_triggers": [
+              "new applicable evidence",
+              "state change"
+            ]
+          },
+          "input_sha256": "0a03385f2834b4c53e3f1e249fc06b81f16e66fbeba2185fee2b48cd548382cc",
+          "decision_object": {
+            "decision_id": "cdd-c44c61217fc3bb2a0c37af2fc45b08423ce6eeac654b0b5ded5f04670f3bee55",
+            "decision_type": "pp-door-release-v1",
+            "timestamp": "2026-01-01T10:01:00+00:00",
+            "context": {
+              "synthetic": true,
+              "snapshot": {
+                "id": "IDDT-B-CONFLICT",
+                "synthetic": true,
+                "door_id": "SYN-TVL-DOOR-S02",
+                "as_of": "2026-01-01T10:01:00+00:00",
+                "states": [
+                  {
+                    "version": 1,
+                    "at": "2026-01-01T09:58:00+00:00",
+                    "condition": "Synthetic state"
+                  }
+                ],
+                "current_state_version": 1,
+                "evidence": [
+                  {
+                    "id": "IDDT-B-geometry",
+                    "scope": "geometry",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  },
+                  {
+                    "id": "IDDT-B-gap_flush",
+                    "scope": "gap_flush",
+                    "result": "PASS",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  },
+                  {
+                    "id": "IDDT-B-surface",
+                    "scope": "surface",
+                    "result": "FAIL",
+                    "state_version": 1,
+                    "inspection_version": 1,
+                    "inspected_at": "2026-01-01T09:59:00+00:00",
+                    "applicability": "ASSUMED_VALID",
+                    "reason": "Explicit synthetic inspection assumption"
+                  }
+                ],
+                "events": [],
+                "lever_options": [
+                  "hold",
+                  "inspect",
+                  "rework",
+                  "request"
+                ],
+                "governance": {
+                  "status": "NOT_EVALUATED",
+                  "decision": null,
+                  "decision_object_ref": null,
+                  "trace_ref": null,
+                  "illustrative_expectation": null,
+                  "expectation_source": null
+                },
+                "handover": {
+                  "status": "NOT_OBSERVED",
+                  "at": null
+                },
+                "observed_outcomes": {
+                  "quality": null,
+                  "escape": null,
+                  "flow": null,
+                  "trace": null,
+                  "rework_outcome": null
+                },
+                "redecision_triggers": [
+                  "new applicable evidence",
+                  "state change"
+                ]
+              },
+              "semantic_boundary": "Structured inspection evidence only; descriptive text is not evaluated."
+            },
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "evidence": [
+              {
+                "id": "IDDT-B-geometry",
+                "scope": "geometry",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-gap_flush",
+                "scope": "gap_flush",
+                "result": "PASS",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              },
+              {
+                "id": "IDDT-B-surface",
+                "scope": "surface",
+                "result": "FAIL",
+                "state_version": 1,
+                "inspection_version": 1,
+                "inspected_at": "2026-01-01T09:59:00+00:00",
+                "applicability": "ASSUMED_VALID",
+                "reason": "Explicit synthetic inspection assumption"
+              }
+            ],
+            "alternatives": [
+              "ALLOW",
+              "HOLD",
+              "BLOCK"
+            ],
+            "selected_action": "BLOCK",
+            "expected_outcome": {},
+            "actual_outcome": {
+              "status": "NOT_OBSERVED"
+            },
+            "relationships": [],
+            "trace_id": "trace-c44c61217fc3bb2a0c37af2fc45b08423ce6eeac654b0b5ded5f04670f3bee55",
+            "snapshot_id": "0a03385f2834b4c53e3f1e249fc06b81f16e66fbeba2185fee2b48cd548382cc",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "schema_version": "decision_object_v0.1"
+          },
+          "decision_object_sha256": "d58a34b4c78d4a01c9521e440edacf5c3e37dce22ecdd9b72dda8c74198f74e3",
+          "native_trace": {
+            "schema_version": "cdd_synthetic_evaluation_trace_v0.2.1",
+            "trace_id": "trace-c44c61217fc3bb2a0c37af2fc45b08423ce6eeac654b0b5ded5f04670f3bee55",
+            "decision_id": "cdd-c44c61217fc3bb2a0c37af2fc45b08423ce6eeac654b0b5ded5f04670f3bee55",
+            "snapshot_id": "0a03385f2834b4c53e3f1e249fc06b81f16e66fbeba2185fee2b48cd548382cc",
+            "timestamp": "2026-01-01T10:01:00+00:00",
+            "contract": {
+              "id": "pp-door-release-v1",
+              "evaluation_version": "0.2.1",
+              "evaluator_sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703",
+              "reference": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            },
+            "verdict": "BLOCK",
+            "checks": [
+              {
+                "scope": "geometry",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-B-geometry"
+                ]
+              },
+              {
+                "scope": "gap_flush",
+                "verdict": "ALLOW",
+                "reason": "Single current-state assumed-valid pass",
+                "evidence_ids": [
+                  "IDDT-B-gap_flush"
+                ]
+              },
+              {
+                "scope": "surface",
+                "verdict": "BLOCK",
+                "reason": "Applicable failure; no supersession rule",
+                "evidence_ids": [
+                  "IDDT-B-surface"
+                ]
+              }
+            ],
+            "governance": {
+              "mode": "SYNTHETIC_EVALUATION",
+              "authorization": false,
+              "physical_execution": false,
+              "authority": "LOCAL",
+              "operational_status": "NOT_EVALUATED"
+            },
+            "decision_object_sha256": "d58a34b4c78d4a01c9521e440edacf5c3e37dce22ecdd9b72dda8c74198f74e3"
+          },
+          "governance": {
+            "synthetic": true,
+            "operational_audit": false,
+            "authorization": false,
+            "execution_permitted": false,
+            "corpus_ingestion_permitted": false,
+            "actual_outcome": "NOT_OBSERVED",
+            "authority": "LOCAL_UNCHANGED"
+          },
+          "sources": [
+            {
+              "path": "virtauto_mvp/cdd_001.py",
+              "sha256": "d2321f13d7870c5c2a3d01707a2e93d3d6a9cea6fd8061d547ebf5d9700a3703"
+            },
+            {
+              "path": "docs/cdd_001/evaluation_contract_v0.2.md",
+              "sha256": "c3f634e44d0a7bc81b03efb49542c0b756e6321db982a0413e912d3a9a77ff71"
+            }
+          ]
+        }
+      },
+      "governance": {
+        "synthetic": true,
+        "operational_audit": false,
+        "authorization": false,
+        "execution_permitted": false,
+        "corpus_ingestion_permitted": false,
+        "actual_outcome": "NOT_OBSERVED",
+        "authority": "LOCAL_UNCHANGED"
+      }
+    }
+  ]
+}

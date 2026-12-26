@@ -355,10 +355,10 @@
     <a class="logo" href="../index-de.html"><span>V•</span> virtauto</a>
 
     <nav class="main-nav" aria-label="Hauptnavigation">
-      <a href="../index-de.html">Home</a>
+      <a href="../index-de.html">Startseite</a>
       <a href="../virtauto-os-de.html">virtauto.OS</a>
-      <a href="../biw-energy-de.html">Energy Scan</a>
-      <a href="../status/index-de.html">Runtime</a>
+      <a href="../biw-energy-de.html">Energie-Scan</a>
+      <a href="../status/index-de.html">Laufzeitstatus</a>
       <a href="../pilot-de.html">Pilotprogramm</a>
       <a href="../contact-de.html">Kontakt</a>
       <a class="active" href="index-de.html">Demo</a>
@@ -380,7 +380,7 @@
 
       <div class="cta-row">
         <a class="cta" href="../pilot-de.html">Assessment Sprint anfragen →</a>
-        <a class="cta cta-secondary" href="../biw-energy-de.html">Energy Scan öffnen</a>
+        <a class="cta cta-secondary" href="../biw-energy-de.html">Energie-Scan öffnen</a>
       </div>
     </div>
   </section>
@@ -406,11 +406,11 @@
       <h2>Agenten-Feed</h2>
 
       <div class="agent-list">
-        <div class="agent-chip"><span>Idle Loss Detector</span><span>AKTIV</span></div>
-        <div class="agent-chip"><span>Peak Load Guard</span><span>AKTIV</span></div>
-        <div class="agent-chip"><span>Compressed Air Agent</span><span>AKTIV</span></div>
-        <div class="agent-chip"><span>Standby Optimizer</span><span>AKTIV</span></div>
-        <div class="agent-chip"><span>Takt Correlator</span><span>AKTIV</span></div>
+        <div class="agent-chip"><span>Leerlaufverlust-Erkennung</span><span>AKTIV</span></div>
+        <div class="agent-chip"><span>Lastspitzenwächter</span><span>AKTIV</span></div>
+        <div class="agent-chip"><span>Druckluftagent</span><span>AKTIV</span></div>
+        <div class="agent-chip"><span>Standby-Optimierer</span><span>AKTIV</span></div>
+        <div class="agent-chip"><span>Taktkorrelationsagent</span><span>AKTIV</span></div>
       </div>
 
       <div class="feed" id="agentFeed"></div>
@@ -441,12 +441,12 @@
         <button class="btn btn-hold" onclick="operatorHold()">HOLD BEHALTEN</button>
       </div>
 
-      <h3>Audit Trail</h3>
+      <h3>Prüfprotokoll</h3>
       <div class="audit" id="auditTrail"></div>
     </section>
 
     <section class="panel">
-      <h2>KPI Dashboard</h2>
+      <h2>Kennzahlenübersicht</h2>
 
       <div class="kpi-grid">
 
@@ -611,6 +611,14 @@
     };
   }
 
+  const displayEvent = value => ({
+    compressed_air_anomaly: 'Druckluftauffälligkeit', idle_loss_detected: 'Leerlaufverlust erkannt',
+    peak_load_risk: 'Lastspitzenrisiko', standby_window_candidate: 'Mögliches Standby-Fenster',
+    energy_takt_correlation: 'Energie-Takt-Korrelation',
+    "Compressed Air Agent": "Druckluftagent", "Idle Loss Detector": "Leerlaufverlust-Erkennung",
+    "Peak Load Guard": "Lastspitzenwächter", "Standby Optimizer": "Standby-Optimierer",
+    "Takt Correlator": "Taktkorrelationsagent", "Operator":"Bedienpersonal"
+  }[value] ?? value);
   function addFeedItem(event){
     const feed = document.getElementById("agentFeed");
     const item = document.createElement("div");
@@ -620,9 +628,9 @@
     const decisionClass = getDecisionClass(event.decision);
 
     item.innerHTML = `
-      <div class="feed-meta">${time} · ${event.agent}</div>
+      <div class="feed-meta">${time} · ${displayEvent(event.agent)}</div>
       <div class="feed-title">
-        ${event.type} · <span class="${decisionClass}">${event.decision}</span>
+        ${displayEvent(event.type)} · <span class="${decisionClass}">${event.decision}</span>
       </div>
       <div class="feed-msg">${event.message}</div>
     `;
@@ -677,9 +685,9 @@
 
     item.className = "audit-item";
     item.innerHTML = `
-      ${time} · <strong>${actor}</strong> → 
+      ${time} · <strong>${displayEvent(actor)}</strong> → 
       <span class="${getDecisionClass(decision)}">${decision}</span><br>
-      ${reason}
+      ${displayEvent(reason)}
     `;
 
     audit.prepend(item);

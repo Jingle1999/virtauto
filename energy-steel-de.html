@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Real-Data-PoC — Steel Energy Decision Layer · virtauto®</title>
+  <title>Machbarkeitsnachweis mit Realdaten – Energieentscheidungsschicht für Stahlproduktion · virtauto®</title>
   <link rel="canonical" href="https://www.virtauto.de/energy-steel-de.html" />
-  <meta name="description" content="virtauto Real-Data-PoC: real industrial steel energy data processed through a governed Decision Layer with ALLOW, HOLD and BLOCK outputs." />
+  <meta name="description" content="virtauto Machbarkeitsnachweis: reale industrielle Energiedaten aus der Stahlindustrie, verarbeitet in einer kontrollierten Entscheidungsschicht mit ALLOW, HOLD und BLOCK." />
 
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/styles_unify.css" />
@@ -741,7 +741,7 @@
 <body>
   <header class="header">
     <div class="container nav">
-      <a class="brand" href="index.html">virtauto<span class="badge">OS</span></a>
+      <a class="brand" href="index-de.html">virtauto<span class="badge">OS</span></a>
 
      <nav id="menu" class="menu">
         <a href="index-de.html">Start</a>
@@ -769,8 +769,8 @@
   <main class="poc-page">
     <div class="poc-shell">
       <section class="poc-hero">
-        <div class="poc-eyebrow">Real-Data-PoC — Steel Energy Decision Layer</div>
-        <h1>From industrial energy data to <em>governed decisions.</em></h1>
+        <div class="poc-eyebrow">Machbarkeitsnachweis mit Realdaten – Energieentscheidungsschicht für Stahlproduktion</div>
+        <h1>Von industriellen Energiedaten zu <em>kontrollierten Entscheidungen.</em></h1>
         <p>
           Dieser Proof of Concept verarbeitet reale industrielle Stahl-Energiedaten durch den virtauto Decision Layer und erzeugt nachvollziehbare ALLOW-, HOLD- und BLOCK-Ausgaben.
         </p>
@@ -779,14 +779,14 @@
           <strong>DATENSATZ</strong>
           UCI Machine Learning Repository — Steel Industry Energy Consumption
           &nbsp;·&nbsp; DAEWOO Steel Co. Ltd, Gwangyang, South Korea
-          &nbsp;·&nbsp; 35,040 data points &nbsp;·&nbsp; CC BY 4.0
+          &nbsp;·&nbsp; 35.040 Datenpunkte &nbsp;·&nbsp; CC BY 4.0
         </div>
       </section>
 
       <div class="steps">
         <div class="step active" id="step1"><div class="step-num">1</div>Daten laden</div>
         <div class="step" id="step2"><div class="step-num">2</div>Analysieren</div>
-        <div class="step" id="step3"><div class="step-num">3</div>Decision Layer</div>
+        <div class="step" id="step3"><div class="step-num">3</div>Entscheidungsschicht</div>
         <div class="step" id="step4"><div class="step-num">4</div>Business Case</div>
       </div>
 
@@ -794,13 +794,13 @@
         <div class="demo-note">
           <strong>HINWEIS:</strong> CSV-Datei aus dem UCI Repository herunterladen:
           <a href="https://archive.ics.uci.edu/static/public/851/steel+industry+energy+consumption.zip" target="_blank" rel="noopener">steel+industry+energy+consumption.zip</a>
-          → entpacken → upload <strong>Steel_industry_data.csv</strong> here.
+          → entpacken → hochladen <strong>Steel_industry_data.csv</strong> hier hochladen.
         </div>
 
         <div class="upload-zone" id="dropZone">
           <span class="upload-icon">⚡</span>
           <h3>Steel_industry_data.csv hochladen</h3>
-          <p>Datei per Drag & Drop ablegen oder auswählen<br />35,040 rows · 9 features · approx. 2.6 MB</p>
+          <p>Datei per Drag & Drop ablegen oder auswählen<br />35.040 Zeilen · 9 Merkmale · ca. 2,6 MB</p>
           <input type="file" id="fileInput" accept=".csv" />
           <button class="btn-primary" type="button" onclick="document.getElementById('fileInput').click()">▲ CSV-Datei laden</button>
           <div style="margin-top:16px">
@@ -842,14 +842,14 @@
           <div class="kpi-card" id="kpi4">
             <div class="kpi-label">Erkannte Anomalien</div>
             <div class="kpi-value warn" id="kpiAnomalies">—</div>
-            <div class="kpi-sub">Consumption &gt; 2σ above mean</div>
-            <div class="kpi-badge" id="kpiAnomalyPct">—% of windows</div>
+            <div class="kpi-sub">Verbrauch mehr als 2σ über dem Mittelwert</div>
+            <div class="kpi-badge" id="kpiAnomalyPct">— % der Zeitfenster</div>
           </div>
 
           <div class="kpi-card" id="kpi5">
             <div class="kpi-label">Geschätzte Idle-Zeiten</div>
             <div class="kpi-value accent" id="kpiIdle">—</div>
-            <div class="kpi-sub">Consumption &lt; 20% of peak</div>
+            <div class="kpi-sub">Verbrauch unter 20 % des Spitzenwerts</div>
           </div>
 
           <div class="kpi-card" id="kpi6">
@@ -868,30 +868,30 @@
           <div class="kpi-card">
             <div class="kpi-label">ALLOW-Fenster</div>
             <div class="kpi-value green" id="decisionAllow">—</div>
-            <div class="kpi-sub">Admissible optimization windows</div>
+            <div class="kpi-sub">Zulässige Optimierungsfenster</div>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-label">HOLD-Fenster</div>
             <div class="kpi-value warn" id="decisionHold">—</div>
-            <div class="kpi-sub">Insufficient or non-admissible context</div>
+            <div class="kpi-sub">Unzureichender oder nicht zulässiger Kontext</div>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-label">BLOCK-Fenster</div>
             <div class="kpi-value hot" id="decisionBlock">—</div>
-            <div class="kpi-sub">Maximum load or hard constraint</div>
+            <div class="kpi-sub">Maximale Last oder harte Randbedingung</div>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-label">Geschätzte Einsparung</div>
             <div class="kpi-value accent" id="decisionEinsparungs">—</div>
-            <div class="kpi-sub">Based on ALLOW-Fenster only</div>
+            <div class="kpi-sub">Nur auf Basis der ALLOW-Zeitfenster</div>
           </div>
         </div>
 
         <div class="section-header">
-          <div class="section-label">// Sample Decision Trace</div>
+          <div class="section-label">// Beispiel einer Entscheidungsspur</div>
           <div class="section-line"></div>
         </div>
 
@@ -900,42 +900,42 @@
         </div>
 
         <div class="section-header">
-          <div class="section-label">// Consumption Profile</div>
+          <div class="section-label">// Verbrauchsprofil</div>
           <div class="section-line"></div>
         </div>
 
         <div class="charts-grid" style="margin-bottom:20px">
           <div class="chart-card" id="chart1card">
-            <h3>// Energy consumption over time sample</h3>
+            <h3>// Zeitlicher Energieverbrauch (Stichprobe)</h3>
             <canvas id="timeChart" height="220"></canvas>
           </div>
 
           <div class="chart-card" id="chart2card">
-            <h3>// Load type distribution</h3>
+            <h3>// Verteilung der Lasttypen</h3>
             <canvas id="loadChart" height="220"></canvas>
           </div>
         </div>
 
         <div class="charts-grid-3">
           <div class="chart-card" id="chart3card">
-            <h3>// Avg. consumption by weekday</h3>
+            <h3>// Durchschnittsverbrauch nach Wochentag</h3>
             <canvas id="weekdayChart" height="200"></canvas>
           </div>
 
           <div class="chart-card" id="chart4card">
-            <h3>// Power factor distribution</h3>
+            <h3>// Verteilung des Leistungsfaktors</h3>
             <canvas id="pfChart" height="200"></canvas>
           </div>
 
           <div class="chart-card" id="chart5card">
-            <h3>// Weekday vs. weekend consumption</h3>
+            <h3>// Verbrauch werktags und am Wochenende</h3>
             <canvas id="weekendChart" height="200"></canvas>
           </div>
         </div>
 
         <div class="anomaly-section">
           <div class="section-header">
-            <div class="section-label">// Anomaly detection — Top 10</div>
+            <div class="section-label">// Zehn auffälligste Anomalien</div>
             <div class="section-line"></div>
           </div>
 
@@ -944,12 +944,12 @@
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Timestamp</th>
-                  <th>Consumption</th>
+                  <th>Zeitstempel</th>
+                  <th>Verbrauch</th>
                   <th>Z-Score</th>
-                  <th>Power Factor</th>
-                  <th>Load Type</th>
-                  <th>Severity</th>
+                  <th>Leistungsfaktor</th>
+                  <th>Lasttyp</th>
+                  <th>Schweregrad</th>
                 </tr>
               </thead>
               <tbody id="anomalyBody"></tbody>
@@ -959,47 +959,47 @@
 
         <div class="ai-section">
           <div class="section-header">
-            <div class="section-label">// Advisory Interpretation</div>
+            <div class="section-label">// Beratende Einordnung</div>
             <div class="section-line"></div>
           </div>
 
           <div class="preset-questions">
-            <button class="preset-btn" type="button" onclick="askPreset(0)">What savings potential exists?</button>
-            <button class="preset-btn" type="button" onclick="askPreset(1)">Explain the anomalies</button>
-            <button class="preset-btn" type="button" onclick="askPreset(2)">What is the CO₂ potential?</button>
-            <button class="preset-btn" type="button" onclick="askPreset(3)">Which measures have highest ROI?</button>
-            <button class="preset-btn" type="button" onclick="askPreset(4)">Transferability to BIW doorline?</button>
+            <button class="preset-btn" type="button" onclick="askPreset(0)">Welches Einsparpotenzial besteht?</button>
+            <button class="preset-btn" type="button" onclick="askPreset(1)">Wie sind die Anomalien zu erklären?</button>
+            <button class="preset-btn" type="button" onclick="askPreset(2)">Welches CO₂-Einsparpotenzial besteht?</button>
+            <button class="preset-btn" type="button" onclick="askPreset(3)">Welche Maßnahmen versprechen die höchste Kapitalrendite?</button>
+            <button class="preset-btn" type="button" onclick="askPreset(4)">Übertragbarkeit auf eine Karosseriebau-Türlinie?</button>
           </div>
 
           <div class="ai-prompt-bar">
-            <input type="text" class="ai-input" id="aiQuery" placeholder="Ask a question about the data..." />
+            <input type="text" class="ai-input" id="aiQuery" placeholder="Stellen Sie eine Frage zu den Daten…" />
             <button class="btn-primary" type="button" onclick="runAIAnalysis()" id="aiBtn">◈ Analysieren</button>
           </div>
 
           <div class="ai-output">
             <div class="ai-output-header">
               <div class="ai-badge">VIRTAUTO ADVISORY</div>
-              <div class="ai-model-tag">deterministic local summary · no backend required</div>
+              <div class="ai-model-tag">Deterministische lokale Zusammenfassung · kein Backend erforderlich</div>
             </div>
             <div id="aiResponse">
-              <span class="placeholder-text">Load the dataset first, then use one of the preset questions. This PoC uses local deterministic analysis for explainable advisory output.</span>
+              <span class="placeholder-text">Laden Sie zunächst den Datensatz und wählen Sie dann eine der Fragen. Dieser Machbarkeitsnachweis nutzt lokale deterministische Analysen für nachvollziehbare Empfehlungen.</span>
             </div>
           </div>
         </div>
 
         <div class="savings-section">
           <div class="section-header">
-            <div class="section-label">// Einsparungs potential calculator</div>
+            <div class="section-label">// Einsparpotenzial-Rechner</div>
             <div class="section-line"></div>
           </div>
 
           <div class="savings-grid">
             <div class="savings-card">
-              <h3>Adjust parameters</h3>
+              <h3>Parameter anpassen</h3>
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Installed capacity</span>
+                  <span>Installierte Leistung</span>
                   <span id="capLabel">500 kW</span>
                 </div>
                 <input type="range" id="capSlider" min="100" max="5000" value="500" step="100" oninput="updateEinsparungs()" />
@@ -1007,7 +1007,7 @@
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Annual operating hours</span>
+                  <span>Jährliche Betriebsstunden</span>
                   <span id="hoursLabel">6,000 h</span>
                 </div>
                 <input type="range" id="hoursSlider" min="2000" max="8760" value="6000" step="100" oninput="updateEinsparungs()" />
@@ -1015,7 +1015,7 @@
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Energy price</span>
+                  <span>Energiepreis</span>
                   <span id="priceLabel">12 ct/kWh</span>
                 </div>
                 <input type="range" id="priceSlider" min="5" max="30" value="12" step="1" oninput="updateEinsparungs()" />
@@ -1023,7 +1023,7 @@
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Optimization potential</span>
+                  <span>Optimierungspotenzial</span>
                   <span id="savingLabel">9%</span>
                 </div>
                 <input type="range" id="savingSlider" min="3" max="20" value="9" step="1" oninput="updateEinsparungs()" />
@@ -1031,48 +1031,48 @@
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Number of lines / sites</span>
-                  <span id="linesLabel">4 lines</span>
+                  <span>Anzahl der Linien / Standorte</span>
+                  <span id="linesLabel">4 Linien</span>
                 </div>
                 <input type="range" id="linesSlider" min="1" max="100" value="4" step="1" oninput="updateEinsparungs()" />
               </div>
             </div>
 
             <div class="savings-card">
-              <h3>Projected savings potential</h3>
+              <h3>Hochgerechnetes Einsparpotenzial</h3>
 
               <div class="savings-row">
-                <span class="savings-label">Annual consumption</span>
+                <span class="savings-label">Jahresverbrauch</span>
                 <span class="savings-val" id="savTotalKwh">—</span>
               </div>
 
               <div class="savings-row">
-                <span class="savings-label">Annual energy cost</span>
+                <span class="savings-label">Jährliche Energiekosten</span>
                 <span class="savings-val" id="savTotalCost">—</span>
               </div>
 
               <div class="savings-row">
-                <span class="savings-label">Optimization potential</span>
+                <span class="savings-label">Optimierungspotenzial</span>
                 <span class="savings-val" id="savPct">—</span>
               </div>
 
               <div class="savings-row">
-                <span class="savings-label">Annual savings</span>
+                <span class="savings-label">Jährliche Einsparung</span>
                 <span class="savings-val green" id="savPerYear">—</span>
               </div>
 
               <div class="savings-row">
-                <span class="savings-label">CO₂ reduction est.</span>
+                <span class="savings-label">Geschätzte CO₂-Reduktion</span>
                 <span class="savings-val green" id="savCO2">—</span>
               </div>
 
               <div class="savings-row">
-                <span class="savings-label">virtauto ROI share est.</span>
+                <span class="savings-label">Geschätzter virtauto-ROI-Anteil</span>
                 <span class="savings-val" id="savShare">—</span>
               </div>
 
               <div class="savings-row" style="border-top: 2px solid var(--poc-green); margin-top:8px; padding-top:16px">
-                <span class="savings-label" style="font-weight:700; color:var(--poc-bright)">Total annual savings</span>
+                <span class="savings-label" style="font-weight:700; color:var(--poc-bright)">Gesamte jährliche Einsparung</span>
                 <span class="savings-val big" id="savTotal">—</span>
               </div>
             </div>
@@ -1083,7 +1083,7 @@
       <footer class="poc-footer">
         <div class="footer-logo">virtauto.OS</div>
         <div>
-          Real-Data-PoC · Dataset: UCI ML Repository, Steel Industry Energy Consumption · CC BY 4.0 · Advisory-only
+          Real-Data-PoC · Datensatz: UCI ML Repository, Steel Industry Energy Consumption · CC BY 4.0 · Nur beratend
         </div>
       </footer>
     </div>
@@ -1121,12 +1121,12 @@
     });
 
     function processFile(file) {
-      showLoading("Parsing CSV...");
+      showLoading("CSV wird eingelesen…");
       Papa.parse(file, {
         header: true,
         skipEmptyLines: true,
         complete: result => {
-          showLoading("Computing statistics...");
+          showLoading("Statistiken werden berechnet…");
           setTimeout(() => {
             parsedData = result.data;
             computeStats();
@@ -1137,7 +1137,7 @@
     }
 
     function loadDemoData() {
-      showLoading("Generating demo dataset...");
+      showLoading("Demodatensatz wird erzeugt…");
       setTimeout(() => {
         parsedData = generateDemoData();
         computeStats();
@@ -1367,7 +1367,7 @@
     }
 
     function computeStats() {
-      showLoading("Detecting anomalies...");
+      showLoading("Anomalien werden erkannt…");
 
       const usages = parsedData.map(r => parseFloat(r["Usage_kWh"] || r["Usage_kWh "]) || 0);
       const co2s = parsedData.map(r => parseFloat(r["CO2(tCO2)"]) || 0);
@@ -1447,7 +1447,7 @@
     }
 
     function renderDashboard() {
-      showLoading("Rendering visualization...");
+      showLoading("Visualisierung wird erstellt…");
 
       setTimeout(() => {
         hideLoading();
@@ -1481,7 +1481,7 @@
       document.getElementById("kpiAvgKwh").textContent = stats.mean.toFixed(1);
       document.getElementById("kpiPeak").textContent = stats.max.toFixed(1) + " kWh";
       document.getElementById("kpiAnomalies").textContent = stats.anomalies.length.toLocaleString("en-US");
-      document.getElementById("kpiAnomalyPct").textContent = (stats.anomalies.length / stats.count * 100).toFixed(1) + "% of windows";
+      document.getElementById("kpiAnomalyPct").textContent = (stats.anomalies.length / stats.count * 100).toFixed(1) + "% der Zeitfenster";
       document.getElementById("kpiIdle").textContent = stats.idleCount.toLocaleString("en-US");
       document.getElementById("kpiCO2").textContent = stats.totalCO2.toFixed(1) + " t";
       document.getElementById("kpiDateRange").textContent = (stats.timeSample[0]?.date || "") + " – " + (stats.timeSample[stats.timeSample.length - 1]?.date || "");
@@ -1504,7 +1504,7 @@
         data: {
           labels: stats.dates,
           datasets: [{
-            label: "Usage (kWh)",
+            label: "Verbrauch (kWh)",
             data: stats.usageSample,
             borderColor: ACCENT,
             backgroundColor: "rgba(0,229,255,0.06)",
@@ -1528,7 +1528,7 @@
       charts.load = new Chart(document.getElementById("loadChart"), {
         type: "doughnut",
         data: {
-          labels: ["Light Load", "Medium Load", "Max Load"],
+          labels: ["Niedrige Last", "Mittlere Last", "Maximallast"],
           datasets: [{
             data: [
               stats.loadDist.Light_Load,
@@ -1552,7 +1552,7 @@
       charts.weekday = new Chart(document.getElementById("weekdayChart"), {
         type: "bar",
         data: {
-          labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          labels: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
           datasets: [{
             data: stats.dayAvgs,
             backgroundColor: stats.dayOrder.map((_, i) => i < 5 ? "rgba(0,229,255,0.7)" : "rgba(255,107,53,0.7)"),
@@ -1596,7 +1596,7 @@
       charts.weekend = new Chart(document.getElementById("weekendChart"), {
         type: "bar",
         data: {
-          labels: ["Weekday", "Weekend"],
+          labels: ["Werktag", "Wochenende"],
           datasets: [{
             data: [stats.wdAvg, stats.weAvg],
             backgroundColor: ["rgba(0,229,255,0.7)", "rgba(255,107,53,0.7)"],
@@ -1611,7 +1611,7 @@
             x: { ticks: { font: { family: "Space Mono", size: 10 } } },
             y: {
               ticks: { font: { family: "Space Mono", size: 9 } },
-              title: { display: true, text: "Avg. kWh", font: { family: "Space Mono", size: 9 }, color: LABEL }
+              title: { display: true, text: "Ø kWh", font: { family: "Space Mono", size: 9 }, color: LABEL }
             }
           }
         }
@@ -1664,7 +1664,7 @@
       document.getElementById("hoursLabel").textContent = hours.toLocaleString("en-US") + " h";
       document.getElementById("priceLabel").textContent = price + " ct/kWh";
       document.getElementById("savingLabel").textContent = savPct + "%";
-      document.getElementById("linesLabel").textContent = lines + (lines === 1 ? " line" : " lines");
+      document.getElementById("linesLabel").textContent = lines + (lines === 1 ? " Linie" : " Linien");
 
       const totalKwh = cap * hours * lines;
       const totalCost = totalKwh * price / 100;
@@ -1688,11 +1688,11 @@
     }
 
     const presets = [
-      "What savings potential exists?",
-      "Explain the anomalies in this industrial energy dataset.",
-      "What is the CO₂ reduction potential?",
-      "Which optimization measures have the highest ROI?",
-      "How transferable is this steel industry dataset to a BIW doorline scenario?"
+      "Welches Einsparpotenzial besteht?",
+      "Wie sind die Anomalien in diesem industriellen Energiedatensatz zu erklären?",
+      "Welches CO₂-Reduktionspotenzial besteht?",
+      "Welche Optimierungsmaßnahmen versprechen die höchste Kapitalrendite?",
+      "Wie gut ist dieser Datensatz auf eine Karosseriebau-Türlinie übertragbar?"
     ];
 
     function askPreset(idx) {
@@ -1702,7 +1702,7 @@
 
     function runAIAnalysis() {
       if (!stats.count) {
-        document.getElementById("aiResponse").innerHTML = '<span class="placeholder-text">Please load a dataset first.</span>';
+        document.getElementById("aiResponse").innerHTML = '<span class="placeholder-text">Bitte laden Sie zuerst einen Datensatz.</span>';
         return;
       }
 
@@ -1716,30 +1716,30 @@
       setActiveStep(4);
 
       document.getElementById("aiResponse").textContent =
-`Local advisory summary
+`Lokale beratende Zusammenfassung
 
-Question:
-${query || "General summary"}
+Frage:
+${query || "Allgemeine Zusammenfassung"}
 
-Dataset:
-- ${stats.count.toLocaleString("en-US")} industrial 15-minute intervals
-- Average consumption: ${stats.mean.toFixed(2)} kWh / interval
+Datensatz:
+- ${stats.count.toLocaleString("en-US")} industrielle 15-Minuten-Intervalle
+- Durchschnittsverbrauch: ${stats.mean.toFixed(2)} kWh / Intervall
 - Spitzenverbrauch: ${stats.max.toFixed(2)} kWh
-- Detected anomalies: ${stats.anomalies.length.toLocaleString("en-US")}
+- Erkannte Anomalien: ${stats.anomalies.length.toLocaleString("en-US")}
 
-Decision Layer output:
+Ergebnis der Entscheidungsschicht:
 - ALLOW: ${allow.toLocaleString("en-US")}
 - HOLD: ${hold.toLocaleString("en-US")}
 - BLOCK: ${block.toLocaleString("en-US")}
 
-Interpretation:
-virtauto does not optimize blindly. It first checks admissibility: load type, power factor, reactive power, time window and weekday context. Only ALLOW-Fenster contribute to the estimated savings case.
+Einordnung:
+virtauto optimiert nicht blind. Zunächst wird die Zulässigkeit geprüft: Lasttyp, Leistungsfaktor, Blindleistung, Zeitfenster und Wochentagskontext. Nur ALLOW-Fenster gehen in das geschätzte Einsparpotenzial ein.
 
-Geschätzte Einsparung from ALLOW-Fenster:
+Geschätzte Einsparung aus ALLOW-Fenstern:
 ${savings.toFixed(2)} €
 
 Governance:
-All outputs are advisory-only. Operator review is required before any real-world execution.`;
+Alle Ausgaben sind rein beratend. Vor jeder tatsächlichen Ausführung ist eine menschliche Prüfung erforderlich.`;
     }
 
     function showLoading(msg) {

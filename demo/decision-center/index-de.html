@@ -15,8 +15,8 @@
 </head>
 
 <body>
-<header class="va-year-header"><div class="va-year-nav"><a href="../../index-de.html" class="va-year-logo"><img src="../../assets/virtauto-logo.svg" alt="virtauto"/></a><nav aria-label="Hauptnavigation"><a href="../../index-de.html">Startseite</a> <a href="../../virtauto-os-de.html">virtauto.OS</a> <a href="../../industrymodel-de.html#cdd-001">Industry Model</a> <a href="index-de.html" aria-current="page">Decision Center</a> <a href="../../biw-energy-de.html">Energy Scan</a> <a href="../../status/index-de.html">Runtime</a> <a href="../../pilot-de.html">Pilotprogramm</a> <a href="../../contact-de.html">Kontakt</a></nav><div class="va-year-lang"><a href="index.html" hreflang="en" lang="en">EN</a> <a href="index-de.html" hreflang="de" lang="de" aria-current="page">DE</a></div></div></header>
-<p class="va-year-note">Technische Detailansicht und unveränderte Entscheidungsdaten derzeit auf Englisch.</p>
+<header class="va-year-header"><div class="va-year-nav"><a href="../../index-de.html" class="va-year-logo"><img src="../../assets/virtauto-logo.svg" alt="virtauto"/></a><nav aria-label="Hauptnavigation"><a href="../../index-de.html">Startseite</a> <a href="../../virtauto-os-de.html">virtauto.OS</a> <a href="../../industrymodel-de.html#cdd-001">Branchenmodell</a> <a href="index-de.html" aria-current="page">Entscheidungszentrum</a> <a href="../../biw-energy-de.html">Energie-Scan</a> <a href="../../status/index-de.html">Laufzeitstatus</a> <a href="../../pilot-de.html">Pilotprogramm</a> <a href="../../contact-de.html">Kontakt</a></nav><div class="va-year-lang"><a href="index.html" hreflang="en" lang="en">EN</a> <a href="index-de.html" hreflang="de" lang="de" aria-current="page">DE</a></div></div></header>
+<p class="va-year-note">Technische Kennungen und JSON-Quelldaten bleiben unverändert.</p>
   <div class="page">
     <header class="topbar">
       <div class="brand">
@@ -31,8 +31,8 @@
       </div>
 
       <div class="topbar-actions">
-        <a class="button" href="../../biw-energy.html">
-          Energy Scan
+        <a class="button" href="../../biw-energy-de.html">
+          Energie-Scan
         </a>
 
         <button
@@ -53,56 +53,55 @@
     </nav>
     <section id="standbyCenter" hidden aria-label="ENERGY-001 standby demonstrator">
       <section class="hero"><div class="eyebrow">ENERGY-001 · AUX-01 · Body-in-white</div><h1>Energiebewusste Standby-Entscheidungen</h1><p>Lokale Schweißkühlwasserpumpe bei ungeplantem Produktionsstillstand.</p><p class="standby-warning">Synthetische Demonstration · Vorberechnete Python-Ergebnisse · Keine physische Ausführung autorisiert.</p>
-      <label for="standbyScenario">Scenario</label> <select id="standbyScenario" class="standby-select"><option value="s01">S01 — Längerer Stillstand</option><option value="s02">S02 — Früher Wiederanlauf</option><option value="s03">S03 — Unzureichende Nachweise</option></select></section>
+      <label for="standbyScenario">Szenario</label> <select id="standbyScenario" class="standby-select"><option value="s01">S01 — Längerer Stillstand</option><option value="s02">S02 — Früher Wiederanlauf</option><option value="s03">S03 — Unzureichende Nachweise</option></select></section>
       <p id="standbyStatus" role="status" aria-live="polite"></p><div id="standbyResult"></div>
     </section>
     <main id="decisionCenter">
       <section class="hero">
-        <div class="eyebrow">Decision Center</div>
+        <div class="eyebrow">Entscheidungszentrum</div>
 
         <h1 id="decisionTitle">
-          Loading Decision Object …
+          Entscheidungsobjekt wird geladen …
         </h1>
 
         <p class="hero-description" id="decisionDescription">
-          The Decision Center is loading the industrial context,
-          recommendation and governance data.
+          Der industrielle Kontext, die Empfehlung und die Governance-Daten werden geladen.
         </p>
 
         <div class="status-row">
           <span class="badge" id="statusBadge">Status: —</span>
-          <span class="badge" id="priorityBadge">Priority: —</span>
-          <span class="badge" id="domainBadge">Domain: —</span>
+          <span class="badge" id="priorityBadge">Priorität: —</span>
+          <span class="badge" id="domainBadge">Domäne: —</span>
           <span class="badge" id="decisionIdBadge">ID: —</span>
         </div>
       </section>
 
       <section class="dashboard-grid">
         <article class="metric-card">
-          <div class="metric-label">Site</div>
+          <div class="metric-label">Standort</div>
           <div class="metric-value" id="siteValue">—</div>
-          <div class="metric-subtitle">Industrial location</div>
+          <div class="metric-subtitle">Industrieller Standort</div>
         </article>
 
         <article class="metric-card">
-          <div class="metric-label">Area / Line</div>
+          <div class="metric-label">Bereich / Linie</div>
           <div class="metric-value" id="lineValue">—</div>
-          <div class="metric-subtitle">Affected production scope</div>
+          <div class="metric-subtitle">Betroffener Produktionsbereich</div>
         </article>
 
         <article class="metric-card">
           <div class="metric-label">Trigger</div>
           <div class="metric-value" id="triggerValue">—</div>
           <div class="metric-subtitle" id="triggerSubtitle">
-            Operational signal
+            Betriebssignal
           </div>
         </article>
 
         <article class="metric-card">
-          <div class="metric-label">Recommended action</div>
+          <div class="metric-label">Empfohlene Maßnahme</div>
           <div class="metric-value" id="actionValue">—</div>
           <div class="metric-subtitle">
-            Proposed operational response
+            Vorgeschlagene betriebliche Reaktion
           </div>
         </article>
       </section>
@@ -112,8 +111,8 @@
           <article class="panel">
             <div class="panel-heading">
               <div>
-                <div class="panel-label">Recommendation</div>
-                <h2>Executive decision</h2>
+                <div class="panel-label">Empfehlung</div>
+                <h2>Entscheidungsübersicht</h2>
               </div>
 
               <span class="badge badge-green" id="governanceBadge">
@@ -137,12 +136,12 @@
               </div>
 
               <div class="option-meta">
-                <span class="badge" id="scoreBadge">Score: —</span>
+                <span class="badge" id="scoreBadge">Bewertung: —</span>
                 <span class="badge" id="confidenceBadge">
-                  Confidence: —
+                  Vertrauensniveau: —
                 </span>
                 <span class="badge" id="executionModeBadge">
-                  Mode: —
+                  Modus: —
                 </span>
               </div>
             </div>
@@ -151,14 +150,14 @@
           <article class="panel">
             <div class="panel-heading">
               <div>
-                <div class="panel-label">Decision space</div>
-                <h2>Evaluated options</h2>
+                <div class="panel-label">Entscheidungsraum</div>
+                <h2>Bewertete Optionen</h2>
               </div>
             </div>
 
             <div id="optionsContainer">
               <div class="empty-state">
-                No options loaded yet.
+                Noch keine Optionen geladen.
               </div>
             </div>
           </article>
@@ -166,13 +165,13 @@
           <article class="panel">
             <div class="panel-heading">
               <div>
-                <div class="panel-label">Transparency</div>
-                <h2>Complete Decision Object</h2>
+                <div class="panel-label">Transparenz</div>
+                <h2>Vollständiges Entscheidungsobjekt</h2>
               </div>
             </div>
 
             <details>
-              <summary>Show raw JSON</summary>
+              <summary>JSON-Quelldaten anzeigen</summary>
               <pre id="rawJson">Loading …</pre>
             </details>
           </article>
@@ -182,7 +181,7 @@
           <article class="panel">
             <div class="panel-heading">
               <div>
-                <div class="panel-label">Industrial context</div>
+                <div class="panel-label">Industrieller Kontext</div>
                 <h2>Situation</h2>
               </div>
             </div>
@@ -194,7 +193,7 @@
             <div class="panel-heading">
               <div>
                 <div class="panel-label">Governance</div>
-                <h2>Decision approval</h2>
+                <h2>Entscheidungsfreigabe</h2>
               </div>
             </div>
 
@@ -204,8 +203,8 @@
           <article class="panel">
             <div class="panel-heading">
               <div>
-                <div class="panel-label">Impact</div>
-                <h2>Expected effects</h2>
+                <div class="panel-label">Wirkung</div>
+                <h2>Erwartete Auswirkungen</h2>
               </div>
             </div>
 
@@ -218,7 +217,7 @@
 
     <footer>
       <span>© 2026 virtauto®</span>
-      <span>Decision Object Viewer 0.1.0</span>
+      <span>Entscheidungsobjekt-Anzeige 0.1.0</span>
     </footer>
   </div>
 
