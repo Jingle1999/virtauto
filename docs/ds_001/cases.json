@@ -1,0 +1,10 @@
+[
+  {"id":"E-SIM-01","domain":"ENERGY","baseline":"S03","assumptions":{}},
+  {"id":"E-SIM-02","domain":"ENERGY","baseline":"S03","assumptions":{"notice":15,"eco_thermal":true,"deep_thermal":true}},
+  {"id":"E-SIM-03","domain":"ENERGY","baseline":"S03","assumptions":{"notice":1,"eco_thermal":true,"deep_thermal":true}},
+  {"id":"E-SIM-04","domain":"ENERGY","baseline":"S03","assumptions":{"notice":15,"eco_thermal":true,"deep_thermal":false}},
+  {"id":"S-SIM-01","domain":"SUPPLY","baseline":"S03","assumptions":{}},
+  {"id":"S-SIM-02","domain":"SUPPLY","baseline":"S03","assumptions":{"stock":12,"expedite_available":true}},
+  {"id":"S-SIM-03","domain":"SUPPLY","baseline":"S03","assumptions":{"stock":0,"expedite_available":true}},
+  {"id":"S-SIM-04","domain":"SUPPLY","baseline":"S03","assumptions":{"stock":0,"expedite_available":false}}
+]

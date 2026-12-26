@@ -1,10 +1,11 @@
+import { translate } from './presentation-de.js';
 import { loadDecisionObject } from './loader.js';
 const mode = document.getElementById('useCase');
 const scenario = document.getElementById('standbyScenario');
 const result = document.getElementById('standbyResult');
 const status = document.getElementById('standbyStatus');
 let revision = 0;
-const node = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; return n; };
+const node = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = tag === "pre" ? text : translate(text); return n; };
 const fmt = (v, unit) => v == null ? 'Unknown / not assessed' : `${v.toFixed(2)} ${unit}`;
 const state = v => v == null ? 'No recommendation' : v.replaceAll('_', ' ');
 function panel(title, parent) { const p = node('article'); p.className = 'panel'; p.append(node('h2', title)); parent.append(p); return p; }
@@ -26,6 +27,6 @@ function render(d) {
   const raw=panel('Decision Object provenance',frag); raw.append(node('p',`${d.decision_id} · ${d.contract.version} · ${d.timestamp}`)); const details=node('details'); details.append(node('summary','Show raw JSON'),node('pre',JSON.stringify(d,null,2))); raw.append(details);
   result.replaceChildren(frag);
 }
-async function load() { const token=++revision; result.replaceChildren(); status.textContent='Loading precomputed scenario…'; try { if (!['s01','s02','s03'].includes(scenario.value)) throw Error('Unknown scenario'); const d=await loadDecisionObject(`data/standby/${scenario.value}_result.json`); if(token!==revision)return; render(d); status.textContent='Precomputed scenario loaded.'; } catch(e) { if(token!==revision)return; result.replaceChildren(); status.textContent=`Scenario unavailable: ${e.message}`; } }
+async function load() { const token=++revision; result.replaceChildren(); status.textContent=translate('Loading precomputed scenario…'); try { if (!['s01','s02','s03'].includes(scenario.value)) throw Error('Unknown scenario'); const d=await loadDecisionObject(`data/standby/${scenario.value}_result.json`); if(token!==revision)return; render(d); status.textContent=translate('Precomputed scenario loaded.'); } catch(e) { if(token!==revision)return; result.replaceChildren(); status.textContent=translate(`Scenario unavailable: ${e.message}`); } }
 mode.addEventListener('change',()=>{const active=mode.value==='standby';document.getElementById('standbyCenter').hidden=!active;document.getElementById('decisionCenter').hidden=active; document.getElementById('reloadButton').hidden=active; if(active)load();else{revision++;result.replaceChildren();status.textContent='';}});
 scenario.addEventListener('change',load);

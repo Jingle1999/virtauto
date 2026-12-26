@@ -179,6 +179,7 @@
 <link rel="stylesheet" href="assets/year-end-2026.css"/>
 <link rel="stylesheet" href="assets/wm-001.css"/>
 <script defer src="assets/wm-001.js"></script>
+<script defer src="assets/iddt-001.js"></script>
 </head>
 
 <body>
@@ -297,7 +298,7 @@
           <a href="#artifacts">Artifacts</a>
           <a href="#audit">Audit</a>
           <a href="#block">BLOCK (explicit trace)</a>
-        <a href="#wm-001">WM-001 · World Model</a></div>
+        <a href="#wm-001">WM-001 · World Model</a><a href="#iddt-001">IDDT-001 · Integrated Decision Digital Twin</a></div>
       </div>
     </div>
   </section>
@@ -340,7 +341,7 @@
             Synthetic operational context for a BIW Doorline. This layer creates safe, inspectable factory states
             without connecting to live production systems.
           </p>
-          <p style="margin-top:.6rem"><a href="simulatedreality.html">Open simulated context →</a></p>
+          <p style="margin-top:.6rem"><a href="Archive/simulatedreality.html">Open simulated context →</a></p>
         </div>
 
         <div class="card callout ok">
@@ -367,7 +368,7 @@
           <p class="muted">
             Formalizes industrial decisions as governed objects with intent, context, constraints, impact, and execution mode.
           </p>
-          <p style="margin-top:.6rem"><a href="decisioncontracts.html">View decision contracts →</a></p>
+          <p style="margin-top:.6rem"><a href="Archive/decisioncontracts.html">View decision contracts →</a></p>
         </div>
 
         <div class="card">
@@ -375,7 +376,7 @@
           <p class="muted">
             Defines who may approve, veto, escalate, or execute industrial actions. No autonomy without explicit delegation.
           </p>
-          <p style="margin-top:.6rem"><a href="authoritygraph.html">Inspect authority graph →</a></p>
+          <p style="margin-top:.6rem"><a href="Archive/authoritygraph.html">Inspect authority graph →</a></p>
         </div>
       </div>
     </div>
@@ -1079,7 +1080,9 @@
 
   </section>
 
-  <section class="section" id="cdd-001" aria-labelledby="cdd-title">
+  
+<section class="section"><div class="container"><h3 id="decision-products">Decision products</h3><p>Quality (CDD-001), energy (ENERGY-001 / CDD-002) and line-side material replenishment (SUPPLY-001 / CDD-003) are synthetic reference models. <a href="#iddt-001">Explore integrated cases.</a></p><h3 id="cwd-orchestration">CWD orchestration (concept)</h3><p>CWD is an architectural concept for coordinating distributed decisions. This reference does not demonstrate operational CWD execution.</p><h3 id="resource-orchestration">Resource orchestration (concept)</h3><p>Cross-line resource coordination is a future extension. IDDT-001 exposes conflicts within one synthetic line first.</p><h3 id="governance">Governance</h3><p>Decision rights remain local. Synthetic evaluations and recommendations cannot authorize operational action. <a href="#iddt-001">See the GEORGE coordination reference.</a></p><h3 id="decision-graph">Decision graph</h3><p><a href="decision-model.html#graph">Explore decision graph and authority model.</a></p><h3 id="artifacts">Artifacts</h3><p><a href="docs/dt_001/reference.json">DT-001 — Unified Decision Traces (JSON).</a> Simulation, corpus and integrated references are <a href="#iddt-001">linked below</a>.</p></div></section>
+<section class="section" id="cdd-001" aria-labelledby="cdd-title">
     <div class="container">
       <h2 id="cdd-title">Explore the Decision — Causal Decision Diagram</h2>
       <p>May the front-left door be released to the downstream production process?</p>
@@ -1097,7 +1100,9 @@
     </div>
   </section>
 
-<section class="section" id="wm-001" aria-labelledby="wm-title"><div class="container"><h2 id="wm-title">WM-001 – Generic BIW Front Left Doorline</h2><p>Synthetic reference model. No real plant or operational authorization. Domain bindings are planned; no integrated decisions are evaluated yet.</p><div data-wm-content>Loading reference data…</div></div></section>
+<section class="section" id="wm-001" aria-labelledby="wm-title"><div class="container"><h2 id="wm-title">WM-001 – Generic BIW Front Left Doorline</h2><p>Synthetic reference model. No real plant or operational authorization. Original WM bindings remain planned. IDDT-001 demonstrates separate synthetic offline integration.</p><div data-wm-content>Loading reference data…</div></div></section>
+<section class="section" id="iddt-001" aria-labelledby="iddt-title"><div class="container"><h2 id="iddt-title">IDDT-001 — Integrated Decision Digital Twin</h2><p>Shared synthetic contexts for energy, material supply and quality. Existing evaluators provide precomputed results; GEORGE identifies coordination review needs only. No operational authorization or physical execution.</p><div data-iddt-content aria-live="polite">Loading reference data…</div><p><a href="docs/ds_001/reference.json">Conditional simulations (JSON)</a> · <a href="docs/dc_001/reference.json">Synthetic decision corpus (JSON)</a> · <a href="docs/iddt_001/reference.json">Integrated reference (JSON)</a> · <a href="docs/george_iddt_001/reference.json">GEORGE coordination reference (JSON)</a></p></div></section>
+
 </main>
 
 

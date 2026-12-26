@@ -1,0 +1,367 @@
+{
+  "id": "DC-001",
+  "version": "0.1",
+  "mode": "READ_ONLY_SYNTHETIC_CATALOG",
+  "governance": {
+    "synthetic": true,
+    "operational_audit": false,
+    "authorization": false,
+    "execution_permitted": false,
+    "corpus_ingestion_permitted": false,
+    "actual_outcome": "NOT_OBSERVED",
+    "authority": "LOCAL_UNCHANGED"
+  },
+  "sources": [
+    {
+      "path": "docs/dc_001/contract.md",
+      "sha256": "23d4bb414715945a777d12576d49246d154af5cb95781983afb0c8994a68e94c"
+    },
+    {
+      "path": "virtauto_mvp/dc_001.py",
+      "sha256": "2a22006c98ce7200c3819ca991746a567eb2df05276a573488ef9351054eeb62"
+    },
+    {
+      "path": "virtauto_mvp/industrial_reference.py",
+      "sha256": "b4249e7605e43f06021e28e7799783fd65f3a8e91727ab70fdb90f24bcd0a4a3"
+    }
+  ],
+  "operational_records": 0,
+  "entries": [
+    {
+      "catalog_id": "dc-3e1e75d9ae4e975706c5963d9ec7caf53d3e4d1335aa400b6d92a0142526eac3",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "QUALITY",
+      "source_record_id": "dt-824f9f46eeb44690bc538858b654a5b6f58608f619f56ea4d556f31eb67ac8c2",
+      "source_record_sha256": "78fdfabd106ee7c11052a92d69ce684f0eb28753c7b9a468baad093887fc9042",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/0",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-28cd6badc1144959e35284690a3fa19410d83091621817dcb0163605fe2427d3",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "QUALITY",
+      "source_record_id": "dt-4be99c733b35de8d25bc80b80fa651b1b2c317707d92efc7ad888f589c983048",
+      "source_record_sha256": "055c547eae2a32591367756f89bca22bf57909f4d99c78525c0f473f5d7daf89",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/1",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-e22d68a3fce227fcc7ff2502d6c8478657a3d77d21c05f8bd1f643f8ecf3a15b",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "QUALITY",
+      "source_record_id": "dt-e8fa7cd4d5e41c0673d5074d1c35c2ba8de7632ba6fce0c5fa42da9fdc610f3e",
+      "source_record_sha256": "10ed8ed14f0cf6bc5ab786e0af80174e662dd4093b9ca9d3da9d7ef2d806c292",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/2",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-1a83e4e459960e3abe945c7a9f637cc05b64f11a19727ff2f1524e12a4c8f9a4",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "ENERGY",
+      "source_record_id": "dt-3984a374253afc680fafa0867202cc6f11fac857e1d868104c6d3536a022aad1",
+      "source_record_sha256": "89e7c4de7ad03ac715d1cf31396c45f3375548468fe2870fc78a2e0d37265722",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/3",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-1b17475f093140941a15542c53cb99acac16fbed26b8fe3b21e990c6970d992c",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "ENERGY",
+      "source_record_id": "dt-b847618cb368784e48a3195a00b4581dde9f2bc2e7b1f649eddba39a26d5e7b1",
+      "source_record_sha256": "a5554de7da46c7fea66dca8c0071a9d02ba268191116343296173862f4b874b7",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/4",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-cfe8584819dc1483993777c12f15e9b490c3fae42192f084441b7682fa7e206d",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "ENERGY",
+      "source_record_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "source_record_sha256": "12cba44498fc9cebc5c16b504627b4d61319565e6dd7a5a5ff929f01b225ff21",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/5",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-89795e096348321eac34371dc1d9b345dd4af96913e703a874ee109f6a8e4e7c",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "SUPPLY",
+      "source_record_id": "dt-5e499594e3fcf280d160d96c30e0f2bafed6cc15ea387b6d7120dd5f2cd47219",
+      "source_record_sha256": "ca5c011ed01c3234493ba1e20e5a5a8dfb1758d5377eacb92159eeea47875772",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/6",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-c4bc75751f9aecb49bdccf05650afc66b462bafe314c865d11860a40c709d2ff",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "SUPPLY",
+      "source_record_id": "dt-c0b9bb2a93e2dc4bcf51be4eeca3cf4d82f7ab45a73187c8f5906303b8de59d8",
+      "source_record_sha256": "a6eed8f430102d3a11809572bf8d38a6ff1fd4c27d3545b4b5b6c0bdd1656403",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/7",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-892647a9dca3392668f469ce176a6f72ecfb38f373f9354220949916a2c44448",
+      "category": "SYNTHETIC_EVALUATION",
+      "domain": "SUPPLY",
+      "source_record_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "source_record_sha256": "1cf4a812026b7abb7d43bf927e48d2fbe0863de86ddf7d516713dacbe384ad8e",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/8",
+      "parent_trace_id": null,
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-9028a3a97306ae27372751a5571e55563655344a4cef5c28b624a5a5af61430f",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "QUALITY",
+      "source_record_id": "dt-9b62c3f5e160ddfe26883fb6baef6922818a755ef92e318f11c86011ca3a155d",
+      "source_record_sha256": "d7cfd5830bf9611406c11bd49c34f91ddd96c80dbc81a059e31b0af6ef90df28",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/9",
+      "parent_trace_id": "dt-e8fa7cd4d5e41c0673d5074d1c35c2ba8de7632ba6fce0c5fa42da9fdc610f3e",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-08cb1fb81f5717073d6e04ed4b5f49c68d5ecd74bec150527dcf038ad334543b",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "QUALITY",
+      "source_record_id": "dt-d5aac94001949d544b76421ba6137d3554505b90153502093532344e97eac9ba",
+      "source_record_sha256": "4529fabd5383e2fcc906b712482024b7d0c1be1e8b94a17b80cfea2a15e00f14",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/10",
+      "parent_trace_id": "dt-e8fa7cd4d5e41c0673d5074d1c35c2ba8de7632ba6fce0c5fa42da9fdc610f3e",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-0d4882d4e3e060dca3158d93187990f36b50bdd74a59a7567c1cca1d6bf40801",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "QUALITY",
+      "source_record_id": "dt-35e20ce381e80461baba518ee4c42f2b30ea45eb9b75a4d0186edf2b44e458af",
+      "source_record_sha256": "bd82c394e037dd1346dad8be9a63c2b36d355caa2a1eb8bfbe08a5e6d49f02dd",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/11",
+      "parent_trace_id": "dt-e8fa7cd4d5e41c0673d5074d1c35c2ba8de7632ba6fce0c5fa42da9fdc610f3e",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-fc41552bbc3ef9ed4bf4eb9afe6e32de1a36dba6c76cfaaba04c47ac4b596f78",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "QUALITY",
+      "source_record_id": "dt-8eb194cf8bee9472949b0467751a8823f0ade44a5c103750975a0ba6a8bd6954",
+      "source_record_sha256": "3b5e64b6db9726fddbdeaf304769ec7674460444e1ba9b726b714b035a155310",
+      "source": {
+        "path": "docs/dt_001/reference.json",
+        "sha256": "17846b5f3117d35ff5571be964a81cf7f2e8b1bb89ca4fc1d81c8dcb65645d67"
+      },
+      "pointer": "/records/12",
+      "parent_trace_id": "dt-e8fa7cd4d5e41c0673d5074d1c35c2ba8de7632ba6fce0c5fa42da9fdc610f3e",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-c486f3327670a3d61044a27a9e0df67aceb5e32ca102eca86f6d98017dda2843",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "ENERGY",
+      "source_record_id": "ds-9439c0b1a7fc2174a852bff83c703f4a12ce9482813ddc4c0f6be216df44fb86",
+      "source_record_sha256": "fcfc9781e03807fb307ad1e71a367bcf93e6f99e007d956a238441686d2a448e",
+      "source": {
+        "path": "docs/ds_001/reference.json",
+        "sha256": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f"
+      },
+      "pointer": "/records/0",
+      "parent_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-67828793324223fd7cc0208e88094ff7c4f086063ab72d05a938ef5e7c32bcf0",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "ENERGY",
+      "source_record_id": "ds-9f87d00593dc97f27e3c5c4d122a869d73e2ec8a98a01e909b04d25f90fcfaf1",
+      "source_record_sha256": "07c30c7bf078046d7752a9ccaaaa7c33dcd2998ae5103755bdbfe7743a10a283",
+      "source": {
+        "path": "docs/ds_001/reference.json",
+        "sha256": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f"
+      },
+      "pointer": "/records/1",
+      "parent_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-7ffecde05634929fa1ebd1989e1f1f232d458b85bdc0116700fec79b5dc63f08",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "ENERGY",
+      "source_record_id": "ds-e0253637ba6d1ee21dce8baa928f1e316061b957a15bd6e21fc4ad37c470620c",
+      "source_record_sha256": "f332fe751f76db28eeb62e7aa32f07a548219a998197f819ebd06592daccf1c4",
+      "source": {
+        "path": "docs/ds_001/reference.json",
+        "sha256": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f"
+      },
+      "pointer": "/records/2",
+      "parent_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-c349ea7393dc4713f166635a933fb9ad40e97878964349ee86a05bd47fb9821d",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "ENERGY",
+      "source_record_id": "ds-f94eb2a78181a1bb592c6f8a61dc210f5e84211dd243782107d59c6355f34710",
+      "source_record_sha256": "4c47170a4058c25685eabfa46d7a7b434efef6f85dfb59018021617698ab628a",
+      "source": {
+        "path": "docs/ds_001/reference.json",
+        "sha256": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f"
+      },
+      "pointer": "/records/3",
+      "parent_trace_id": "dt-3e84e453fdfd06f059d888a538fbd9585abf611baae2a671c0746d0dc043af3f",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-7befdc8449f9a5674e951d176c8f664207802037dc1b38a1dcaf0f623f01bada",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "SUPPLY",
+      "source_record_id": "ds-954ca4a4861c4147007fc08badd4e0b0c013419ce227b81adfa8d93019a0f844",
+      "source_record_sha256": "549654a32896db42bd8e82e27658aa00a772ebf872bd99f2f236aef60e1fa647",
+      "source": {
+        "path": "docs/ds_001/reference.json",
+        "sha256": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f"
+      },
+      "pointer": "/records/4",
+      "parent_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-dac00674a6360fd598180863cca403f6ee032c14663087f546f58598fdbf322e",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "SUPPLY",
+      "source_record_id": "ds-00ff2a333a1dbe140754bc1aa24d3fc7e53b33a127f541f9c9e8a2f43f16b003",
+      "source_record_sha256": "d40b9133b99aa6fa24ca2e0c440f3ade7f24dd24cfacf76811a0f64961c5bc80",
+      "source": {
+        "path": "docs/ds_001/reference.json",
+        "sha256": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f"
+      },
+      "pointer": "/records/5",
+      "parent_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-08ad2baa47850407e5ad996874dad5dfcb53a9c2455260a71a94988984ca2a6a",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "SUPPLY",
+      "source_record_id": "ds-610f5d14626a181d13d4dce2368a4c943016587d84a69a76c18cc5b923ebcbb9",
+      "source_record_sha256": "91d5c45698dcaede78a35ac767459a3e658bfa3e9ddba68dde05fe04a98c9bde",
+      "source": {
+        "path": "docs/ds_001/reference.json",
+        "sha256": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f"
+      },
+      "pointer": "/records/6",
+      "parent_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    },
+    {
+      "catalog_id": "dc-4fec62ff25e53944af7f41f62fee44e143972dabed2ab5e4361212d64f96d828",
+      "category": "CONDITIONAL_SYNTHETIC_SIMULATION",
+      "domain": "SUPPLY",
+      "source_record_id": "ds-6fd45d374235d787c0303a91ea3b14dc90cdec44a1531c4a81e49559cd853756",
+      "source_record_sha256": "c8c0e6cc890805cf3ad17acbd13989b53a7beb446d3db1971c8219e9d14288eb",
+      "source": {
+        "path": "docs/ds_001/reference.json",
+        "sha256": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f"
+      },
+      "pointer": "/records/7",
+      "parent_trace_id": "dt-e47118b35e02a75443958894c3608fabae9c5280476d4c5d9bce84703afbaa93",
+      "operational": false,
+      "actual_outcome": "NOT_OBSERVED",
+      "corpus_ingestion_permitted": false
+    }
+  ]
+}

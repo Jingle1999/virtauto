@@ -1,3 +1,4 @@
+import { translate } from "./presentation-de.js";
 import { loadDecisionObject } from "./loader.js";    
 
     const de = document.documentElement.lang === 'de';
@@ -23,14 +24,14 @@ import { loadDecisionObject } from "./loader.js";
       }
 
       if (Array.isArray(value)) {
-        return value.length ? value.join(", ") : "—";
+        return value.length ? value.map(translate).join(", ") : "—";
       }
 
       if (typeof value === "object") {
         return JSON.stringify(value);
       }
 
-      return String(value);
+      return translate(value);
     };
 
     const setText = (id, value) => {
@@ -54,7 +55,7 @@ import { loadDecisionObject } from "./loader.js";
 
       if (!usableEntries.length) {
         container.innerHTML =
-          '<div class="empty-state">No information available.</div>';
+          '<div class="empty-state">' + translate('No information available.') + '</div>';
         return;
       }
 
@@ -64,7 +65,7 @@ import { loadDecisionObject } from "./loader.js";
 
         const labelElement = document.createElement("div");
         labelElement.className = "list-label";
-        labelElement.textContent = label;
+        labelElement.textContent = translate(label);
 
         const valueElement = document.createElement("div");
         valueElement.className = "list-value";
@@ -96,7 +97,7 @@ import { loadDecisionObject } from "./loader.js";
         const fallback = document.createElement("div");
         fallback.className = "empty-state";
         fallback.textContent =
-          "This Decision Object currently contains no separate option list.";
+          translate("This Decision Object currently contains no separate option list.");
         container.appendChild(fallback);
         return;
       }
@@ -131,12 +132,12 @@ import { loadDecisionObject } from "./loader.js";
 
         const description = document.createElement("div");
         description.className = "recommendation-description";
-        description.textContent = getFirst(
+        description.textContent = translate(getFirst(
           option.explanation,
           option.description,
           option.risks?.join(" · "),
           "No additional explanation available."
-        );
+        ));
 
         const meta = document.createElement("div");
         meta.className = "option-meta";
@@ -157,7 +158,7 @@ import { loadDecisionObject } from "./loader.js";
 
           const badge = document.createElement("span");
           badge.className = "badge";
-          badge.textContent = `${label}: ${formatValue(value)}`;
+          badge.textContent = `${translate(label)}: ${formatValue(value)}`;
           meta.appendChild(badge);
         });
 
@@ -351,7 +352,7 @@ import { loadDecisionObject } from "./loader.js";
     const showError = (message) => {
       const errorBox = document.getElementById("errorBox");
       errorBox.style.display = "block";
-      errorBox.textContent = message;
+      errorBox.textContent = translate(message);
     };
 
     const clearError = () => {
