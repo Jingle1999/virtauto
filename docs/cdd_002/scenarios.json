@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "label": "Long hindsight interval; assumed restart notice sufficient",
+    "label_de": "Langer rückblickender Zeitraum; angenommene Vorwarnzeit ausreichend",
+    "input_ref": "tests/fixtures/energy_001/s01.json",
+    "result_ref": "docs/energy_001/outputs/s01_result.json",
+    "synthetic": true,
+    "operational_validity": "UNKNOWN",
+    "world_snapshot_id": null,
+    "observed_outcomes": null,
+    "execution_permitted": false
+  },
+  {
+    "id": "S02",
+    "label": "Short notice constrains restart",
+    "label_de": "Kurze Vorwarnzeit begrenzt Wiederanlauf",
+    "input_ref": "tests/fixtures/energy_001/s02.json",
+    "result_ref": "docs/energy_001/outputs/s02_result.json",
+    "synthetic": true,
+    "operational_validity": "UNKNOWN",
+    "world_snapshot_id": null,
+    "observed_outcomes": null,
+    "execution_permitted": false
+  },
+  {
+    "id": "S03",
+    "label": "Missing critical evidence",
+    "label_de": "Kritische Evidenz fehlt",
+    "input_ref": "tests/fixtures/energy_001/s03.json",
+    "result_ref": "docs/energy_001/outputs/s03_result.json",
+    "synthetic": true,
+    "operational_validity": "UNKNOWN",
+    "world_snapshot_id": null,
+    "observed_outcomes": null,
+    "execution_permitted": false
+  }
+]
