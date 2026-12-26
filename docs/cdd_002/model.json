@@ -1,0 +1,595 @@
+{
+  "id": "CDD-002",
+  "version": "0.1",
+  "decision_product": "ENERGY-001",
+  "decision_type": "ENERGY_AWARE_STANDBY",
+  "contract_ref": "docs/energy_001/data_contract_v0.2.md",
+  "evaluator_ref": "virtauto_mvp/energy_001.py",
+  "world_model_ref": "docs/wm_001/model.json",
+  "world_model_binding": {
+    "status": "PLANNED",
+    "entities": [
+      "AUX-01",
+      "JOIN"
+    ],
+    "snapshot_id": null
+  },
+  "scope": {
+    "asset": "AUX-01",
+    "station": "JOIN",
+    "baseline": "READY",
+    "synthetic": true
+  },
+  "mode": "explanatory_only",
+  "objective": {
+    "en": "Minimize conditional auxiliary energy during a production stop, subject to existing admissibility gates; no real-world action.",
+    "de": "Bedingten Energiebedarf der Hilfsanlage im Stillstand unter bestehenden Zulässigkeitsgrenzen minimieren; keine reale Aktion."
+  },
+  "alternatives": [
+    "READY",
+    "ECO",
+    "DEEP_ECO"
+  ],
+  "governance": {
+    "execution_mode": "PROPOSE_ONLY",
+    "execution_permitted": false,
+    "human_authorization_required": true,
+    "decision_rights": "LOCAL_UNCHANGED",
+    "evaluation_authority": "virtauto_mvp/energy_001.py",
+    "conditional_allow_is_authorization": false
+  },
+  "temporal_context": {
+    "horizon_semantics": "CONDITIONAL_EX_POST_ONLY",
+    "operational_validity": "UNKNOWN",
+    "validity_window": null,
+    "redecision_triggers": [
+      "stop_confirmation_changed",
+      "welding_activity_changed",
+      "restart_notice_changed",
+      "thermal_permission_changed",
+      "state_approval_changed",
+      "equipment_state_changed"
+    ],
+    "automatic_reopening": false,
+    "note": "Decision timestamp identifies the fixture; no observation timestamps or evidence expiry are supplied. Triggers are descriptive only."
+  },
+  "nodes": [
+    {
+      "id": "keep_ready",
+      "kind": "lever",
+      "label": "Request no change (READY)",
+      "label_de": "Unveränderten Zustand READY vorschlagen",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "request_eco",
+      "kind": "lever",
+      "label": "Request ECO assessment",
+      "label_de": "ECO zur Bewertung vorschlagen",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "request_deep_eco",
+      "kind": "lever",
+      "label": "Request DEEP ECO assessment",
+      "label_de": "DEEP ECO zur Bewertung vorschlagen",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "stop",
+      "kind": "external",
+      "label": "Production stop confirmation",
+      "label_de": "Bestätigter Produktionsstillstand",
+      "input_refs": [
+        "/trigger/stop_confirmed"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "welding",
+      "kind": "external",
+      "label": "Welding activity",
+      "label_de": "Schweißaktivität",
+      "input_refs": [
+        "/trigger/welding_active"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "baseline",
+      "kind": "external",
+      "label": "Baseline equipment state",
+      "label_de": "Ausgangszustand der Anlage",
+      "input_refs": [
+        "/trigger/current_state"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "notice",
+      "kind": "external",
+      "label": "Assumed minimum restart notice",
+      "label_de": "Angenommene Mindestvorwarnzeit für Wiederanlauf",
+      "input_refs": [
+        "/decision_context/guaranteed_restart_notice_min"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "thermal",
+      "kind": "external",
+      "label": "State-specific thermal permission",
+      "label_de": "Zustandsspezifische thermische Zulässigkeit",
+      "input_refs": [
+        "/decision_context/thermal_permission"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "approval",
+      "kind": "external",
+      "label": "State-specific approval evidence",
+      "label_de": "Zustandsspezifische Freigabeevidenz",
+      "input_refs": [
+        "/decision_context/state_approval"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "parameters",
+      "kind": "external",
+      "label": "Synthetic state parameters",
+      "label_de": "Synthetische Zustandsparameter",
+      "input_refs": [
+        "/alternatives"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "horizon",
+      "kind": "external",
+      "label": "Conditional ex-post analysis horizon",
+      "label_de": "Bedingter rückblickender Betrachtungszeitraum",
+      "input_refs": [
+        "/analysis_horizon_min",
+        "/analysis_horizon_semantics"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "price",
+      "kind": "external",
+      "label": "Assumed electricity price",
+      "label_de": "Angenommener Strompreis",
+      "input_refs": [
+        "/decision_context/energy_price_eur_per_kwh"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "candidate",
+      "kind": "intermediate",
+      "label": "Hypothetical candidate state (not actual state)",
+      "label_de": "Hypothetischer Kandidatenzustand (kein Ist-Zustand)",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "energy_estimate",
+      "kind": "intermediate",
+      "label": "Conditional energy per alternative",
+      "label_de": "Bedingter Energiebedarf je Alternative",
+      "input_refs": [],
+      "output_refs": [
+        "/alternatives"
+      ]
+    },
+    {
+      "id": "admissibility",
+      "kind": "intermediate",
+      "label": "Conditional feasibility by existing evaluator",
+      "label_de": "Bedingte Zulässigkeit durch bestehenden Evaluator",
+      "input_refs": [],
+      "output_refs": [
+        "/alternatives"
+      ]
+    },
+    {
+      "id": "ranking",
+      "kind": "intermediate",
+      "label": "Conditional preferred state by existing evaluator",
+      "label_de": "Bedingt bevorzugter Zustand durch bestehenden Evaluator",
+      "input_refs": [],
+      "output_refs": [
+        "/governance/conditional_preferred_state"
+      ]
+    },
+    {
+      "id": "advisory_gate",
+      "kind": "intermediate",
+      "label": "Existing advisory gate; no execution",
+      "label_de": "Bestehendes Beratungsgate; keine Ausführung",
+      "input_refs": [],
+      "output_refs": [
+        "/selected_action",
+        "/governance/realtime_recommended_state",
+        "/governance/execution_permitted"
+      ]
+    },
+    {
+      "id": "actual_state",
+      "kind": "intermediate",
+      "label": "Actual equipment state after separately authorized action (unobserved)",
+      "label_de": "Tatsächlicher Anlagenzustand nach separater Freigabe und Ausführung (unbeobachtet)",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "actual_cooling",
+      "kind": "intermediate",
+      "label": "Actual cooling and restart response (unobserved)",
+      "label_de": "Tatsächliches Kühl- und Wiederanlaufverhalten (unbeobachtet)",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "conditional_energy",
+      "kind": "outcome",
+      "label": "Conditional energy saving versus READY",
+      "label_de": "Bedingte Energieeinsparung gegenüber READY",
+      "input_refs": [],
+      "output_refs": [
+        "/expected_outcome/conditional_energy_saving_kwh"
+      ],
+      "metric": {
+        "unit": "kWh",
+        "definition": "Existing evaluator: READY energy minus conditionally preferred alternative energy",
+        "definition_de": "Bestehender Evaluator: Energiebedarf READY minus bedingt bevorzugter Alternative"
+      }
+    },
+    {
+      "id": "conditional_cost",
+      "kind": "outcome",
+      "label": "Conditional avoided energy cost only",
+      "label_de": "Bedingt vermiedene reine Energiekosten",
+      "input_refs": [],
+      "output_refs": [
+        "/expected_outcome/conditional_avoided_energy_cost_eur"
+      ],
+      "metric": {
+        "unit": "EUR",
+        "definition": "Conditional energy saving times assumed price; not net benefit",
+        "definition_de": "Bedingte Energieeinsparung mal angenommener Preis; kein Nettonutzen"
+      }
+    },
+    {
+      "id": "actual_energy",
+      "kind": "outcome",
+      "label": "Actual energy use (not observed)",
+      "label_de": "Tatsächlicher Energieverbrauch (unbeobachtet)",
+      "input_refs": [],
+      "output_refs": [],
+      "metric": {
+        "unit": "kWh",
+        "definition": "Metered energy over defined asset boundary and interval",
+        "definition_de": "Gemessene Energie innerhalb definierter Anlagen- und Zeitgrenzen"
+      }
+    },
+    {
+      "id": "restart_delay",
+      "kind": "outcome",
+      "label": "Actual restart delay (not observed)",
+      "label_de": "Tatsächliche Wiederanlaufverzögerung (unbeobachtet)",
+      "input_refs": [],
+      "output_refs": [],
+      "metric": {
+        "unit": "min",
+        "definition": "Actual readiness time minus required readiness time, floored at zero",
+        "definition_de": "Tatsächlicher minus erforderlicher Bereitschaftszeitpunkt, mindestens null"
+      }
+    },
+    {
+      "id": "quality_impact",
+      "kind": "outcome",
+      "label": "Quality impact (not observed)",
+      "label_de": "Qualitätsauswirkung (unbeobachtet)",
+      "input_refs": [],
+      "output_refs": [],
+      "metric": {
+        "unit": "count",
+        "definition": "Attributed nonconforming doors; attribution requires separate evidence",
+        "definition_de": "Zurechenbare nichtkonforme Türen; Zurechnung erfordert separate Evidenz"
+      }
+    },
+    {
+      "id": "net_benefit",
+      "kind": "outcome",
+      "label": "Net economic benefit (unknown)",
+      "label_de": "Wirtschaftlicher Nettonutzen (unbekannt)",
+      "input_refs": [],
+      "output_refs": [
+        "/expected_outcome/net_benefit_eur"
+      ],
+      "metric": {
+        "unit": "EUR",
+        "definition": "Validated avoided costs minus incremental total costs; not provided by v0.2",
+        "definition_de": "Validierte vermiedene Kosten abzüglich zusätzlicher Gesamtkosten; in v0.2 nicht verfügbar"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E01",
+      "source": "keep_ready",
+      "target": "candidate",
+      "status": "assumed",
+      "rationale": "Request identifies READY as a hypothetical alternative, not a command.",
+      "rationale_de": "Vorschlag bezeichnet READY als hypothetische Alternative, nicht als Befehl.",
+      "reference": null,
+      "missing_evidence": "No interactive request interface or execution binding."
+    },
+    {
+      "id": "E02",
+      "source": "request_eco",
+      "target": "candidate",
+      "status": "assumed",
+      "rationale": "Request identifies ECO as a hypothetical alternative, not a command.",
+      "rationale_de": "Vorschlag bezeichnet ECO als hypothetische Alternative, nicht als Befehl.",
+      "reference": null,
+      "missing_evidence": "No interactive request interface or execution binding."
+    },
+    {
+      "id": "E03",
+      "source": "request_deep_eco",
+      "target": "candidate",
+      "status": "assumed",
+      "rationale": "Request identifies DEEP_ECO as a hypothetical alternative, not a command.",
+      "rationale_de": "Vorschlag bezeichnet DEEP ECO als hypothetische Alternative, nicht als Befehl.",
+      "reference": null,
+      "missing_evidence": "No interactive request interface or execution binding."
+    },
+    {
+      "id": "E04",
+      "source": "candidate",
+      "target": "energy_estimate",
+      "status": "documented",
+      "rationale": "Alternative determines which parameter row is assessed.",
+      "rationale_de": "Alternative bestimmt die bewertete Parameterzeile.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E05",
+      "source": "parameters",
+      "target": "energy_estimate",
+      "status": "documented",
+      "rationale": "Power and transition energy define conditional energy.",
+      "rationale_de": "Leistung und Übergangsenergie bestimmen bedingten Energiebedarf.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E06",
+      "source": "horizon",
+      "target": "energy_estimate",
+      "status": "documented",
+      "rationale": "Hindsight horizon scales conditional energy, not restart permission.",
+      "rationale_de": "Rückblickender Zeitraum skaliert bedingten Energiebedarf, nicht Wiederanlaufzulässigkeit.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E07",
+      "source": "candidate",
+      "target": "admissibility",
+      "status": "documented",
+      "rationale": "Feasibility is assessed for each state.",
+      "rationale_de": "Zulässigkeit wird je Zustand bewertet.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E08",
+      "source": "stop",
+      "target": "admissibility",
+      "status": "documented",
+      "rationale": "Stop confirmation is required for a proposed change, not the READY baseline.",
+      "rationale_de": "Stillstandsbestätigung ist für vorgeschlagenen Wechsel erforderlich, nicht für READY.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E09",
+      "source": "welding",
+      "target": "admissibility",
+      "status": "documented",
+      "rationale": "Active welding blocks changes, not a READY baseline assessment.",
+      "rationale_de": "Aktives Schweißen blockiert Wechsel, nicht die READY-Bewertung.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E10",
+      "source": "notice",
+      "target": "admissibility",
+      "status": "documented",
+      "rationale": "Restart duration must fit the assumed notice for a change.",
+      "rationale_de": "Wiederanlaufdauer muss bei einem Wechsel in die angenommene Vorwarnzeit passen.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E11",
+      "source": "thermal",
+      "target": "admissibility",
+      "status": "documented",
+      "rationale": "Thermal permission gates each state.",
+      "rationale_de": "Thermische Zulässigkeit begrenzt jeden Zustand.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E12",
+      "source": "approval",
+      "target": "admissibility",
+      "status": "documented",
+      "rationale": "State approval evidence gates each state, not action authority.",
+      "rationale_de": "Zustandsfreigabeevidenz begrenzt jeden Zustand, ist keine Ausführungsberechtigung.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E13",
+      "source": "parameters",
+      "target": "admissibility",
+      "status": "documented",
+      "rationale": "Restart duration affects change feasibility.",
+      "rationale_de": "Wiederanlaufdauer beeinflusst Wechselzulässigkeit.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E14",
+      "source": "admissibility",
+      "target": "ranking",
+      "status": "documented",
+      "rationale": "Only conditionally ALLOW alternatives are ranked.",
+      "rationale_de": "Nur bedingt zulässige ALLOW-Alternativen werden bewertet.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E15",
+      "source": "energy_estimate",
+      "target": "ranking",
+      "status": "documented",
+      "rationale": "Ranking minimizes conditional kWh, not total cost.",
+      "rationale_de": "Rangfolge minimiert bedingte kWh, nicht Gesamtkosten.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E16",
+      "source": "admissibility",
+      "target": "advisory_gate",
+      "status": "documented",
+      "rationale": "Real-time changes remain HOLD or BLOCK; READY is suggested only if its own status is ALLOW.",
+      "rationale_de": "Reale Wechsel bleiben HOLD oder BLOCK; READY wird nur bei eigenem ALLOW vorgeschlagen.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E17",
+      "source": "energy_estimate",
+      "target": "conditional_energy",
+      "status": "documented",
+      "rationale": "READY is the calculation baseline, not a measured counterfactual.",
+      "rationale_de": "READY ist rechnerische Basis, kein gemessener Gegenfall.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E18",
+      "source": "ranking",
+      "target": "conditional_energy",
+      "status": "documented",
+      "rationale": "Preferred state selects conditional comparison; null if no winner.",
+      "rationale_de": "Bevorzugter Zustand bestimmt bedingten Vergleich; null ohne Gewinner.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E19",
+      "source": "price",
+      "target": "conditional_cost",
+      "status": "documented",
+      "rationale": "Missing price leaves conditional cost unknown.",
+      "rationale_de": "Fehlender Preis lässt bedingte Kosten unbekannt.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E20",
+      "source": "energy_estimate",
+      "target": "conditional_cost",
+      "status": "documented",
+      "rationale": "Energy difference provides conditional priced quantity.",
+      "rationale_de": "Energiedifferenz liefert bedingt bepreiste Menge.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E21",
+      "source": "ranking",
+      "target": "conditional_cost",
+      "status": "documented",
+      "rationale": "Conditionally preferred alternative determines energy difference.",
+      "rationale_de": "Bedingt bevorzugte Alternative bestimmt Energiedifferenz.",
+      "reference": "virtauto_mvp/energy_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E22",
+      "source": "baseline",
+      "target": "actual_state",
+      "status": "unresolved",
+      "rationale": "Assumed baseline is not proof of any later state.",
+      "rationale_de": "Angenommener Ausgangszustand belegt keinen späteren Zustand.",
+      "reference": null,
+      "missing_evidence": "Timestamped equipment feedback and separately authorized execution record."
+    },
+    {
+      "id": "E23",
+      "source": "actual_state",
+      "target": "actual_energy",
+      "status": "assumed",
+      "rationale": "Physical state may affect metered consumption.",
+      "rationale_de": "Physischer Zustand kann Messverbrauch beeinflussen.",
+      "reference": null,
+      "missing_evidence": "Asset-level energy measurements and operating intervals."
+    },
+    {
+      "id": "E24",
+      "source": "actual_state",
+      "target": "actual_cooling",
+      "status": "assumed",
+      "rationale": "Physical state may affect cooling and restart readiness.",
+      "rationale_de": "Physischer Zustand kann Kühlung und Wiederanlaufbereitschaft beeinflussen.",
+      "reference": null,
+      "missing_evidence": "Validated equipment/thermal response and restart tests."
+    },
+    {
+      "id": "E25",
+      "source": "actual_cooling",
+      "target": "restart_delay",
+      "status": "assumed",
+      "rationale": "Cooling readiness could constrain actual restart.",
+      "rationale_de": "Kühlbereitschaft kann tatsächlichen Wiederanlauf begrenzen.",
+      "reference": null,
+      "missing_evidence": "Timestamped readiness and production demand."
+    },
+    {
+      "id": "E26",
+      "source": "actual_cooling",
+      "target": "quality_impact",
+      "status": "assumed",
+      "rationale": "Cooling conditions may affect joining quality; no causal validation.",
+      "rationale_de": "Kühlbedingungen können Fügequalität beeinflussen; nicht kausal validiert.",
+      "reference": null,
+      "missing_evidence": "Process-specific quality evidence and attribution."
+    },
+    {
+      "id": "E27",
+      "source": "actual_state",
+      "target": "net_benefit",
+      "status": "unresolved",
+      "rationale": "Net benefit depends on verified counterfactual and all incremental costs.",
+      "rationale_de": "Nettonutzen erfordert validierten Gegenfall und alle Zusatzkosten.",
+      "reference": null,
+      "missing_evidence": "Metering, production loss, restart costs, quality cost and validated baseline."
+    }
+  ]
+}
