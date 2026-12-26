@@ -1,0 +1,503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DT-001 synthetic decision trace record v0.1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "dt_001_trace_record_v0.1"
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^dt-[a-f0-9]{64}$"
+    },
+    "domain": {
+      "enum": [
+        "QUALITY",
+        "ENERGY",
+        "SUPPLY"
+      ]
+    },
+    "record_kind": {
+      "enum": [
+        "SYNTHETIC_EVALUATION",
+        "CONDITIONAL_SYNTHETIC_SIMULATION"
+      ]
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timestamp_semantics": {
+      "const": "SYNTHETIC_DECISION_CONTEXT_TIME"
+    },
+    "source_identity": {
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_trace_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "native_snapshot_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "world_snapshot_id": {
+          "const": null
+        }
+      },
+      "required": [
+        "decision_id",
+        "native_trace_id",
+        "native_snapshot_id",
+        "world_snapshot_id"
+      ],
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "enum": [
+            "ALLOW",
+            "HOLD",
+            "BLOCK"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "SYNTHETIC_QUALITY_GATE_CLASSIFICATION",
+            "SYNTHETIC_PROPOSED_STANDBY_CHANGE_GATE",
+            "SYNTHETIC_PROPOSED_REPLENISHMENT_CHANGE_GATE"
+          ]
+        },
+        "conditional_preferred_option": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "scope",
+        "conditional_preferred_option"
+      ],
+      "additionalProperties": false
+    },
+    "governance": {
+      "type": "object",
+      "properties": {
+        "synthetic": {
+          "const": true
+        },
+        "operational_evidence_validity": {
+          "const": "UNKNOWN"
+        },
+        "authority": {
+          "const": "LOCAL_UNCHANGED"
+        },
+        "operational_status": {
+          "const": "NOT_EVALUATED"
+        },
+        "authorization": {
+          "const": false
+        },
+        "physical_execution": {
+          "const": false
+        },
+        "corpus_ingestion_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "synthetic",
+        "operational_evidence_validity",
+        "authority",
+        "operational_status",
+        "authorization",
+        "physical_execution",
+        "corpus_ingestion_permitted"
+      ],
+      "additionalProperties": false
+    },
+    "actual_outcome_status": {
+      "const": "NOT_OBSERVED"
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "contract": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "evaluator": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "input": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "result": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "decision_object_implementation": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "trace_adapter": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "trace_contract": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "trace_schema": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "native_trace_schema": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "existing_ui_result": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "baseline_input": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "simulation_case": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "simulation_contract": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "simulator": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "simulation_schema": {
+          "$ref": "#/$defs/sourceRef"
+        }
+      },
+      "required": [
+        "model",
+        "contract",
+        "evaluator",
+        "input",
+        "result",
+        "decision_object_implementation",
+        "trace_adapter",
+        "trace_contract",
+        "trace_schema"
+      ],
+      "additionalProperties": false
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decision_object_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "input_snapshot": {
+      "type": "object"
+    },
+    "decision_object": {
+      "type": "object"
+    },
+    "native_trace": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "rationale_pointer": {
+      "enum": [
+        "/native_trace/checks",
+        "/decision_object/alternatives"
+      ]
+    },
+    "evidence_pointers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^/input_snapshot/"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "simulation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "source_simulation_id": {
+              "type": "string",
+              "pattern": "^sim-[a-f0-9]{64}$"
+            },
+            "case": {
+              "type": "object"
+            },
+            "baseline_trace_id": {
+              "type": "string",
+              "pattern": "^dt-[a-f0-9]{64}$"
+            },
+            "baseline_snapshot_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "future_snapshot_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "hypothetical_evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "assumptions": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "source_simulation_id",
+            "case",
+            "baseline_trace_id",
+            "baseline_snapshot_id",
+            "future_snapshot_id",
+            "hypothetical_evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "trace_id",
+    "domain",
+    "record_kind",
+    "scenario_id",
+    "timestamp",
+    "timestamp_semantics",
+    "source_identity",
+    "classification",
+    "governance",
+    "actual_outcome_status",
+    "sources",
+    "input_sha256",
+    "decision_object_sha256",
+    "input_snapshot",
+    "decision_object",
+    "native_trace",
+    "rationale_pointer",
+    "evidence_pointers",
+    "simulation"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "pointer",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_kind": {
+            "const": "CONDITIONAL_SYNTHETIC_SIMULATION"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain": {
+            "const": "QUALITY"
+          },
+          "simulation": {
+            "type": "object",
+            "properties": {
+              "source_simulation_id": {
+                "type": "string",
+                "pattern": "^sim-[a-f0-9]{64}$"
+              },
+              "case": {
+                "type": "object"
+              },
+              "baseline_trace_id": {
+                "type": "string",
+                "pattern": "^dt-[a-f0-9]{64}$"
+              },
+              "baseline_snapshot_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "future_snapshot_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "hypothetical_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "assumptions": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "source_simulation_id",
+              "case",
+              "baseline_trace_id",
+              "baseline_snapshot_id",
+              "future_snapshot_id",
+              "hypothetical_evidence_ids",
+              "assumptions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "simulation"
+        ]
+      },
+      "else": {
+        "properties": {
+          "simulation": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "QUALITY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "native_trace": {
+            "type": "object"
+          },
+          "classification": {
+            "properties": {
+              "scope": {
+                "const": "SYNTHETIC_QUALITY_GATE_CLASSIFICATION"
+              },
+              "conditional_preferred_option": {
+                "const": null
+              }
+            }
+          },
+          "rationale_pointer": {
+            "const": "/native_trace/checks"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "native_trace": {
+            "const": null
+          },
+          "classification": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "HOLD",
+                  "BLOCK"
+                ]
+              }
+            }
+          },
+          "rationale_pointer": {
+            "const": "/decision_object/alternatives"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "ENERGY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "classification": {
+            "properties": {
+              "scope": {
+                "const": "SYNTHETIC_PROPOSED_STANDBY_CHANGE_GATE"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "SUPPLY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "classification": {
+            "properties": {
+              "scope": {
+                "const": "SYNTHETIC_PROPOSED_REPLENISHMENT_CHANGE_GATE"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
