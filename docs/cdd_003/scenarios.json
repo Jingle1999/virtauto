@@ -1,0 +1,332 @@
+[
+  {
+    "scenario_id": "S01",
+    "decision_type": "LINE_SIDE_REPLENISHMENT",
+    "model_version": "0.1",
+    "as_of": "2026-01-01T10:00:00Z",
+    "synthetic": true,
+    "advisory_only": true,
+    "line_id": "LINE-001",
+    "buffer_id": "BUF",
+    "horizon_min": 20,
+    "context": {
+      "buffer_complete_sets": {
+        "value": 12,
+        "status": "ASSUMED",
+        "observed_at": null,
+        "valid_until": null
+      },
+      "buffer_capacity_sets": {
+        "value": 20,
+        "status": "ASSUMED",
+        "observed_at": null,
+        "valid_until": null
+      },
+      "demand_events": {
+        "value": [
+          {
+            "minute": 5,
+            "sets": 3
+          },
+          {
+            "minute": 10,
+            "sets": 3
+          },
+          {
+            "minute": 15,
+            "sets": 3
+          }
+        ],
+        "status": "ASSUMED",
+        "observed_at": null,
+        "valid_until": null
+      }
+    },
+    "replenishment": {
+      "STANDARD_REPLENISH": {
+        "delivery_min": {
+          "value": 10,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "delivery_sets": {
+          "value": 9,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "source_available": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "material_eligible": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "route_permitted": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        }
+      },
+      "EXPEDITE_REPLENISH": {
+        "delivery_min": {
+          "value": 3,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "delivery_sets": {
+          "value": 9,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "source_available": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "material_eligible": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "route_permitted": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        }
+      }
+    }
+  },
+  {
+    "scenario_id": "S02",
+    "decision_type": "LINE_SIDE_REPLENISHMENT",
+    "model_version": "0.1",
+    "as_of": "2026-01-01T10:00:00Z",
+    "synthetic": true,
+    "advisory_only": true,
+    "line_id": "LINE-001",
+    "buffer_id": "BUF",
+    "horizon_min": 20,
+    "context": {
+      "buffer_complete_sets": {
+        "value": 0,
+        "status": "ASSUMED",
+        "observed_at": null,
+        "valid_until": null
+      },
+      "buffer_capacity_sets": {
+        "value": 20,
+        "status": "ASSUMED",
+        "observed_at": null,
+        "valid_until": null
+      },
+      "demand_events": {
+        "value": [
+          {
+            "minute": 5,
+            "sets": 4
+          },
+          {
+            "minute": 10,
+            "sets": 4
+          },
+          {
+            "minute": 15,
+            "sets": 4
+          }
+        ],
+        "status": "ASSUMED",
+        "observed_at": null,
+        "valid_until": null
+      }
+    },
+    "replenishment": {
+      "STANDARD_REPLENISH": {
+        "delivery_min": {
+          "value": 10,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "delivery_sets": {
+          "value": 12,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "source_available": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "material_eligible": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "route_permitted": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        }
+      },
+      "EXPEDITE_REPLENISH": {
+        "delivery_min": {
+          "value": 3,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "delivery_sets": {
+          "value": 12,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "source_available": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "material_eligible": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "route_permitted": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        }
+      }
+    }
+  },
+  {
+    "scenario_id": "S03",
+    "decision_type": "LINE_SIDE_REPLENISHMENT",
+    "model_version": "0.1",
+    "as_of": "2026-01-01T10:00:00Z",
+    "synthetic": true,
+    "advisory_only": true,
+    "line_id": "LINE-001",
+    "buffer_id": "BUF",
+    "horizon_min": 20,
+    "context": {
+      "buffer_complete_sets": {
+        "value": null,
+        "status": "UNKNOWN",
+        "observed_at": null,
+        "valid_until": null
+      },
+      "buffer_capacity_sets": {
+        "value": 20,
+        "status": "ASSUMED",
+        "observed_at": null,
+        "valid_until": null
+      },
+      "demand_events": {
+        "value": [
+          {
+            "minute": 5,
+            "sets": 4
+          },
+          {
+            "minute": 10,
+            "sets": 4
+          },
+          {
+            "minute": 15,
+            "sets": 4
+          }
+        ],
+        "status": "ASSUMED",
+        "observed_at": null,
+        "valid_until": null
+      }
+    },
+    "replenishment": {
+      "STANDARD_REPLENISH": {
+        "delivery_min": {
+          "value": 10,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "delivery_sets": {
+          "value": 12,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "source_available": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "material_eligible": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "route_permitted": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        }
+      },
+      "EXPEDITE_REPLENISH": {
+        "delivery_min": {
+          "value": 3,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "delivery_sets": {
+          "value": 12,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "source_available": {
+          "value": null,
+          "status": "UNKNOWN",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "material_eligible": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        },
+        "route_permitted": {
+          "value": true,
+          "status": "ASSUMED",
+          "observed_at": null,
+          "valid_until": null
+        }
+      }
+    }
+  }
+]

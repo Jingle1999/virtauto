@@ -1,0 +1,657 @@
+{
+  "id": "CDD-003",
+  "version": "0.1",
+  "decision_product": "SUPPLY-001",
+  "decision_type": "LINE_SIDE_REPLENISHMENT",
+  "mode": "explanatory_only",
+  "scope": {
+    "line": "LINE-001",
+    "buffer": "BUF",
+    "source": "SUP",
+    "synthetic": true,
+    "unit": "complete_sets"
+  },
+  "objective": {
+    "en": "Cover every scheduled demand without exceeding buffer capacity or bypassing assumed supply eligibility; among feasible options prefer least intervention.",
+    "de": "Jeden Terminbedarf decken, ohne Pufferkapazität oder angenommene Versorgungszulässigkeit zu verletzen; unter zulässigen Optionen geringsten Eingriff bevorzugen."
+  },
+  "alternatives": [
+    "WAIT",
+    "STANDARD_REPLENISH",
+    "EXPEDITE_REPLENISH"
+  ],
+  "contract_ref": "docs/cdd_003/decision_contract_v0.1.md",
+  "evaluator_ref": "virtauto_mvp/supply_001.py",
+  "scenario_ref": "docs/cdd_003/scenarios.json",
+  "world_model_ref": "docs/wm_001/model.json",
+  "world_model_binding": {
+    "status": "PLANNED",
+    "entities": [
+      "SUP",
+      "BUF",
+      "PART-IN",
+      "PART-OUT",
+      "PART-REINF"
+    ],
+    "snapshot_id": null
+  },
+  "governance": {
+    "execution_mode": "PROPOSE_ONLY",
+    "execution_permitted": false,
+    "order_permitted": false,
+    "production_release_permitted": false,
+    "human_authorization_required": true,
+    "decision_rights": "LOCAL_UNCHANGED",
+    "corpus_ingestion_permitted": false,
+    "conditional_allow_is_authorization": false
+  },
+  "temporal_context": {
+    "horizon_semantics": "HYPOTHETICAL_FIXED_DEMAND_ONLY",
+    "operational_validity": "UNKNOWN",
+    "validity_window": null,
+    "automatic_reopening": false,
+    "redecision_triggers": [
+      "inventory_changed",
+      "demand_changed",
+      "arrival_changed",
+      "quantity_changed",
+      "source_availability_changed",
+      "material_eligibility_changed",
+      "route_permission_changed",
+      "capacity_changed"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "wait",
+      "kind": "lever",
+      "label": "WAIT — no replenishment request",
+      "label_de": "WAIT – keine Nachversorgung anfragen",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "standard",
+      "kind": "lever",
+      "label": "Request standard replenishment",
+      "label_de": "Reguläre Nachversorgung anfragen",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "expedite",
+      "kind": "lever",
+      "label": "Request expedited replenishment",
+      "label_de": "Priorisierte Nachversorgung anfragen",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "inventory",
+      "kind": "external",
+      "label": "Initial usable complete sets",
+      "label_de": "Anfangsbestand verwendbarer vollständiger Teilesätze",
+      "input_refs": [
+        "/context/buffer_complete_sets"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "capacity",
+      "kind": "external",
+      "label": "Buffer capacity in complete sets",
+      "label_de": "Pufferkapazität in vollständigen Teilesätzen",
+      "input_refs": [
+        "/context/buffer_capacity_sets"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "demand",
+      "kind": "external",
+      "label": "Hypothetical scheduled demand appointments",
+      "label_de": "Hypothetische Teilebedarfe zu festen Zeitpunkten",
+      "input_refs": [
+        "/context/demand_events"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "horizon",
+      "kind": "external",
+      "label": "Hypothetical planning horizon",
+      "label_de": "Hypothetischer Planungshorizont",
+      "input_refs": [
+        "/horizon_min"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "lead",
+      "kind": "external",
+      "label": "Assumed arrival minute",
+      "label_de": "Angenommener Ankunftszeitpunkt",
+      "input_refs": [
+        "/replenishment/STANDARD_REPLENISH/delivery_min",
+        "/replenishment/EXPEDITE_REPLENISH/delivery_min"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "quantity",
+      "kind": "external",
+      "label": "Assumed complete-set delivery quantity",
+      "label_de": "Angenommene Liefermenge vollständiger Teilesätze",
+      "input_refs": [
+        "/replenishment/STANDARD_REPLENISH/delivery_sets",
+        "/replenishment/EXPEDITE_REPLENISH/delivery_sets"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "source",
+      "kind": "external",
+      "label": "Assumed source availability",
+      "label_de": "Angenommene Quellenverfügbarkeit",
+      "input_refs": [
+        "/replenishment/STANDARD_REPLENISH/source_available",
+        "/replenishment/EXPEDITE_REPLENISH/source_available"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "material",
+      "kind": "external",
+      "label": "Assumed material eligibility",
+      "label_de": "Angenommene Materialeignung",
+      "input_refs": [
+        "/replenishment/STANDARD_REPLENISH/material_eligible",
+        "/replenishment/EXPEDITE_REPLENISH/material_eligible"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "route",
+      "kind": "external",
+      "label": "Assumed route permission",
+      "label_de": "Angenommene Zulässigkeit des Transportwegs",
+      "input_refs": [
+        "/replenishment/STANDARD_REPLENISH/route_permitted",
+        "/replenishment/EXPEDITE_REPLENISH/route_permitted"
+      ],
+      "output_refs": []
+    },
+    {
+      "id": "candidate",
+      "kind": "intermediate",
+      "label": "Hypothetical alternatives, always assessed together",
+      "label_de": "Hypothetische Alternativen, stets gemeinsam bewertet",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "trajectory",
+      "kind": "intermediate",
+      "label": "Conditional inventory trajectory per alternative",
+      "label_de": "Bedingter Bestandsverlauf je Alternative",
+      "input_refs": [],
+      "output_refs": [
+        "/alternatives/0/projection",
+        "/alternatives/1/projection",
+        "/alternatives/2/projection"
+      ]
+    },
+    {
+      "id": "feasibility",
+      "kind": "intermediate",
+      "label": "Conditional feasibility per alternative",
+      "label_de": "Bedingte Zulässigkeit je Alternative",
+      "input_refs": [],
+      "output_refs": [
+        "/alternatives/0/scenario_feasibility",
+        "/alternatives/1/scenario_feasibility",
+        "/alternatives/2/scenario_feasibility"
+      ]
+    },
+    {
+      "id": "preference",
+      "kind": "intermediate",
+      "label": "Preferred feasible alternative by illustrative priority",
+      "label_de": "Bevorzugte zulässige Alternative nach illustrativer Priorität",
+      "input_refs": [],
+      "output_refs": [
+        "/governance/conditional_preferred_option"
+      ]
+    },
+    {
+      "id": "gate",
+      "kind": "intermediate",
+      "label": "Advisory gate, no action rights",
+      "label_de": "Beratungsgate, keine Ausführungsrechte",
+      "input_refs": [],
+      "output_refs": [
+        "/selected_action",
+        "/governance/execution_permitted"
+      ]
+    },
+    {
+      "id": "real_execution",
+      "kind": "external",
+      "label": "Separately authorized actual transport and receipt (not supplied)",
+      "label_de": "Separat freigegebener tatsächlicher Transport und Wareneingang (nicht vorhanden)",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "real_inventory",
+      "kind": "intermediate",
+      "label": "Observed usable inventory and arrivals (unobserved)",
+      "label_de": "Beobachteter verwendbarer Bestand und Ankünfte (unbeobachtet)",
+      "input_refs": [],
+      "output_refs": []
+    },
+    {
+      "id": "conditional_shortfall",
+      "kind": "outcome",
+      "label": "Conditional unmet scheduled demand of preferred alternative",
+      "label_de": "Bedingter ungedeckter Terminbedarf der bevorzugten Alternative",
+      "input_refs": [],
+      "output_refs": [
+        "/expected_outcome/conditional_unmet_demand_sets"
+      ],
+      "metric": {
+        "unit": "complete_sets",
+        "definition": "Unserved sets at fixed appointments; no backlog assumed",
+        "definition_de": "Nicht gedeckte Teilesätze zu festen Terminen; kein Rückstand angenommen"
+      }
+    },
+    {
+      "id": "conditional_stock",
+      "kind": "outcome",
+      "label": "Conditional end buffer of preferred alternative",
+      "label_de": "Bedingter Puffer-Endbestand der bevorzugten Alternative",
+      "input_refs": [],
+      "output_refs": [
+        "/expected_outcome/conditional_end_buffer_sets"
+      ],
+      "metric": {
+        "unit": "complete_sets",
+        "definition": "Projected balance at horizon end",
+        "definition_de": "Projizierter Bestand am Ende des Horizonts"
+      }
+    },
+    {
+      "id": "actual_shortfall",
+      "kind": "outcome",
+      "label": "Actual material shortages (not observed)",
+      "label_de": "Tatsächliche Materialengpässe (unbeobachtet)",
+      "input_refs": [],
+      "output_refs": [],
+      "metric": {
+        "unit": "complete_sets",
+        "definition": "Observed unmet sets at demand events",
+        "definition_de": "Beobachtete ungedeckte Teilesätze zu Bedarfszeitpunkten"
+      }
+    },
+    {
+      "id": "actual_downtime",
+      "kind": "outcome",
+      "label": "Actual material-related downtime (not observed)",
+      "label_de": "Tatsächlicher materialbedingter Stillstand (unbeobachtet)",
+      "input_refs": [],
+      "output_refs": [],
+      "metric": {
+        "unit": "min",
+        "definition": "Observed and attributed material-related stoppage duration",
+        "definition_de": "Beobachtete und materialbedingte Stillstandsdauer"
+      }
+    },
+    {
+      "id": "net_benefit",
+      "kind": "outcome",
+      "label": "Actual economic net benefit (unknown)",
+      "label_de": "Tatsächlicher wirtschaftlicher Nettonutzen (unbekannt)",
+      "input_refs": [],
+      "output_refs": [
+        "/expected_outcome/net_benefit_eur"
+      ],
+      "metric": {
+        "unit": "EUR",
+        "definition": "Validated avoided loss minus incremental costs; not provided",
+        "definition_de": "Validierte vermiedene Verluste abzüglich Zusatzkosten; nicht verfügbar"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E01",
+      "source": "wait",
+      "target": "candidate",
+      "relation_type": "conceptual",
+      "status": "assumed",
+      "rationale": "Labels a hypothetical option, not an actual order.",
+      "rationale_de": "Kennzeichnet hypothetische Option, keine reale Bestellung.",
+      "reference": null,
+      "missing_evidence": "No interactive request or execution interface."
+    },
+    {
+      "id": "E02",
+      "source": "standard",
+      "target": "candidate",
+      "relation_type": "conceptual",
+      "status": "assumed",
+      "rationale": "Labels a hypothetical option, not an actual order.",
+      "rationale_de": "Kennzeichnet hypothetische Option, keine reale Bestellung.",
+      "reference": null,
+      "missing_evidence": "No interactive request or execution interface."
+    },
+    {
+      "id": "E03",
+      "source": "expedite",
+      "target": "candidate",
+      "relation_type": "conceptual",
+      "status": "assumed",
+      "rationale": "Labels a hypothetical option, not an actual order.",
+      "rationale_de": "Kennzeichnet hypothetische Option, keine reale Bestellung.",
+      "reference": null,
+      "missing_evidence": "No interactive request or execution interface."
+    },
+    {
+      "id": "E04",
+      "source": "candidate",
+      "target": "trajectory",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Option selects hypothetical receipt or no receipt.",
+      "rationale_de": "Alternative bestimmt hypothetischen Zugang oder keinen Zugang.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E05",
+      "source": "inventory",
+      "target": "trajectory",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Starting stock is needed for projection.",
+      "rationale_de": "Anfangsbestand ist für Projektion erforderlich.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E06",
+      "source": "capacity",
+      "target": "trajectory",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Capacity constrains each receipt.",
+      "rationale_de": "Kapazität begrenzt jeden Zugang.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E07",
+      "source": "demand",
+      "target": "trajectory",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Fixed demand consumes available sets.",
+      "rationale_de": "Feste Bedarfe verbrauchen verfügbare Teilesätze.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E08",
+      "source": "lead",
+      "target": "trajectory",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Arrival time determines receipt ordering.",
+      "rationale_de": "Ankunftszeitpunkt bestimmt Zugangsreihenfolge.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E09",
+      "source": "quantity",
+      "target": "trajectory",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Delivery quantity determines hypothetical receipt.",
+      "rationale_de": "Liefermenge bestimmt hypothetischen Zugang.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E10",
+      "source": "candidate",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Each alternative is evaluated independently.",
+      "rationale_de": "Jede Alternative wird separat bewertet.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E11",
+      "source": "trajectory",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Missed appointments or capacity violation make the alternative infeasible.",
+      "rationale_de": "Ungedeckte Terminbedarfe oder Kapazitätsverletzung machen Alternative unzulässig.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E12",
+      "source": "inventory",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Missing stock is UNKNOWN, not zero.",
+      "rationale_de": "Fehlender Bestand ist UNKNOWN, nicht null Stück.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E13",
+      "source": "capacity",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Missing capacity holds assessment.",
+      "rationale_de": "Fehlende Kapazität hält Bewertung zurück.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E14",
+      "source": "demand",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Missing demand holds assessment.",
+      "rationale_de": "Fehlender Bedarf hält Bewertung zurück.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E15",
+      "source": "lead",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Delivery outside horizon blocks replenishment; missing ETA holds.",
+      "rationale_de": "Zugang außerhalb Horizont blockiert Nachversorgung; fehlende ETA führt zu HOLD.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E16",
+      "source": "quantity",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Unknown delivery quantity holds replenishment.",
+      "rationale_de": "Unbekannte Liefermenge führt zu HOLD.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E17",
+      "source": "horizon",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Delivery must be inside fixed scenario horizon.",
+      "rationale_de": "Zugang muss innerhalb des festen Szenariohorizonts liegen.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E18",
+      "source": "source",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Known unavailable source blocks replenishment; unknown holds.",
+      "rationale_de": "Nicht verfügbare Quelle blockiert Nachversorgung; unbekannt führt zu HOLD.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E19",
+      "source": "material",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Known ineligible material blocks replenishment; unknown holds.",
+      "rationale_de": "Ungeeignetes Material blockiert Nachversorgung; unbekannt führt zu HOLD.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E20",
+      "source": "route",
+      "target": "feasibility",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Known prohibited route blocks replenishment; unknown holds.",
+      "rationale_de": "Unzulässiger Weg blockiert Nachversorgung; unbekannt führt zu HOLD.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E21",
+      "source": "feasibility",
+      "target": "preference",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Select first ALLOW in WAIT, STANDARD, EXPEDITE order; no cost ranking.",
+      "rationale_de": "Erstes ALLOW in Reihenfolge WAIT, STANDARD, EXPEDITE; kein Kostenranking.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E22",
+      "source": "feasibility",
+      "target": "gate",
+      "relation_type": "governance",
+      "status": "documented",
+      "rationale": "Both replenishment options BLOCK gives BLOCK; otherwise HOLD. Never execution permission.",
+      "rationale_de": "Beide Nachversorgungsoptionen BLOCK ergeben BLOCK; sonst HOLD. Nie Ausführungsfreigabe.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E23",
+      "source": "trajectory",
+      "target": "conditional_shortfall",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Use projection of preferred feasible alternative only.",
+      "rationale_de": "Nur Projektion der bevorzugten zulässigen Alternative verwenden.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E24",
+      "source": "preference",
+      "target": "conditional_shortfall",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "No preferred alternative means null, not zero.",
+      "rationale_de": "Keine bevorzugte Alternative bedeutet null, nicht null Stück.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E25",
+      "source": "trajectory",
+      "target": "conditional_stock",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "Use projection of preferred feasible alternative only.",
+      "rationale_de": "Nur Projektion der bevorzugten zulässigen Alternative verwenden.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E26",
+      "source": "preference",
+      "target": "conditional_stock",
+      "relation_type": "computational",
+      "status": "documented",
+      "rationale": "No preferred alternative means null, not zero.",
+      "rationale_de": "Keine bevorzugte Alternative bedeutet null, nicht null Stück.",
+      "reference": "virtauto_mvp/supply_001.py",
+      "missing_evidence": null
+    },
+    {
+      "id": "E27",
+      "source": "real_execution",
+      "target": "real_inventory",
+      "relation_type": "physical_hypothesis",
+      "status": "assumed",
+      "rationale": "Actual receipt may increase observed inventory.",
+      "rationale_de": "Tatsächlicher Zugang kann beobachteten Bestand erhöhen.",
+      "reference": null,
+      "missing_evidence": "Actual receipt and inventory evidence."
+    },
+    {
+      "id": "E28",
+      "source": "real_inventory",
+      "target": "actual_shortfall",
+      "relation_type": "physical_hypothesis",
+      "status": "assumed",
+      "rationale": "Available usable material may limit demand coverage.",
+      "rationale_de": "Verwendbares Material kann Bedarfsdeckung begrenzen.",
+      "reference": null,
+      "missing_evidence": "Observed demand and usable inventory."
+    },
+    {
+      "id": "E29",
+      "source": "real_inventory",
+      "target": "actual_downtime",
+      "relation_type": "physical_hypothesis",
+      "status": "assumed",
+      "rationale": "Material shortage may contribute to production stops; no direct proof.",
+      "rationale_de": "Materialmangel kann Produktionsstillstand verursachen; kein direkter Nachweis.",
+      "reference": null,
+      "missing_evidence": "Observed production state, causal attribution."
+    },
+    {
+      "id": "E30",
+      "source": "real_inventory",
+      "target": "net_benefit",
+      "relation_type": "evidence_gap",
+      "status": "unresolved",
+      "rationale": "Net benefit cannot be inferred from stock alone.",
+      "rationale_de": "Nettonutzen folgt nicht allein aus Bestand.",
+      "reference": null,
+      "missing_evidence": "Validated baseline, production effects, logistics and inventory cost."
+    }
+  ]
+}
