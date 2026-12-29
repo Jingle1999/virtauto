@@ -180,45 +180,56 @@
 <link rel="stylesheet" href="assets/wm-001.css"/>
 <script defer src="assets/wm-001.js"></script>
 <script defer src="assets/iddt-001.js"></script>
+<link href="assets/biw-process.css" rel="stylesheet"/>
 </head>
 
 <body>
-<header class="va-year-header"><div class="va-year-nav"><a href="index.html" class="va-year-logo"><img src="assets/virtauto-logo.svg" alt="virtauto"/></a><nav aria-label="Main navigation"><a href="index.html">Home</a> <a href="virtauto-os.html">virtauto.OS</a> <a href="industrymodel.html#cdd-001" aria-current="page">Industry Model</a> <a href="demo/decision-center/index.html">Decision Center</a> <a href="biw-energy.html">Energy Scan</a> <a href="status/index.html">Runtime</a> <a href="pilot.html">Pilot Program</a> <a href="contact.html">Contact</a></nav><div class="va-year-lang"><a href="industrymodel.html" hreflang="en" lang="en" aria-current="page">EN</a> <a href="industrymodel-de.html" hreflang="de" lang="de">DE</a></div></div></header>
+<header class="va-year-header"><div class="va-year-nav"><a href="index.html" class="va-year-logo"><img src="assets/virtauto-logo.svg" alt="virtauto"/></a><nav aria-label="Main navigation"><a href="index.html">Home</a> <a href="virtauto-os.html">virtauto.OS</a> <a href="industrymodel.html" aria-current="page">Industry Model</a> <a href="demo/decision-center/index.html">Decision Center</a> <a href="biw-energy.html">Energy Scan</a> <a href="status/index.html">Runtime</a> <a href="pilot.html">Pilot Program</a> <a href="contact.html">Contact</a></nav><div class="va-year-lang"><a href="industrymodel.html" hreflang="en" lang="en" aria-current="page">EN</a> <a href="industrymodel-de.html" hreflang="de" lang="de">DE</a></div></div></header>
 
 <main>
   <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <div class="kicker">Industry Model · AEO Stage 1</div>
-
-      <h1>Industry Model <span class="spec-badge">Spec v1.1</span></h1>
-
-      <section class="spec-banner" aria-label="Specification banner">
-        <div class="spec-banner__inner">
-          <div class="spec-banner__title">Spec v1.1 (normative)</div>
-          <div class="spec-banner__meta">
-            <span>Document type: Specification</span>
-            <span>·</span>
-            <span>Status: v1.1</span>
-            <span>·</span>
-            <span>Role inside architecture: World Model</span>
-          </div>
-        </div>
-      </section>
-
-      <p class="lead">
-        <strong>industrymodel.html</strong> is not a marketing showcase.
-        It is a <strong>normative reference point</strong> — a <strong>Proof Object</strong> that demonstrates:
-        <em>how a real industrial system thinks, decides, and blocks</em>.
-        Inside the broader virtauto architecture, this page acts as the <strong>World Model</strong>:
-        the explicit representation of factory reality that later feeds the
-        <strong>Decision Layer</strong>, <strong>Decision Contracts</strong>, and <strong>Authority Graph</strong>.
-      </p>
-
-      <div class="card callout" style="margin-top:16px">
+<section class="hero biw-hero"><div class="container">
+<h1>Industry Model <span class="spec-badge">Spec v1.1</span></h1>
+<p class="lead">A body-in-white doorline as the starting point for a transferable industrial decision architecture: material supply, energy and quality in a shared context.</p>
+<div class="anchors"><a href="#production-process">Production process</a> <a href="#wm-001">World model</a> <a href="#cdd-001">Causal decision diagram</a> <a href="#iddt-001">Integrated decision digital twin</a></div>
+</div></section>
+<!-- PRODUCTION PROCESS -->
+<section class="section biw-process" id="production-process">
+<div class="container">
+<h2>How a body-in-white door is produced – TVOL reference process</h2>
+<p class="lead">The reference line produces a front-left body-in-white door (TVOL). It starts with supplied, preformed sheet-metal parts and ends with the inspected door in an outbound buffer. The line is manufacturer- and model-neutral, designed for high volumes, and contains two parallel material streams.</p>
+<p class="biw-notice">Process design for the next WM-001 development stage. Station identifiers and evidence are generic planning assumptions, not actual plant data. The existing world model v0.1 and its decision models shown below remain unchanged.</p>
+<figure class="biw-flow" aria-label="Process sketch · material flow">
+<figcaption>Process sketch · material flow</figcaption>
+<div class="biw-node "><span>OP00</span><strong>Parts supply and inbound buffer</strong></div><p class="biw-flow-sub">Inner panel · reinforcements · outer panel</p>
+<div class="biw-arrow" aria-hidden="true">↓</div>
+<div class="biw-branches">
+<div class="biw-branch"><h4>Inner panel and reinforcements</h4><div class="biw-node "><span>OP10</span><strong>Load inner panel</strong></div><div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node "><span>OP20</span><strong>Fit reinforcements and join</strong></div><div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node biw-gate"><span>OP30 · Q1</span><strong>Q1 · Weld inspection</strong></div><p class="biw-pass">Continue only with valid release</p><p class="biw-hold">Deviation or missing evidence: retain → rework if applicable → repeat Q1.</p></div>
+<div class="biw-branch"><h4>Outer panel</h4><div class="biw-node "><span>OP40</span><strong>Supply outer panel</strong></div><div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node "><span>OP50</span><strong>Prepare outer panel</strong></div></div>
+</div>
+<div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node "><span>OP60</span><strong>Merge both assemblies</strong></div><div class="biw-arrow" aria-hidden="true">↓</div>
+<p class="biw-choice">Alternative hemming methods – exactly one route</p>
+<div class="biw-branches biw-variants">
+<div class="biw-branch"><h4>Reference route</h4><div class="biw-node biw-primary"><span>OP70A</span><strong>Stationary hemming station</strong></div></div>
+<div class="biw-branch"><h4>Alternative</h4><div class="biw-node biw-alt"><span>OP70B</span><strong>Roller hemming</strong></div></div>
+</div>
+<div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node biw-gate"><span>OP80 · Q2</span><strong>Q2 · Final inspection</strong></div><p class="biw-pass">Released doors only</p><p class="biw-hold">Deviation or missing evidence: retain → rework if applicable → repeat affected inspections.</p>
+<div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node "><span>OP90</span><strong>Outbound buffer and handover</strong></div>
+</figure>
+<h3>Stations and required evidence</h3>
+<div class="biw-stations">
+<article class="biw-station"><span class="biw-op">OP00</span><div><h4>Parts supply and buffer</h4><p>Supply and identify inner panels, outer panels, reinforcements and joining materials. Check variants and complete component sets. Evidence: identity, stock, availability, material release.</p></div></article><article class="biw-station"><span class="biw-op">OP10</span><div><h4>Load inner panel</h4><p>Load, locate and clamp the inner panel in a fixture. Evidence: part identity, position and clamping state.</p></div></article><article class="biw-station"><span class="biw-op">OP20</span><div><h4>Fit reinforcements and join</h4><p>Fit hinge and latch reinforcements and, where applicable, the side-impact beam; join according to approved specifications, e.g. resistance spot welding. Evidence: component presence, joint locations and process records.</p></div></article><article class="biw-station"><span class="biw-op">OP30 · Q1</span><div><h4>Quality gate before hemming</h4><p>Visually check accessible spot welds for count, location and visible anomalies. Strength cannot be established by visual inspection alone: record approved test methods, appropriate samples or validated non-destructive tests and process evidence separately. Retain the assembly if evidence is missing or negative.</p></div></article><article class="biw-station"><span class="biw-op">OP40</span><div><h4>Supply outer panel</h4><p>Identify the outer panel and check visible surface and loading condition. Evidence: variant, position and surface condition.</p></div></article><article class="biw-station"><span class="biw-op">OP50</span><div><h4>Prepare outer panel</h4><p>Prepare hem flange and joining surfaces as specified; apply hemming adhesive where required. Evidence: material, adhesive application and process parameters.</p></div></article><article class="biw-station"><span class="biw-op">OP60</span><div><h4>Merge inner and outer panels</h4><p>Locate and fix only a released inner assembly and the matching prepared outer panel. Evidence: part-specific valid Q1 status, matching parts and position.</p></div></article><article class="biw-station"><span class="biw-op">OP70A</span><div><h4>Stationary hemming station</h4><p>Reference route: pre-hem and finish-hem the flange using dedicated fixtures and tooling. Evidence: approved tooling, process parameters and completion status.</p></div></article><article class="biw-station"><span class="biw-op">OP70B</span><div><h4>Roller hemming</h4><p>Alternative to OP70A: a robot-guided roller forms the flange along the contour in suitable passes. Evidence: approved program, process parameters and completion status.</p></div></article><article class="biw-station"><span class="biw-op">OP80 · Q2</span><div><h4>Final inspection after hemming</h4><p>Assess geometry, hem quality, surface, completeness and traceability against approved inspection requirements. Upstream evidence must remain valid. Rework may require renewed inspections; no automatic release.</p></div></article><article class="biw-station"><span class="biw-op">OP90</span><div><h4>Outbound buffer and handover</h4><p>Identify the released BIW door and transfer it to the next process; segregate blocked or held parts. Evidence: release, handover status and decision trace.</p></div></article>
+</div>
+<p class="muted">System boundary: the press shop, paint shop and final assembly are upstream or downstream interfaces only. Cycle times, inspection limits, equipment variants and capacities must be established and approved for a real line.</p>
+<h3>Three decisions in one shared process</h3>
+<div class="three-col"><article class="card"><h4>Quality · CDD-001</h4><p>Door release based on valid evidence. Q1 and Q2 are the target design; the existing CDD still evaluates the original door-release decision.</p></article><article class="card"><h4>Energy · CDD-002 / ENERGY-001</h4><p>Advisory auxiliary standby recommendation, subject to restart, safety, quality and production requirements.</p></article><article class="card"><h4>Material · CDD-003 / SUPPLY-001</h4><p>Replenishment decision based on complete component sets, demand, stock, delivery times and buffer capacity.</p></article></div>
+<p class="biw-sources"><strong>Technical background (public, not plant-specific data):</strong> <a href="https://www.iwu.fraunhofer.de/content/dam/iwu/en/documents/Brochures/IWU-KB-hemming-and-hem-flange-bonding.pdf" hreflang="en" lang="en">Fraunhofer IWU – Hemming and hem flange bonding</a> · <a href="https://www.thyssenkrupp-automotive-technology.com/en/automotive-body-solutions/project-business/standardized-solutions/hemming" hreflang="en" lang="en">thyssenkrupp – Hemming technologies</a> · <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-can-resistance-spot-welds-be-non-destructively-tested" hreflang="en" lang="en">TWI – Non-destructive testing of resistance spot welds</a></p>
+</div></section>
+<section class="section" id="architecture-principles"><div class="container"><h2>Architecture principles and original decision scope</h2>
+<div class="card callout" style="margin-top:16px">
         <strong>Stage 1 definition (bounded decision space)</strong>
         <p class="muted" style="margin:.5rem 0 0">
-          AEO Stage 1 means: <strong>one domain</strong>, <strong>one decision class</strong>, <strong>one authority path</strong>,
+          The original AEO Stage 1 scope was: <strong>one domain</strong>, <strong>one decision class</strong>, <strong>one authority path</strong>,
           and an explicit, explainable <strong>BLOCK</strong> case.
           This page is decision-first and audit-first — <strong>PR-driven</strong>, not UI-driven.
         </p>
@@ -289,7 +300,7 @@
           <a href="#verifiers">Deterministic Verifiers</a>
           <a href="#orchestration">Orchestration Layer</a>
           <a href="#decision-products">Decision Products</a>
-          <a href="#production-process">Production Process (Stages 1–6)</a>
+          <a href="#production-process">Production Process (TVOL)</a>
           <a href="#cdd-001">Explore the Decision (CDD)</a>
           <a href="#energy-optimization">Energy Optimization (advisory)</a>
           <a href="#cwd-orchestration">CWD Orchestration</a>
@@ -308,7 +319,7 @@
     <div class="container">
       <h2>0.5) Industrial Decision Architecture</h2>
       <p class="muted">
-        The Industry Model is the <strong>World Model</strong> inside virtauto’s broader industrial decision architecture.
+        The Industry Model explains the <strong>World Model</strong> inside virtauto’s broader industrial decision architecture.
         It sits between <strong>Simulated Reality</strong> and the later layers that evaluate decisions, formalize them,
         and govern who may approve or execute them.
       </p>
@@ -347,7 +358,7 @@
         <div class="card callout ok">
           <h3>2) World Model</h3>
           <p class="muted">
-            This page. It structures the factory into entities, stages, signals, evidence, and constraints so later
+            This page explains how the reference model structures the factory into entities, stages, signals, evidence, and constraints so later
             decision logic can reason over an explicit industrial reality.
           </p>
           <div class="pill-row">
@@ -668,184 +679,6 @@
 
   </section>
 
-  <!-- PRODUCTION PROCESS -->
-  <section class="section" id="production-process">
-
-    <div class="container">
-
-      <h2>Production Process — Doorline (Front Left)</h2>
-
-      <p class="muted">
-
-        The production flow below describes a simplified
-        BIW door manufacturing process.
-
-        Each stage updates the world model with verifiable state.
-
-      </p>
-
-      <div class="three-col">
-
-        <div class="card">
-
-          <div class="stage-head">
-
-            <h3>Stage 1 — Inner Panel Setup</h3>
-
-            <span class="stage-badge">
-              <span class="n">1</span>
-              assembly
-            </span>
-
-          </div>
-
-          <ul class="list-tight muted">
-
-            <li>Inner panel positioned in fixture</li>
-
-            <li>Clamps secure geometry</li>
-
-            <li>Variant verified via barcode</li>
-
-          </ul>
-
-        </div>
-
-
-        <div class="card">
-
-          <div class="stage-head">
-
-            <h3>Stage 2 — Reinforcements</h3>
-
-            <span class="stage-badge">
-              <span class="n">2</span>
-              structure
-            </span>
-
-          </div>
-
-          <ul class="list-tight muted">
-
-            <li>Hinge reinforcement added</li>
-
-            <li>Lock reinforcement placed</li>
-
-            <li>Crash beam inserted</li>
-
-          </ul>
-
-        </div>
-
-
-        <div class="card">
-
-          <div class="stage-head">
-
-            <h3>Stage 3 — Outer Panel Joining</h3>
-
-            <span class="stage-badge">
-              <span class="n">3</span>
-              hemming
-            </span>
-
-          </div>
-
-          <ul class="list-tight muted">
-
-            <li>Outer panel aligned</li>
-
-            <li>Adhesive applied</li>
-
-            <li>Hemming process executed</li>
-
-          </ul>
-
-        </div>
-
-
-        <div class="card">
-
-          <div class="stage-head">
-
-            <h3>Stage 4 — Structural Completion</h3>
-
-            <span class="stage-badge">
-              <span class="n">4</span>
-              joining
-            </span>
-
-          </div>
-
-          <ul class="list-tight muted">
-
-            <li>Remaining welds completed</li>
-
-            <li>Clinch and rivet points verified</li>
-
-            <li>Structural integrity confirmed</li>
-
-          </ul>
-
-        </div>
-
-
-        <div class="card">
-
-          <div class="stage-head">
-
-            <h3>Stage 5 — Quality Gate</h3>
-
-            <span class="stage-badge">
-              <span class="n">5</span>
-              inspection
-            </span>
-
-          </div>
-
-          <ul class="list-tight muted">
-
-            <li>Geometry measurement</li>
-
-            <li>Gap / flush check</li>
-
-            <li>Surface inspection</li>
-
-          </ul>
-
-        </div>
-
-
-        <div class="card">
-
-          <div class="stage-head">
-
-            <h3>Stage 6 — Release</h3>
-
-            <span class="stage-badge">
-              <span class="n">6</span>
-              handover
-            </span>
-
-          </div>
-
-          <ul class="list-tight muted">
-
-            <li>Door classified (OK / REWORK / HOLD)</li>
-
-            <li>Audit record created</li>
-
-            <li>Part released to downstream process</li>
-
-          </ul>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
 
 
 
@@ -983,7 +816,7 @@
 
       <p class="muted">
 
-        Every classification decision must leave a verifiable trace.
+        Every classification decision must leave a verifiable trace. The historical JSON example uses the earlier stage numbering (stage: 5); the new OP identifiers are not yet part of this contract.
 
       </p>
 

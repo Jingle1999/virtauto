@@ -23,10 +23,10 @@
   "Contract SHA-256": "Vertrags-SHA-256",
   "Evaluator SHA-256": "Evaluator-SHA-256",
   "Actual outcome": "Beobachtetes Ergebnis",
-  "Synthetic Evaluation Trace (not an operational audit trace)": "Synthetische Bewertungsspur (kein operatives Auditprotokoll)",
+  "Synthetic Evaluation Trace (not an operational audit trace)": "Synthetische Bewertungsspur (kein operatives Prüfprotokoll)",
   "Decision Object": "Entscheidungsobjekt",
   "Conditional Decision Simulation": "Bedingte Entscheidungssimulation",
-  "Simulation is not Observation. Precomputed hypothetical states only; no operational authorization, physical execution, corpus ingestion or observed outcome.": "Simulation ist keine Beobachtung. Nur vorberechnete hypothetische Zustände; keine operative Freigabe, physische Ausführung, Corpus-Übernahme oder beobachteten Ergebnisse.",
+  "Simulation is not Observation. Precomputed hypothetical states only; no operational authorization, physical execution, corpus ingestion or observed outcome.": "Simulation ist keine Beobachtung. Nur vorberechnete hypothetische Zustände; keine operative Freigabe, physische Ausführung, Übernahme in den Entscheidungsbestand oder beobachteten Ergebnisse.",
   "Simulation unavailable: missing or inconsistent release data.": "Simulation nicht verfügbar: fehlende oder inkonsistente Freigabedaten.",
   "Select simulation path": "Simulationspfad auswählen",
   "no new evidence": "keine neuen Nachweise",
@@ -59,10 +59,10 @@
   "Part / inspection version": "Bauteil- / Prüfversion",
   "Inspected at (UTC)": "Prüfzeitpunkt (UTC)",
   "Applicability / reason": "Gültigkeit / Begründung",
-  "Original scenario governance and observed execution (operational layer)": "Ursprüngliche Szenario-Governance und beobachtete Ausführung (operative Ebene)",
-  "Governance status": "Governance-Status",
+  "Original scenario governance and observed execution (operational layer)": "Ursprüngliche Entscheidungsregeln des Szenarios und beobachtete Ausführung (operative Ebene)",
+  "Governance status": "Status der Entscheidungsregeln",
   "Operational evaluated decision": "Operativ bewertete Entscheidung",
-  "Operational Audit Trace": "Operatives Auditprotokoll",
+  "Operational Audit Trace": "Operatives Prüfprotokoll",
   "Actual handover": "Tatsächliche Übergabe",
   "Handover time": "Übergabezeitpunkt",
   "Illustrative expectation only (not evaluated or authorized):": "Nur illustrative Erwartung (nicht operativ bewertet oder freigegeben):",
@@ -160,7 +160,15 @@
   "Contract requires complete evidence; submission is not authorization": "Vertrag erfordert vollständige Nachweise; Antrag ist keine Freigabe",
   "Classification must leave verifiable trace; normative requirement, not proof of execution": "Klassifizierung muss eine prüfbare Spur hinterlassen; normative Anforderung, kein Ausführungsnachweis"
 };
-  const translate = value => { const str=String(value); if(!de) return str; if(Object.hasOwn(translations,str)) return translations[str]; return Object.keys(translations).sort((a,b)=>b.length-a.length).reduce((out,key)=>key.length>9?out.replaceAll(key,translations[key]):out,str); };
+  const displayCodes = {"ALLOW": "Freigeben (ALLOW)", "HOLD": "Zurückhalten (HOLD)", "BLOCK": "Sperren (BLOCK)", "PASS": "Bestanden (PASS)", "FAIL": "Nicht bestanden (FAIL)", "ASSUMED_VALID": "Als gültig angenommen", "UNKNOWN": "Unbekannt", "NOT_EVALUATED": "Nicht bewertet", "NOT_OBSERVED": "Nicht beobachtet", "WAIT": "Abwarten", "INSPECT_SURFACE": "Oberfläche prüfen", "INSPECT_ALL": "Alle Prüfumfänge prüfen", "explanatory_only": "Nur zur Erläuterung", "geometry": "Geometrie", "gap_flush": "Spaltmaß und Bündigkeit", "surface": "Oberfläche", "rework_completed": "Nacharbeit abgeschlossen", "documented": "Dokumentiert", "assumed": "Angenommen", "unresolved": "Ungeklärt", "true": "Ja", "false": "Nein", "percent": "Prozent", "count": "Anzahl", "minutes": "Minuten", "Levers": "Stellhebel", "LEVER": "STELLHEBEL", "EXTERNAL": "EXTERNE EINFLÜSSE", "INTERMEDIATE": "ZWISCHENZUSTÄNDE", "OUTCOME": "ERGEBNISSE"};
+  const translate = value => {
+    const str=String(value); if(!de) return str;
+    if(Object.hasOwn(translations,str)) return translations[str];
+    if(Object.hasOwn(displayCodes,str)) return displayCodes[str];
+    const out=Object.keys(translations).sort((a,b)=>b.length-a.length).reduce((out,key)=>key.length>=8?out.replaceAll(key,translations[key]):out,str);
+    // Only standalone tokens; never replace the parts of technical identifiers.
+    return out.replaceAll("part V","Bauteil V").replaceAll("inspection V","Prüfung V").replaceAll("other scope impact:","Auswirkungen auf andere Prüfumfänge:").replace(/(?<![\w./-])(ALLOW|HOLD|BLOCK|PASS|FAIL|ASSUMED_VALID|UNKNOWN|NOT_EVALUATED|NOT_OBSERVED|WAIT|INSPECT_SURFACE|INSPECT_ALL|explanatory_only|geometry|gap_flush|surface|rework_completed|documented|assumed|unresolved|true|false|percent|count|minutes)(?![\w./-])/g, token=>displayCodes[token]);
+  };
   const show = value => value == null ? 'Not available' : String(value);
   function el(parent, tag, value, cls) {
     const node = document.createElement(tag);
@@ -197,7 +205,7 @@
     }
     const kinds = ['lever','external','intermediate','outcome'];
     const colors = ['#7dd3fc','#fcd34d','#cbd5e1','#86efac'];
-    const svg = svgEl(wrap,'svg',{viewBox:'0 0 1100 870',role:'img','aria-label':'Directed causal graph; full labels and relationship explanations follow below'});
+    const svg = svgEl(wrap,'svg',{viewBox:'0 0 1100 870',role:'img','aria-label':translate('Directed causal graph; full labels and relationship explanations follow below')});
     const defs = svgEl(svg,'defs',{});
     const marker = svgEl(defs,'marker',{id:'cdd-arrow',markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto'});
     svgEl(marker,'path',{d:'M0 0 L8 4 L0 8 Z',fill:'#94a3b8'});
