@@ -18,6 +18,12 @@ const REFRESH_MS = 30 * 1000; // 30s
 ========================= */
 const $ = (sel, root = document) => root.querySelector(sel);
 
+const industryDE = document.documentElement.dataset?.industryLocalized === "true";
+const labelDE = (en, de) => industryDE ? de : en;
+
+const statusLabels = {ACTIVE:"AKTIV",STABILIZATION:"STABILISIERUNG",GREEN:"GRÜN",YELLOW:"GELB",RED:"ROT",UNKNOWN:"UNBEKANNT",SUPERVISED:"ÜBERWACHT",AUTONOMOUS:"AUTONOM",PLANNED:"GEPLANT",MANUAL:"MANUELL",DEGRADED:"EINGESCHRÄNKT",OPERATIONAL:"BETRIEBSBEREIT"};
+const displayStatus = (v, fallback) => industryDE ? (statusLabels[upper(v,fallback)] ?? upper(v,fallback)) : upper(v,fallback);
+
 function isDesktopInitially() {
   // Static-at-load semantics (no resize re-render)
   return window.innerWidth >= 992;
@@ -123,7 +129,7 @@ function ensureContainer() {
 function renderDesktopFlag(container) {
   container.innerHTML = `
     <div class="agent-flag">
-      <a href="/status/" class="agent-link">Agentic Website</a>
+      <a href="${labelDE("/status/", "status/index-de.html")}" class="agent-link">${labelDE("Agentic Website", "Website mit Agenten")}</a>
     </div>
   `;
 }
@@ -133,9 +139,9 @@ function renderDesktopFlag(container) {
 ========================= */
 function renderSkeleton(container) {
   container.innerHTML = `
-    <div class="agentic-strip" role="group" aria-label="Agent status strip">
-      <div class="agentic-strip__left" aria-label="System indicators"></div>
-      <div class="agentic-strip__right" aria-label="Agent health"></div>
+    <div class="agentic-strip" role="group" aria-label="${labelDE('Agent status strip', 'Agentenzustandsleiste')}">
+      <div class="agentic-strip__left" aria-label="${labelDE('System indicators', 'Systemanzeigen')}"></div>
+      <div class="agentic-strip__right" aria-label="${labelDE('Agent health', 'Agentenzustand')}"></div>
     </div>
   `;
 }
@@ -172,29 +178,29 @@ function renderSystemIndicators(container, status) {
   const updatedText = fmtTs(generatedAt);
 
   left.innerHTML = `
-    <span class="agentic-pill ${sysCls}" title="System state from truth source">
+    <span class="agentic-pill ${sysCls}" title="${labelDE('System state from truth source', 'Systemzustand aus der Referenzquelle')}">
       <span class="dot"></span>
-      ${upper(sysState, "ACTIVE")}${sysMode ? ` · ${upper(sysMode)}` : ""}
+      ${displayStatus(sysState, "ACTIVE")}${sysMode ? ` · ${displayStatus(sysMode)}` : ""}
     </span>
 
-    <span class="agentic-pill ${classifySignal(healthSignal)}" title="Health signal from truth source">
+    <span class="agentic-pill ${classifySignal(healthSignal)}" title="${labelDE('Health signal from truth source', 'Zustandssignal aus der Referenzquelle')}">
       <span class="dot"></span>
-      HEALTH ${upper(healthSignal, "UNKNOWN")}${healthScoreText ? ` · ${healthScoreText}` : ""}
+      ${labelDE("HEALTH", "ZUSTAND")} ${displayStatus(healthSignal, "UNKNOWN")}${healthScoreText ? ` · ${healthScoreText}` : ""}
     </span>
 
     ${autonomyText ? `
-      <span class="agentic-pill ok" title="Confirmed autonomy from truth source (not a claim beyond evidence)">
+      <span class="agentic-pill ok" title="${labelDE('Confirmed autonomy from truth source (not a claim beyond evidence)', 'Bestätigte Autonomie aus der Referenzquelle')}">
         <span class="dot"></span>
-        AUTONOMY ${autonomyText}
+        ${labelDE("AUTONOMY", "AUTONOMIE")} ${autonomyText}
       </span>
     ` : ""}
 
-    <span class="agentic-pill ${traceAvail ? "ok" : "warn"}" title="Governance visibility (evidence links)">
+    <span class="agentic-pill ${traceAvail ? "ok" : "warn"}" title="${labelDE('Governance visibility (evidence links)', 'Nachvollziehbarkeit der Entscheidungsregeln')}">
       <span class="dot"></span>
-      GOVERNANCE ${traceAvail ? "TRACE-AVAILABLE" : "LIMITED"}
+      ${labelDE("GOVERNANCE", "NACHVOLLZIEHBARKEIT")} ${traceAvail ? labelDE("TRACE-AVAILABLE", "SPUR VERFÜGBAR") : labelDE("LIMITED", "BEGRENZT")}
     </span>
 
-    ${updatedText ? `<span class="agentic-meta" title="Truth source freshness">updated ${updatedText}</span>` : ""}
+    ${updatedText ? `<span class="agentic-meta" title="${labelDE('Truth source freshness', 'Aktualität der Referenzquelle')}">${labelDE("updated", "aktualisiert")} ${updatedText}</span>` : ""}
   `;
 }
 
@@ -214,7 +220,7 @@ function renderAgents(container, status) {
     const rawMode = data?.autonomy_mode ?? data?.autonomy ?? data?.mode ?? null;
 
     const cls = classifyAgentState(rawState);
-    const labelState = cls === "ok" ? "OPERATIONAL" : cls === "crit" ? "DEGRADED" : "UNKNOWN";
+    const labelState = cls === "ok" ? labelDE("OPERATIONAL","BETRIEBSBEREIT") : cls === "crit" ? labelDE("DEGRADED","EINGESCHRÄNKT") : labelDE("UNKNOWN","UNBEKANNT");
 
     const titleBits = [
       spec.label,
@@ -247,19 +253,19 @@ function render(container, status) {
 function renderDegraded(container, err) {
   const msg = safe(err?.message, "truth unavailable");
   container.innerHTML = `
-    <div class="agentic-strip" role="group" aria-label="Agent status strip">
-      <div class="agentic-strip__left" aria-label="System indicators">
-        <span class="agentic-pill warn" title="Truth source not reachable">
+    <div class="agentic-strip" role="group" aria-label="${labelDE('Agent status strip', 'Agentenzustandsleiste')}">
+      <div class="agentic-strip__left" aria-label="${labelDE('System indicators', 'Systemanzeigen')}">
+        <span class="agentic-pill warn" title="${labelDE('Truth source not reachable', 'Referenzquelle nicht erreichbar')}">
           <span class="dot"></span>
-          SYSTEM UNKNOWN
+          ${labelDE("SYSTEM UNKNOWN", "SYSTEMZUSTAND UNBEKANNT")}
         </span>
         <span class="agentic-meta">${safe(msg)}</span>
       </div>
-      <div class="agentic-strip__right" aria-label="Agent health">
+      <div class="agentic-strip__right" aria-label="${labelDE('Agent health', 'Agentenzustand')}">
         <span class="agent-chip warn" title="${safe(msg)}">
           <span class="dot"></span>
-          <span class="agent-chip__name">Agent Strip</span>
-          <span class="agent-chip__state">UNKNOWN</span>
+          <span class="agent-chip__name">${labelDE("Agent Strip","Agentenzustand")}</span>
+          <span class="agent-chip__state">${labelDE("UNKNOWN","UNBEKANNT")}</span>
         </span>
       </div>
     </div>

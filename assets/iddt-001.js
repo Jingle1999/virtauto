@@ -3,6 +3,8 @@
   const root=document.getElementById('iddt-001');
   if(!root)return;
   const de=document.documentElement.lang==='de', t=(en,ger)=>de?ger:en;
+  const display={READY:'Bereit (READY)',ECO:'Sparbetrieb (ECO)',DEEP_ECO:'Tiefsparbetrieb (DEEP_ECO)',WAIT:'Abwarten (WAIT)',STANDARD_REPLENISH:'Standardnachschub (STANDARD_REPLENISH)',EXPEDITE_REPLENISH:'Beschleunigter Nachschub (EXPEDITE_REPLENISH)',ALLOW:'Freigeben (ALLOW)',HOLD:'Zurückhalten (HOLD)',BLOCK:'Sperren (BLOCK)'};
+  const labelValue=v=>de?(display[v]??v):v;
   const output=root.querySelector('[data-iddt-content]');
   const el=(parent,tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n;};
   const pins={"docs/iddt_001/reference.json": "f5a2d261fc3663430bd649513b04cc98b14ce96806ad95ed69b18b1b47318589", "docs/george_iddt_001/reference.json": "88a1f7ef51b57940c23ff15da6309b575fb2d37307ea511447fbfa94ae4f7990", "docs/ds_001/reference.json": "20f0a5c6c8301481fc38f4f3472f1db7874afece3433281a8e66410e149ee58f", "docs/dc_001/reference.json": "9e0346afd828327284a6b37d0939f23b03ce38c65a6b678842313e741abfcfae"};
@@ -19,22 +21,22 @@
       if(!names[r.case.id])throw Error('case');
     }
     output.replaceChildren();
-    el(output,'p',t('8 new conditional simulations · 21 synthetic corpus entries (including existing quality simulations) · 5 integrated cases · 0 operational entries','8 neue bedingte Simulationen · 21 synthetische Corpus-Einträge (inklusive vorhandener Qualitätssimulationen) · 5 integrierte Fälle · 0 operative Einträge'));
+    el(output,'p',t('8 new conditional simulations · 21 synthetic corpus entries (including existing quality simulations) · 5 integrated cases · 0 operational entries','8 neue bedingte Simulationen · 21 synthetische Einträge im Entscheidungsbestand (inklusive vorhandener Qualitätssimulationen) · 5 integrierte Fälle · 0 operative Einträge'));
     const label=el(output,'label',t('Shared world scenario: ','Gemeinsamer Weltmodellzustand: '));
     const select=el(label,'select');iddt.records.forEach((r,i)=>{const n=el(select,'option',r.case.id+' — '+names[r.case.id][de?1:0]);n.value=String(i);});
     const details=el(output,'div');details.setAttribute('aria-live','polite');
     function render(){
       const r=iddt.records[Number(select.value)], w=r.world, d=r.decisions, g=george.records.find(x=>x.iddt_record_id===r.record_id);
       details.replaceChildren();
-      const p=el(details,'p',t('Synthetic state at ','Synthetischer Zustand am ')+w.as_of+' · '+t('Complete sets: ','Vollständige Sätze: ')+(w.buffer_complete_sets.value??t('unknown','unbekannt'))+' · '+t('Restart notice (min): ','Wiederanlaufvorwarnzeit (min): ')+(w.restart_notice_min.value??t('unknown','unbekannt')));
+      const p=el(details,'p',t('Synthetic state at ','Synthetischer Zustand am ')+w.as_of+' · '+t('Complete sets: ','Vollständige Bauteilsätze: ')+(w.buffer_complete_sets.value??t('unknown','unbekannt'))+' · '+t('Restart notice (min): ','Wiederanlaufvorwarnzeit (min): ')+(w.restart_notice_min.value??t('unknown','unbekannt')));
       const tbl=el(details,'table'), head=el(tbl,'thead'), tr=el(head,'tr');
       [t('Decision','Entscheidung'),t('Conditional result','Bedingtes Ergebnis'),t('Local gate','Lokaler Prüfstatus')].forEach(x=>{el(tr,'th',x).scope='col';});
       const e=d.ENERGY.decision_object.governance,s=d.SUPPLY.decision_object.governance,q=d.QUALITY.decision_object.selected_action;
-      [[t('Energy','Energie'),e.conditional_preferred_state,e.realtime_change_gate],[t('Material supply','Materialversorgung'),s.conditional_preferred_option??t('No preference','Keine Präferenz'),s.realtime_change_gate],[t('Quality','Qualität'),q,t('Synthetic only','Nur synthetisch')]].forEach(row=>{const rr=el(el(tbl,'tbody'),'tr');row.forEach(x=>el(rr,'td',x));});
+      [[t('Energy','Energie'),e.conditional_preferred_state,e.realtime_change_gate],[t('Material supply','Materialversorgung'),s.conditional_preferred_option??t('No preference','Keine Präferenz'),s.realtime_change_gate],[t('Quality','Qualität'),q,t('Synthetic only','Nur synthetisch')]].forEach(row=>{const rr=el(el(tbl,'tbody'),'tr');row.forEach(x=>el(rr,'td',labelValue(x)));});
       el(details,'h3',t('GEORGE — coordination review','GEORGE – Koordinationsprüfung'));
       const ul=el(details,'ul');g.review_flags.forEach(x=>el(ul,'li',de?(review[x]??x):x));
-      el(details,'p',t('No global release, physical action, observed result or operational corpus ingestion. No runtime connection.','Keine globale Freigabe, physische Aktion, beobachteten Ergebnisse oder operative Corpus-Übernahme. Keine Laufzeitanbindung.'));
-      const raw=el(details,'details');el(raw,'summary',t('Show unchanged input and provenance JSON','Unveränderte Eingaben und Nachweis-JSON anzeigen'));el(raw,'pre',JSON.stringify({reference:r,coordination:g},null,2));
+      el(details,'p',t('No global release, physical action, observed result or operational corpus ingestion. No runtime connection.','Keine globale Freigabe, keine physische Aktion, keine beobachteten Ergebnisse und keine Übernahme in den operativen Entscheidungsbestand. Keine Laufzeitanbindung.'));
+      const raw=el(details,'details');el(raw,'summary',t('Show unchanged input and provenance JSON','Unveränderte Eingaben und Herkunftsnachweise (JSON) anzeigen'));el(raw,'pre',JSON.stringify({reference:r,coordination:g},null,2));
     }
     select.addEventListener('change',render);render();
   } catch(_) {output.replaceChildren();el(output,'p',t('Reference data unavailable or inconsistent. No decision evaluated.','Referenzdaten nicht verfügbar oder inkonsistent. Keine Entscheidung bewertet.'));}

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 
-<html lang="de">
+<html lang="de" data-industry-localized="true">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Branchenmodell · Spec v1.1 · virtauto®</title>
+<title>Branchenmodell · Spezifikation v1.1 · virtauto®</title>
 <!-- virtauto Spec Metadata -->
 <meta content="spec" name="virtauto:document_type"/>
 <meta content="industrymodel" name="virtauto:spec_name"/>
@@ -12,17 +12,17 @@
 <meta content="v1.1" name="virtauto:spec_status"/>
 <!-- SEO -->
 <link href="https://www.virtauto.de/industrymodel-de.html" rel="canonical"/>
-<meta content="Branchenmodell für kontrollierte industrielle Entscheidungen: synthetisches Weltmodell, Nachweise, Entscheidungslogik, begrenzte Energieoptimierung und Governance." name="description"/>
+<meta content="Branchenmodell für kontrollierte industrielle Entscheidungen: synthetisches Weltmodell, Nachweise, Entscheidungslogik, begrenzte Energieoptimierung und Entscheidungsregeln." name="description"/>
 <!-- Open Graph -->
 <meta content="website" property="og:type"/>
-<meta content="virtauto Branchenmodell — AEO Stage 1 (Normative Proof Object)" property="og:title"/>
-<meta content="Branchenmodell für kontrollierte industrielle Entscheidungen: synthetisches Weltmodell, Nachweise, Entscheidungslogik, begrenzte Energieoptimierung und Governance." property="og:description"/>
+<meta content="virtauto Branchenmodell — TVOL und industrielle Entscheidungen" property="og:title"/>
+<meta content="Branchenmodell für kontrollierte industrielle Entscheidungen: synthetisches Weltmodell, Nachweise, Entscheidungslogik, begrenzte Energieoptimierung und Entscheidungsregeln." property="og:description"/>
 <meta content="https://www.virtauto.de/industrymodel-de.html" property="og:url"/>
 <meta content="https://www.virtauto.de/assets/img/smart_factory.jpg" property="og:image"/>
 <!-- Twitter -->
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="virtauto Branchenmodell — AEO Stage 1 (Normative Proof Object)" name="twitter:title"/>
-<meta content="Branchenmodell für kontrollierte industrielle Entscheidungen: synthetisches Weltmodell, Nachweise, Entscheidungslogik, begrenzte Energieoptimierung und Governance." name="twitter:description"/>
+<meta content="virtauto Branchenmodell — TVOL und industrielle Entscheidungen" name="twitter:title"/>
+<meta content="Branchenmodell für kontrollierte industrielle Entscheidungen: synthetisches Weltmodell, Nachweise, Entscheidungslogik, begrenzte Energieoptimierung und Entscheidungsregeln." name="twitter:description"/>
 <meta content="https://www.virtauto.de/assets/img/smart_factory.jpg" name="twitter:image"/>
 <link href="assets/styles.css" rel="stylesheet">
 <link href="assets/styles_unify.css" rel="stylesheet"/>
@@ -176,37 +176,55 @@
 <link href="assets/year-end-2026.css" rel="stylesheet"/>
 <link href="assets/wm-001.css" rel="stylesheet"/>
 <script defer="" src="assets/wm-001.js"></script>
-</link><script defer src="assets/iddt-001.js"></script>
+<script defer src="assets/iddt-001.js"></script>
+<link href="assets/biw-process.css" rel="stylesheet"/>
 </head>
 <body>
-<header class="va-year-header"><div class="va-year-nav"><a class="va-year-logo" href="index-de.html"><img alt="virtauto" src="assets/virtauto-logo.svg"/></a><nav aria-label="Hauptnavigation"><a href="index-de.html">Startseite</a> <a href="virtauto-os-de.html">virtauto.OS</a> <a aria-current="page" href="industrymodel-de.html#cdd-001">Branchenmodell</a> <a href="demo/decision-center/index-de.html">Entscheidungszentrum</a> <a href="biw-energy-de.html">Energie-Scan</a> <a href="status/index-de.html">Laufzeitstatus</a> <a href="pilot-de.html">Pilotprogramm</a> <a href="contact-de.html">Kontakt</a></nav><div class="va-year-lang"><a href="industrymodel.html" hreflang="en" lang="en">EN</a> <a aria-current="page" href="industrymodel-de.html" hreflang="de" lang="de">DE</a></div></div></header><div aria-label="Agentenzustand" class="agent-chips" id="agent-chips"></div>
+<header class="va-year-header"><div class="va-year-nav"><a class="va-year-logo" href="index-de.html"><img alt="virtauto" src="assets/virtauto-logo.svg"/></a><nav aria-label="Hauptnavigation"><a href="index-de.html">Startseite</a> <a href="virtauto-os-de.html">virtauto.OS</a> <a aria-current="page" href="industrymodel-de.html">Branchenmodell</a> <a href="demo/decision-center/index-de.html">Entscheidungszentrum</a> <a href="biw-energy-de.html">Energie-Scan</a> <a href="status/index-de.html">Laufzeitstatus</a> <a href="pilot-de.html">Pilotprogramm</a> <a href="contact-de.html">Kontakt</a></nav><div class="va-year-lang"><a href="industrymodel.html" hreflang="en" lang="en">EN</a> <a aria-current="page" href="industrymodel-de.html" hreflang="de" lang="de">DE</a></div></div></header><div aria-label="Agentenzustand" class="agent-chips" id="agent-chips"></div>
 <main>
 <!-- HERO -->
-<section class="hero">
+<section class="hero biw-hero"><div class="container">
+<h1>Branchenmodell <span class="spec-badge">Spezifikation v1.1</span></h1>
+<p class="lead">Eine Karosseriebau-Türlinie als Ausgangspunkt für eine übertragbare industrielle Entscheidungsarchitektur: Materialversorgung, Energie und Qualität im selben Kontext.</p>
+<div class="anchors"><a href="#production-process">Produktionsprozess</a> <a href="#wm-001">Weltmodell</a> <a href="#cdd-001">Kausales Entscheidungsdiagramm</a> <a href="#iddt-001">Integrierter Entscheidungszwilling</a></div>
+</div></section>
+<!-- PRODUCTION PROCESS -->
+<section class="section biw-process" id="production-process">
 <div class="container">
-<div class="kicker">Branchenmodell · AEO Stage 1</div>
-<h1>Branchenmodell <span class="spec-badge">Spec v1.1</span></h1>
-<section aria-label="Specification banner" class="spec-banner">
-<div class="spec-banner__inner">
-<div class="spec-banner__title">Spec v1.1 (normative)</div>
-<div class="spec-banner__meta">
-<span>Dokumenttyp: Spezifikation</span>
-<span>·</span>
-<span>Status: v1.1</span>
-<span>·</span>
-<span>Rolle in der Architektur: World Model</span>
+<h2>So entsteht eine Rohbautür – Referenzprozess TVOL</h2>
+<p class="lead">Die Referenzlinie fertigt eine linke Vordertür im Karosseriebau (TVOL). Sie beginnt mit bereitgestellten, vorgeformten Blechteilen und endet mit der geprüften Rohbautür im Ausgangspuffer. Die Linie ist hersteller- und modellneutral, auf hohe Stückzahlen ausgelegt und umfasst zwei parallele Materialströme.</p>
+<p class="biw-notice">Fachliches Zielbild für die nächste Ausbaustufe von WM-001. Die Stationskennungen und Nachweise sind generische Planungsannahmen, keine Daten einer realen Linie. Das weiter unten gezeigte Weltmodell v0.1 und seine Entscheidungsmodelle bleiben unverändert.</p>
+<figure class="biw-flow" aria-label="Prozessskizze · Materialfluss">
+<figcaption>Prozessskizze · Materialfluss</figcaption>
+<div class="biw-node "><span>OP00</span><strong>Teileversorgung und Eingangspuffer</strong></div><p class="biw-flow-sub">Innenblech · Verstärkungen · Außenblech</p>
+<div class="biw-arrow" aria-hidden="true">↓</div>
+<div class="biw-branches">
+<div class="biw-branch"><h4>Innenblech und Verstärkungen</h4><div class="biw-node "><span>OP10</span><strong>Innenblech einlegen</strong></div><div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node "><span>OP20</span><strong>Verstärkungen einsetzen und fügen</strong></div><div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node biw-gate"><span>OP30 · Q1</span><strong>Q1 · Schweißpunktprüfung</strong></div><p class="biw-pass">Nur bei gültiger Freigabe weiter</p><p class="biw-hold">Abweichung oder fehlender Nachweis: zurückhalten → ggf. Nacharbeit → Q1 erneut prüfen.</p></div>
+<div class="biw-branch"><h4>Außenblech</h4><div class="biw-node "><span>OP40</span><strong>Außenblech bereitstellen</strong></div><div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node "><span>OP50</span><strong>Außenblech vorbereiten</strong></div></div>
 </div>
+<div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node "><span>OP60</span><strong>Zusammenführen der Baugruppen</strong></div><div class="biw-arrow" aria-hidden="true">↓</div>
+<p class="biw-choice">Alternatives Falzverfahren – genau eine Route</p>
+<div class="biw-branches biw-variants">
+<div class="biw-branch"><h4>Referenzvariante</h4><div class="biw-node biw-primary"><span>OP70A</span><strong>Stationäre Falzstation</strong></div></div>
+<div class="biw-branch"><h4>Alternative</h4><div class="biw-node biw-alt"><span>OP70B</span><strong>Rollfalzen</strong></div></div>
 </div>
-</section>
-<p class="lead">
-<strong>industrymodel.html</strong> ist keine Marketingseite, sondern ein <strong>normativer Referenzpunkt</strong> – ein <strong>Machbarkeitsnachweis</strong> , das zeigt:
-        <em>wie ein reales industrielles System denkt, entscheidet und blockiert</em>. Innerhalb der virtauto-Architektur dient diese Seite als <strong>Weltmodell</strong>: die explizite Abbildung der Fabrikrealität als Grundlage für
-        <strong>Entscheidungsschicht</strong>, <strong>Entscheidungsverträge</strong>und <strong>Autoritätsgraph</strong>.
-      </p>
+<div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node biw-gate"><span>OP80 · Q2</span><strong>Q2 · Endprüfung</strong></div><p class="biw-pass">Nur freigegebene Türen weiter</p><p class="biw-hold">Abweichung oder fehlender Nachweis: zurückhalten → ggf. Nacharbeit → betroffene Prüfungen wiederholen.</p>
+<div class="biw-arrow" aria-hidden="true">↓</div><div class="biw-node "><span>OP90</span><strong>Ausgangspuffer und Übergabe</strong></div>
+</figure>
+<h3>Stationen und erforderliche Nachweise</h3>
+<div class="biw-stations">
+<article class="biw-station"><span class="biw-op">OP00</span><div><h4>Teileversorgung und Puffer</h4><p>Bereitstellen und identifizieren von Innenblech, Außenblech, Verstärkungen und Verbindungsmaterial. Varianten und vollständige Bauteilsätze abgleichen. Nachweise: Identität, Bestand, Verfügbarkeit, Materialfreigabe.</p></div></article><article class="biw-station"><span class="biw-op">OP10</span><div><h4>Innenblech einlegen</h4><p>Innenblech in Vorrichtung aufnehmen, positionieren und spannen. Nachweise: Teileidentität, Lage, Spannzustand.</p></div></article><article class="biw-station"><span class="biw-op">OP20</span><div><h4>Verstärkungen einsetzen und fügen</h4><p>Scharnier- und Schlossverstärkung sowie ggf. Seitenaufprallträger montieren; anhand freigegebener Vorgaben z. B. widerstandspunktschweißen. Nachweise: Bauteilanwesenheit, Fügestellen, Prozessprotokolle.</p></div></article><article class="biw-station"><span class="biw-op">OP30 · Q1</span><div><h4>Qualitätsprüfung vor dem Falzen</h4><p>Zugängliche Schweißpunkte visuell auf Anzahl, Lage und sichtbare Auffälligkeiten prüfen. Die Festigkeit lässt sich nicht durch bloße Sichtprüfung belegen: freigegebene Prüfverfahren, geeignete Stichproben oder validierte zerstörungsfreie Prüfungen sowie Prozessnachweise getrennt erfassen. Bei fehlendem oder negativem Nachweis zurückhalten.</p></div></article><article class="biw-station"><span class="biw-op">OP40</span><div><h4>Außenblech bereitstellen</h4><p>Außenblech identifizieren, sichtbare Oberfläche und Einlegezustand prüfen. Nachweise: Variante, Lage, Oberflächenzustand.</p></div></article><article class="biw-station"><span class="biw-op">OP50</span><div><h4>Außenblech vorbereiten</h4><p>Falzflansch und Fügeflächen nach Prozessvorgabe vorbereiten, ggf. Falzklebstoff auftragen. Nachweise: Material, Klebstoffauftrag, Prozessparameter.</p></div></article><article class="biw-station"><span class="biw-op">OP60</span><div><h4>Innen- und Außenblech zusammenführen</h4><p>Nur freigegebene Innenbaugruppe und passendes vorbereitetes Außenblech positionieren und fixieren. Nachweise: zum Bauteil gültiger Q1-Status, Paarung, Lage.</p></div></article><article class="biw-station"><span class="biw-op">OP70A</span><div><h4>Stationäre Falzstation</h4><p>Referenzvariante: Flansch mit dafür ausgelegter Vorrichtung und Werkzeugen vor- und fertigfalzen. Nachweise: freigegebener Werkzeugsatz, Prozessparameter, Ausführungsstatus.</p></div></article><article class="biw-station"><span class="biw-op">OP70B</span><div><h4>Rollfalzen</h4><p>Alternative zu OP70A: Robotergeführte Falzrolle formt den Flansch entlang der Kontur in geeigneten Durchgängen. Nachweise: freigegebenes Programm, Prozessparameter, Ausführungsstatus.</p></div></article><article class="biw-station"><span class="biw-op">OP80 · Q2</span><div><h4>Endprüfung nach dem Falzen</h4><p>Geometrie, Falzqualität, Oberfläche, Vollständigkeit und Rückverfolgbarkeit anhand freigegebener Prüfvorgaben bewerten. Vorgelagerte Nachweise müssen weiterhin gültig sein. Nacharbeit kann erneute Prüfungen erfordern; keine automatische Freigabe.</p></div></article><article class="biw-station"><span class="biw-op">OP90</span><div><h4>Ausgangspuffer und Übergabe</h4><p>Freigegebene Rohbautür identifizieren und an den Folgeprozess übergeben; gesperrte bzw. zurückgehaltene Teile separieren. Nachweise: Freigabe, Übergabestatus, Entscheidungsspur.</p></div></article>
+</div>
+<p class="muted">Systemgrenze: Presswerk, Lackiererei und Endmontage sind nur vor- bzw. nachgelagerte Schnittstellen. Taktzeiten, Prüfgrenzen, Ausstattungsvarianten und Kapazitäten müssen für eine reale Linie erhoben und freigegeben werden.</p>
+<h3>Drei Entscheidungen auf einem gemeinsamen Prozess</h3>
+<div class="three-col"><article class="card"><h4>Qualität · CDD-001</h4><p>Türfreigabe nach gültigen Nachweisen. Q1 und Q2 sind das Zielbild; der bestehende CDD bewertet weiterhin die bisherige Türfreigabe.</p></article><article class="card"><h4>Energie · CDD-002 / ENERGY-001</h4><p>Empfehlung für den Bereitschaftszustand der Hilfsanlage unter Beachtung von Wiederanlauf, Sicherheit, Qualität und Produktionsbedarf.</p></article><article class="card"><h4>Material · CDD-003 / SUPPLY-001</h4><p>Nachschubentscheidung anhand vollständiger Bauteilsätze, Bedarf, Beständen, Lieferzeit und Pufferkapazität.</p></article></div>
+<p class="biw-sources"><strong>Fachliche Grundlagen (öffentlich, keine anlagenspezifischen Daten):</strong> <a href="https://www.iwu.fraunhofer.de/content/dam/iwu/en/documents/Brochures/IWU-KB-hemming-and-hem-flange-bonding.pdf" hreflang="en">Fraunhofer IWU – Falzen und Falzkleben (EN)</a> · <a href="https://www.thyssenkrupp-automotive-technology.com/en/automotive-body-solutions/project-business/standardized-solutions/hemming" hreflang="en">thyssenkrupp – Falztechnologien (EN)</a> · <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-can-resistance-spot-welds-be-non-destructively-tested" hreflang="en">TWI – Zerstörungsfreie Prüfung von Widerstandspunktschweißungen (EN)</a></p>
+</div></section>
+<section class="section" id="architecture-principles"><div class="container"><h2>Architekturgrundsätze und ursprünglicher Entscheidungsraum</h2>
 <div class="card callout" style="margin-top:16px">
-<strong>Stage-1-Definition (begrenzter Entscheidungsraum)</strong>
+<strong>Definition der ursprünglichen AEO-Stufe 1 (begrenzter Entscheidungsraum)</strong>
 <p class="muted" style="margin:.5rem 0 0">
-          AEO Stage 1 bedeutet: <strong>eine Domäne</strong>, <strong>eine Entscheidungsklasse</strong>, <strong>einen Autoritätspfad</strong>und einen expliziten, erklärbaren <strong>BLOCK</strong> Fall. Entscheidungen und Auditierbarkeit stehen im Vordergrund – <strong>Änderungen per Pull Request</strong>, nicht die Benutzeroberfläche.
+          Die ursprüngliche AEO-Stufe 1 umfasste: <strong>eine Domäne</strong>, <strong>eine Entscheidungsklasse</strong>, <strong>einen Autoritätspfad</strong> und einen expliziten, erklärbaren <strong>Sperrfall (BLOCK)</strong>. Entscheidungen und Nachvollziehbarkeit stehen im Vordergrund – <strong>Änderungen per Pull Request</strong>, nicht die Benutzeroberfläche.
         </p>
 <div class="kpi-row">
 <div class="kpi">
@@ -214,66 +232,66 @@
 <span class="muted">Karosseriebau — Türlinie vorne links (TVL)</span>
 </div>
 <div class="kpi">
-<strong>Kern-Entscheidungsklasse (Decision Product A)</strong>
+<strong>Zentrale Entscheidungsklasse (Entscheidungsprodukt A)</strong>
 <span class="muted">Darf diese Tür freigegeben bzw. übergeben werden?</span>
 </div>
 <div class="kpi">
 <strong>Ergebnisraum</strong>
-<span class="muted">ALLOW · HOLD · BLOCK</span>
+<span class="muted">Freigeben (ALLOW) · Zurückhalten (HOLD) · Sperren (BLOCK)</span>
 </div>
 </div>
-<div aria-label="Normative tags" class="pill-row">
+<div aria-label="Normative Merkmale" class="pill-row">
 <span class="pill ok"><span class="dot"></span>Normative Referenz</span>
 <span class="pill"><span class="dot"></span>Infrastruktur zuerst</span>
 <span class="pill"><span class="dot"></span>Entscheidungen zuerst</span>
 <span class="pill"><span class="dot"></span>Nachvollziehbarkeit zuerst</span>
-<span class="pill red"><span class="dot"></span>Block-fähig</span>
+<span class="pill red"><span class="dot"></span>Sperren möglich</span>
 <span class="pill"><span class="dot"></span>Änderungen per Pull Request</span>
 <span class="pill"><span class="dot"></span>Holarchische Skalierung</span>
 </div>
 <hr class="mini-hr"/>
 <strong>Prinzip: Infrastruktur vor Entscheidungsprodukten (nicht zuerst der Anwendungsfall)</strong>
 <p class="muted" style="margin:.45rem 0 0">
-          Das Modell ist als Infrastruktur-Stack strukturiert (Datenzugriff → Wissensschicht → deterministische Prüfer → Orchestrierung). Darauf bauen Entscheidungsprodukte auf. Energieoptimierung ist ein <strong>begrenztes beratendes Entscheidungsprodukt</strong>. Für die unternehmensweite Skalierung ergänzt v1.1 einen <strong>Ressourcen-Orchestrator</strong> zur Vermeidung linienübergreifender Konflikte.
+          Das Modell ist als Infrastrukturaufbau strukturiert (Datenzugriff → Wissensschicht → deterministische Prüfer → Orchestrierung). Darauf bauen Entscheidungsprodukte auf. Energieoptimierung ist ein <strong>begrenztes beratendes Entscheidungsprodukt</strong>. Für die unternehmensweite Skalierung ergänzt v1.1 einen <strong>Ressourcen-Orchestrator</strong> zur Vermeidung linienübergreifender Konflikte.
         </p>
 <div class="pill-row">
 <span class="pill"><span class="dot"></span>Datenzugriff</span>
 <span class="pill"><span class="dot"></span>Wissensschicht</span>
 <span class="pill"><span class="dot"></span>Deterministische Prüfer</span>
 <span class="pill"><span class="dot"></span>Agenten-Orchestrierung</span>
-<span class="pill"><span class="dot"></span>CWD pattern</span>
+<span class="pill"><span class="dot"></span>CWD-Muster</span>
 <span class="pill"><span class="dot"></span>Ressourcen-Orchestrator</span>
 </div>
 <p class="muted" style="margin-top:.65rem">
           Direkt zu:
           <a href="#industrial-decision-architecture">Industrielle Entscheidungsarchitektur</a> ·
           <a href="#proof">Machbarkeitsnachweis</a> ·
-          <a href="#infrastructure-stack">Infrastruktur-Stack</a> ·
+          <a href="#infrastructure-stack">Infrastrukturaufbau</a> ·
           <a href="#decision-products">Entscheidungsprodukte</a> ·
           <a href="#production-process">Produktionsprozess</a> ·
           <a href="#energy-optimization">Energieoptimierung</a> ·
           <a href="#cwd-orchestration">CWD-Orchestrierung</a> ·
           <a href="#resource-orchestration">Ressourcen-Orchestrator</a> ·
-          <a href="#governance">Governance</a> ·
-          <a href="#audit">Audit</a> ·
-          <a href="#block">BLOCK</a>
+          <a href="#governance">Entscheidungsregeln</a> ·
+          <a href="#audit">Nachvollziehbarkeit</a> ·
+          <a href="#block">Sperrfall (BLOCK)</a>
 </p>
 <div aria-label="Sprunglinks" class="anchors">
 <a href="#proof">Machbarkeitsnachweis</a>
 <a href="#industrial-decision-architecture">Industrielle Entscheidungsarchitektur</a>
-<a href="#infrastructure-stack">Infrastruktur-Stack</a>
+<a href="#infrastructure-stack">Infrastrukturaufbau</a>
 <a href="#knowledge-layer">Wissensschicht</a>
 <a href="#verifiers">Deterministische Prüfer</a>
 <a href="#orchestration">Orchestrierungsschicht</a>
 <a href="#decision-products">Entscheidungsprodukte</a>
-<a href="#production-process">Produktionsprozess (Stufen 1–6)</a>
+<a href="#production-process">Produktionsprozess (TVOL)</a>
 <a href="#energy-optimization">Energieoptimierung (beratend)</a>
 <a href="#cwd-orchestration">CWD-Orchestrierung</a>
 <a href="#resource-orchestration">Ressourcen-Orchestrator</a>
 <a href="#decision-graph">Entscheidungsgraph</a>
 <a href="#artifacts">Artefakte</a>
-<a href="#audit">Audit</a>
-<a href="#block">BLOCK (explizite Entscheidungsspur)</a>
+<a href="#audit">Nachvollziehbarkeit</a>
+<a href="#block">Sperrfall (BLOCK) mit Entscheidungsspur</a>
 <a href="#cdd-001">Kausales Entscheidungsdiagramm</a>
 <a href="#wm-001">WM-001 · Weltmodell</a>
 <a href="#iddt-001">IDDT-001 · Integrierter Entscheidungszwilling</a>
@@ -286,11 +304,11 @@
 <div class="container">
 <h2>0.5) Industrielle Entscheidungsarchitektur</h2>
 <p class="muted">
-        Das Branchenmodell ist das <strong>Weltmodell</strong> innerhalb der industriellen Entscheidungsarchitektur von virtauto. Es liegt zwischen <strong>Simulierte Realität</strong> und den nachgelagerten Schichten, die Entscheidungen bewerten, formalisieren und Freigabe- sowie Ausführungsrechte regeln.
+        Das Branchenmodell erläutert das <strong>Weltmodell</strong> innerhalb der industriellen Entscheidungsarchitektur von virtauto. Es liegt zwischen <strong>Simulierte Realität</strong> und den nachgelagerten Schichten, die Entscheidungen bewerten, formalisieren und Freigabe- sowie Ausführungsrechte regeln.
       </p>
 <div class="card callout">
 <strong>Fünf Schichten des Machbarkeitsnachweises</strong>
-<div aria-label="Architecture path" class="path">
+<div aria-label="Architekturpfad" class="path">
 <span class="node"><span class="n">1</span> Simulierte Realität</span>
 <span class="arrow">→</span>
 <span class="node"><span class="n">2</span> Weltmodell</span>
@@ -299,7 +317,7 @@
 <span class="arrow">→</span>
 <span class="node"><span class="n">4</span> Entscheidungsverträge</span>
 <span class="arrow">→</span>
-<span class="node"><span class="n">5</span> Autoritätsgraph</span>
+<span class="node"><span class="n">5</span> Graph der Entscheidungsrechte</span>
 </div>
 <div class="pill-row" style="margin-top:.9rem">
 <span class="pill"><span class="dot"></span>Realität → Struktur</span>
@@ -310,14 +328,14 @@
 </div>
 <div class="three-col">
 <div class="card">
-<h3>1) Simulated Reality</h3>
+<h3>1) Simulierte Realität</h3>
 <p class="muted">
             Synthetischer Betriebskontext einer Karosseriebau-Türlinie. Diese Schicht erzeugt sicher untersuchbare Fabrikzustände ohne Anbindung an laufende Produktionssysteme.
           </p>
 <p style="margin-top:.6rem"><a href="Archive/simulatedreality.html" hreflang="en">Simulierten Kontext öffnen (Archiv, EN) →</a></p>
 </div>
 <div class="card callout ok">
-<h3>2) World Model</h3>
+<h3>2) Weltmodell</h3>
 <p class="muted">
             Diese Seite strukturiert die Fabrik in Entitäten, Prozessstufen, Signale, Nachweise und Randbedingungen als Grundlage der Entscheidungslogik.
           </p>
@@ -326,25 +344,25 @@
 </div>
 </div>
 <div class="card">
-<h3>3) Decision Layer</h3>
+<h3>3) Entscheidungsschicht</h3>
 <p class="muted">
             Bewertet Handlungsoptionen unter Randbedingungen und Systemzielen, etwa beratende Energieoptimierung.
           </p>
 <p style="margin-top:.6rem"><a href="decision-model-de.html">Entscheidungsschicht erkunden →</a></p>
 </div>
 <div class="card">
-<h3>4) Decision Contracts</h3>
+<h3>4) Entscheidungsverträge</h3>
 <p class="muted">
             Formalisiert industrielle Entscheidungen als geregelte Objekte mit Ziel, Kontext, Randbedingungen, Auswirkungen und Ausführungsmodus.
           </p>
 <p style="margin-top:.6rem"><a href="Archive/decisioncontracts.html" hreflang="en">Entscheidungsverträge ansehen (Archiv, EN) →</a></p>
 </div>
 <div class="card">
-<h3>5) Authority Graph</h3>
+<h3>5) Graph der Entscheidungsrechte</h3>
 <p class="muted">
             Definiert Freigabe-, Veto-, Eskalations- und Ausführungsrechte. Keine Autonomie ohne explizite Delegation.
           </p>
-<p style="margin-top:.6rem"><a href="Archive/authoritygraph.html" hreflang="en">Autoritätsgraph ansehen (Archiv, EN) →</a></p>
+<p style="margin-top:.6rem"><a href="Archive/authoritygraph.html" hreflang="en">Graph der Entscheidungsrechte ansehen (Archiv, EN) →</a></p>
 </div>
 </div>
 </div>
@@ -354,7 +372,7 @@
 <div class="container">
 <h2>0) Zweck dieser Seite (Machbarkeitsnachweis)</h2>
 <p class="muted">
-        Dies ist die erste referenzierbare <strong>World-Model Spec</strong> . Sie soll unter realen Randbedingungen zeigen:
+        Dies ist die erste referenzierbare <strong>Weltmodell-Spezifikation</strong> . Sie soll unter realen Randbedingungen zeigen:
         <strong>Autonomie kann kontrolliert scheitern</strong>.
       </p>
 <div class="two-col">
@@ -364,7 +382,7 @@
 <li>Industrielle Entscheidungen lassen sich <strong>begrenzen</strong> (Domäne und Entscheidungsklasse)</li>
 <li>Entscheidungen haben <strong>explizite Autorität</strong> und <strong>durchgesetzte Randbedingungen</strong></li>
 <li>Jede Entscheidung ist <strong>auditierbar</strong> (nur ergänzbares Protokoll, Nachweisreferenzen, Regelwerk)</li>
-<li>BLOCK ist legitim: <strong>erklärbar</strong> und <strong>stabil</strong>, kein KI-Fehler</li>
+<li>Eine Sperre (BLOCK) ist legitim: <strong>erklärbar</strong> und <strong>stabil</strong>, kein KI-Fehler</li>
 <li>Skalierung erfordert den expliziten Umgang mit <strong>gemeinsamen Ressourcen</strong> (v1.1 Ressourcen-Orchestrator)</li>
 </ul>
 </div>
@@ -376,7 +394,7 @@
 <li>Reine UI-Darstellung ohne geregelte Artefakte</li>
 <li>Lokale Optimierung mit unternehmensweiten Energiekonflikten</li>
 </ul>
-<div aria-label="Non-negotiables" class="pill-row">
+<div aria-label="Verbindliche Grundsätze" class="pill-row">
 <span class="pill red"><span class="dot"></span>Keine Entscheidung ohne Entscheidungsspur</span>
 <span class="pill red"><span class="dot"></span>Keine Umgehung von GUARDIAN</span>
 <span class="pill"><span class="dot"></span>Kontrollierte Änderungen nur per Pull Request</span>
@@ -387,7 +405,7 @@
 <strong>Betriebliche Realität</strong>
 <p class="muted" style="margin:.5rem 0 0">
           Wir betreiben unsere Website nach denselben Prinzipien wie industrielle Agenten:
-          <strong>PR-only</strong>, keine direkten Schreibzugriffe, keine stillen Aktionen, geregelte Artefakte und erforderliche Prüfungen. Die Website ist unser kontrolliertes Testfeld für Governance.
+          <strong>Änderungen ausschließlich per Pull Request</strong>, keine direkten Schreibzugriffe, keine stillen Aktionen, geregelte Artefakte und erforderliche Prüfungen. Die Website ist unser kontrolliertes Testfeld für Entscheidungsregeln.
         </p>
 </div>
 </div>
@@ -395,7 +413,7 @@
 <!-- INFRASTRUCTURE STACK -->
 <section class="section" id="infrastructure-stack">
 <div class="container">
-<h2>1) Infrastruktur-Stack (normativ)</h2>
+<h2>1) Infrastrukturaufbau (normativ)</h2>
 <p class="muted">
         Das Branchenmodell folgt dem Infrastrukturprinzip. Industrielle Entscheidungen sind nur zulässig, wenn die Informationsschichten verlässliche, überprüfbare Eingaben liefern.
       </p>
@@ -533,103 +551,7 @@
 </div>
 </div>
 </section>
-<!-- PRODUCTION PROCESS -->
-<section class="section" id="production-process">
-<div class="container">
-<h2>Produktionsprozess — Türlinie vorne links</h2>
-<p class="muted">
 
-        Der vereinfachte Produktionsablauf einer Rohbautür aktualisiert das Weltmodell in jeder Stufe mit überprüfbaren Zuständen.
-
-      </p>
-<div class="three-col">
-<div class="card">
-<div class="stage-head">
-<h3>Stufe 1 — Türinnenblech einlegen</h3>
-<span class="stage-badge">
-<span class="n">1</span>
-              Montage
-            </span>
-</div>
-<ul class="list-tight muted">
-<li>Innenblech in Vorrichtung positioniert</li>
-<li>Spanner sichern Geometrie</li>
-<li>Variante per Barcode geprüft</li>
-</ul>
-</div>
-<div class="card">
-<div class="stage-head">
-<h3>Stufe 2 — Verstärkungen</h3>
-<span class="stage-badge">
-<span class="n">2</span>
-              Struktur
-            </span>
-</div>
-<ul class="list-tight muted">
-<li>Scharnierverstärkung eingesetzt</li>
-<li>Schlossverstärkung eingesetzt</li>
-<li>Seitenaufprallträger eingesetzt</li>
-</ul>
-</div>
-<div class="card">
-<div class="stage-head">
-<h3>Stufe 3 — Außenblech fügen</h3>
-<span class="stage-badge">
-<span class="n">3</span>
-              Falzen
-            </span>
-</div>
-<ul class="list-tight muted">
-<li>Außenblech ausgerichtet</li>
-<li>Klebstoff aufgetragen</li>
-<li>Falzprozess ausgeführt</li>
-</ul>
-</div>
-<div class="card">
-<div class="stage-head">
-<h3>Stufe 4 — Struktur fertigstellen</h3>
-<span class="stage-badge">
-<span class="n">4</span>
-              Fügen
-            </span>
-</div>
-<ul class="list-tight muted">
-<li>Restliche Schweißpunkte fertiggestellt</li>
-<li>Clinche und Nietpunkte geprüft</li>
-<li>Strukturintegrität bestätigt</li>
-</ul>
-</div>
-<div class="card">
-<div class="stage-head">
-<h3>Stufe 5 — Qualitätsprüfung</h3>
-<span class="stage-badge">
-<span class="n">5</span>
-              Prüfung
-            </span>
-</div>
-<ul class="list-tight muted">
-<li>Geometriemessung</li>
-<li>Spaltmaß- und Bündigkeitsprüfung</li>
-<li>Oberflächenprüfung</li>
-</ul>
-</div>
-<div class="card">
-<div class="stage-head">
-<h3>Stufe 6 — Freigabe</h3>
-<span class="stage-badge">
-<span class="n">6</span>
-              Übergabe
-            </span>
-</div>
-<ul class="list-tight muted">
-<li>Tür klassifiziert (OK / REWORK / HOLD)</li>
-<li>Auditprotokoll erstellt</li>
-<li>Bauteil für Folgeprozess freigegeben</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
 <!-- SENSORS -->
 <section class="section" id="sensors">
 <div class="container">
@@ -706,7 +628,7 @@
 <h2>Entscheidungsspur</h2>
 <p class="muted">
 
-        Jede Klassifizierungsentscheidung muss eine überprüfbare Spur hinterlassen.
+        Jede Klassifizierungsentscheidung muss eine überprüfbare Spur hinterlassen. Das folgende historische JSON-Beispiel nutzt die frühere Stufennummerierung (stage: 5); die neuen OP-Kennungen sind noch nicht Bestandteil dieses Vertrags.
 
       </p>
 <div class="card">
@@ -747,10 +669,10 @@
 <!-- BLOCK EXAMPLE -->
 <section class="section" id="block">
 <div class="container">
-<h2>Expliziter BLOCK-Fall</h2>
+<h2>Expliziter Sperrfall (BLOCK)</h2>
 <p class="muted">
 
-        Autonome Systeme müssen sicher scheitern können. Bei verletzten Randbedingungen muss ein eindeutiges BLOCK-Ergebnis entstehen.
+        Autonome Systeme müssen sicher scheitern können. Bei verletzten Randbedingungen muss ein eindeutiges Sperrergebnis (BLOCK) entstehen.
 
       </p>
 <div class="card callout warn">
@@ -771,19 +693,19 @@
           </span>
 <span class="pill red">
 <span class="dot"></span>
-            Entscheidung BLOCK
+            Entscheidung: Sperren (BLOCK)
           </span>
 </div>
 </div>
 </div>
 </section>
 
-<section class="section"><div class="container"><h3 id="decision-products">Entscheidungsprodukte</h3><p>Qualität (CDD-001), Energie (ENERGY-001 / CDD-002) und liniennahe Materialversorgung (SUPPLY-001 / CDD-003) sind als synthetische Referenzen modelliert. <a href="#iddt-001">Gemeinsame Fälle erkunden.</a></p><h3 id="cwd-orchestration">CWD-Orchestrierung (Konzept)</h3><p>CWD ist ein Architekturkonzept zur Koordination verteilter Entscheidungen. Diese Referenz weist keine operative CWD-Ausführung nach.</p><h3 id="resource-orchestration">Ressourcen-Orchestrierung (Konzept)</h3><p>Linienübergreifende Ressourcenkoordination ist ein Ausbauziel. IDDT-001 zeigt zunächst Konflikte innerhalb einer einzelnen synthetischen Linie.</p><h3 id="governance">Governance</h3><p>Entscheidungsrechte verbleiben lokal. Synthetische Bewertungen und Empfehlungen sind keine operative Freigabe. <a href="#iddt-001">GEORGE-Koordinationsreferenz ansehen.</a></p><h3 id="decision-graph">Entscheidungsgraph</h3><p><a href="decision-model-de.html#graph">Entscheidungsgraph und Autoritätsmodell erkunden.</a></p><h3 id="artifacts">Artefakte</h3><p><a href="docs/dt_001/reference.json">DT-001 – Einheitliche Entscheidungsspuren (JSON).</a> Simulation, Corpus und integrierte Referenzen sind <a href="#iddt-001">unten verlinkt</a>.</p></div></section>
+<section class="section"><div class="container"><h3 id="decision-products">Entscheidungsprodukte</h3><p>Qualität (CDD-001), Energie (ENERGY-001 / CDD-002) und liniennahe Materialversorgung (SUPPLY-001 / CDD-003) sind als synthetische Referenzen modelliert. <a href="#iddt-001">Gemeinsame Fälle erkunden.</a></p><h3 id="cwd-orchestration">CWD-Orchestrierung (Konzept)</h3><p>CWD ist ein Architekturkonzept zur Koordination verteilter Entscheidungen. Diese Referenz weist keine operative CWD-Ausführung nach.</p><h3 id="resource-orchestration">Ressourcen-Orchestrierung (Konzept)</h3><p>Linienübergreifende Ressourcenkoordination ist ein Ausbauziel. IDDT-001 zeigt zunächst Konflikte innerhalb einer einzelnen synthetischen Linie.</p><h3 id="governance">Entscheidungsregeln</h3><p>Entscheidungsrechte verbleiben lokal. Synthetische Bewertungen und Empfehlungen sind keine operative Freigabe. <a href="#iddt-001">GEORGE-Koordinationsreferenz ansehen.</a></p><h3 id="decision-graph">Entscheidungsgraph</h3><p><a href="decision-model-de.html#graph">Entscheidungsgraph und Autoritätsmodell erkunden.</a></p><h3 id="artifacts">Artefakte</h3><p><a href="docs/dt_001/reference.json">DT-001 – Einheitliche Entscheidungsspuren (JSON).</a> Simulation, Entscheidungsbestand und integrierte Referenzen sind <a href="#iddt-001">unten verlinkt</a>.</p></div></section>
 <section aria-labelledby="cdd-title" class="section" id="cdd-001">
 <div class="container">
 <h2 id="cdd-title">Entscheidungen erkunden — Kausales Entscheidungsdiagramm</h2>
 <p>Darf die linke Vordertür an den nachgelagerten Produktionsprozess übergeben werden?</p>
-<p>Synthetisches Kausalmodell und vorberechnete Entscheidungsbewertung. Keine Live-Bewertung, Autorisierung oder physische Ausführung. Der bestehende Decision Contract bleibt maßgeblich. S03 enthält vier vorberechnete bedingte Simulationspfade; hypothetische Nachweise sind keine Beobachtungen.</p>
+<p>Synthetisches Kausalmodell und vorberechnete Entscheidungsbewertung. Keine Live-Bewertung, Autorisierung oder physische Ausführung. Der bestehende Entscheidungsvertrag bleibt maßgeblich. S03 enthält vier vorberechnete bedingte Simulationspfade; hypothetische Nachweise sind keine Beobachtungen.</p>
 <p id="cdd-status" role="status">CDD-Daten noch nicht geladen.</p>
 <noscript>Die interaktive Ansicht benötigt JavaScript. Quelldaten sind unten verlinkt.</noscript>
 <div hidden="" id="cdd-controls">
@@ -797,7 +719,7 @@
 </div>
 </section>
 <section aria-labelledby="wm-title" class="section" id="wm-001"><div class="container"><h2 id="wm-title">WM-001 – Generische Karosseriebau-Türlinie</h2><p>Synthetisches Referenzmodell. Keine reale Anlage, keine operative Freigabe. Die ursprünglichen WM-Anbindungen bleiben geplant. IDDT-001 zeigt die separate synthetische Offline-Integration.</p><div data-wm-content="">Referenzdaten werden geladen…</div></div></section>
-<section class="section" id="iddt-001" aria-labelledby="iddt-title"><div class="container"><h2 id="iddt-title">IDDT-001 – Integrierter digitaler Entscheidungszwilling</h2><p>Gemeinsame synthetische Zustände für Energie, Materialversorgung und Qualität. Die drei bestehenden Evaluatoren liefern vorberechnete Ergebnisse; GEORGE zeigt ausschließlich Koordinationsbedarf. Keine operative Freigabe oder physische Ausführung.</p><div data-iddt-content aria-live="polite">Referenzdaten werden geladen…</div><p><a href="docs/ds_001/reference.json">Bedingte Simulationen (JSON)</a> · <a href="docs/dc_001/reference.json">Synthetischer Decision Corpus (JSON)</a> · <a href="docs/iddt_001/reference.json">Gemeinsame Referenz (JSON)</a> · <a href="docs/george_iddt_001/reference.json">GEORGE-Koordinationsreferenz (JSON)</a></p></div></section>
+<section class="section" id="iddt-001" aria-labelledby="iddt-title"><div class="container"><h2 id="iddt-title">IDDT-001 – Integrierter digitaler Entscheidungszwilling</h2><p>Gemeinsame synthetische Zustände für Energie, Materialversorgung und Qualität. Die drei bestehenden Evaluatoren liefern vorberechnete Ergebnisse; GEORGE zeigt ausschließlich Koordinationsbedarf. Keine operative Freigabe oder physische Ausführung.</p><div data-iddt-content aria-live="polite">Referenzdaten werden geladen…</div><p><a href="docs/ds_001/reference.json">Bedingte Simulationen (JSON)</a> · <a href="docs/dc_001/reference.json">Synthetischer Entscheidungsbestand (JSON)</a> · <a href="docs/iddt_001/reference.json">Gemeinsame Referenz (JSON)</a> · <a href="docs/george_iddt_001/reference.json">GEORGE-Koordinationsreferenz (JSON)</a></p></div></section>
 
 </main>
 <footer class="footer">
@@ -806,8 +728,8 @@
 <strong>virtauto®</strong><br/>
 <small>
 
-        The Digital Transformation of the Automotive Industry.
-        When Software builds Hardware.
+        Die digitale Transformation der Automobilindustrie.
+        Wenn Software Hardware baut.
 
       </small>
 </div>
@@ -826,7 +748,7 @@
 </div>
 </div>
 <div style="margin-top:24px;padding:12px 0;border-top:1px solid #1a2332;">
-<a aria-label="Open System Status" class="agentic-link" href="/status/">
+<a aria-label="Systemstatus öffnen" class="agentic-link" href="status/index-de.html">
 <small aria-live="polite" class="agentic-status" id="agentic-status">
 <span class="dot"></span>
         Agentische Website — Prüfung läuft…
